@@ -8,11 +8,11 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
-  verify:
-    name: Verify Flutter environment
+  flutter-ci:
+    name: Verify Flutter and publish APK when app is initialized
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -47,30 +47,8 @@ jobs:
         working-directory: mobile
         run: flutter test
 
-  build-and-release:
-    name: Build signed APK and publish GitHub Release
-    runs-on: ubuntu-latest
-    needs: verify
-    if: ${{ github.event_name != 'pull_request' && hashFiles('mobile/pubspec.yaml') != '' }}
-    permissions:
-      contents: write
-    steps:
-      - name: Check out repository
-        uses: actions/checkout@v4
-
-      - name: Set up Java
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "17"
-
-      - name: Set up Flutter stable
-        uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          cache: true
-
       - name: Configure persistent Android release signing
+        if: ${{ hashFiles('mobile/pubspec.yaml') != '' && github.event_name != 'pull_request' }}
         env:
           ATYAF_KEYSTORE_BASE64: ${{ secrets.ATYAF_KEYSTORE_BASE64 }}
           ATYAF_KEYSTORE_PASSWORD: ${{ secrets.ATYAF_KEYSTORE_PASSWORD }}
@@ -85,19 +63,19 @@ jobs:
           echo "$ATYAF_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/atyaf-release.jks"
           mkdir -p mobile/android
           cat > mobile/android/key.properties <<EOF
-          storePassword=$ATYAF_KEYSTORE_PASSWORD
-          keyPassword=$ATYAF_KEY_PASSWORD
-          keyAlias=$ATYAF_KEY_ALIAS
-          storeFile=$RUNNER_TEMP/atyaf-release.jks
-          EOF
+storePassword=$ATYAF_KEYSTORE_PASSWORD
+keyPassword=$ATYAF_KEY_PASSWORD
+keyAlias=$ATYAF_KEY_ALIAS
+storeFile=$RUNNER_TEMP/atyaf-release.jks
+EOF
 
-      - name: Build release APK
+      - name: Build signed release APK
+        if: ${{ hashFiles('mobile/pubspec.yaml') != '' && github.event_name != 'pull_request' }}
         working-directory: mobile
-        run: |
-          flutter pub get
-          flutter build apk --release --build-number=${{ github.run_number }}
+        run: flutter build apk --release --build-number=${{ github.run_number }}
 
       - name: Publish APK as a GitHub Release
+        if: ${{ hashFiles('mobile/pubspec.yaml') != '' && github.event_name != 'pull_request' }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
