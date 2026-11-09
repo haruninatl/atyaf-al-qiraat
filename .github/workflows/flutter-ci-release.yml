@@ -1,0 +1,111 @@
+name: Flutter CI and APK Release
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify Flutter environment
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Report Flutter and Dart versions
+        run: |
+          flutter --version
+          dart --version
+
+      - name: Verify Android build environment
+        run: flutter doctor -v
+
+      - name: Resolve Flutter dependencies
+        if: ${{ hashFiles('mobile/pubspec.yaml') != '' }}
+        working-directory: mobile
+        run: flutter pub get
+
+      - name: Analyze Flutter project
+        if: ${{ hashFiles('mobile/pubspec.yaml') != '' }}
+        working-directory: mobile
+        run: flutter analyze
+
+      - name: Run Flutter tests
+        if: ${{ hashFiles('mobile/pubspec.yaml') != '' }}
+        working-directory: mobile
+        run: flutter test
+
+  build-and-release:
+    name: Build signed APK and publish GitHub Release
+    runs-on: ubuntu-latest
+    needs: verify
+    if: ${{ github.event_name != 'pull_request' && hashFiles('mobile/pubspec.yaml') != '' }}
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Flutter stable
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Configure persistent Android release signing
+        env:
+          ATYAF_KEYSTORE_BASE64: ${{ secrets.ATYAF_KEYSTORE_BASE64 }}
+          ATYAF_KEYSTORE_PASSWORD: ${{ secrets.ATYAF_KEYSTORE_PASSWORD }}
+          ATYAF_KEY_ALIAS: ${{ secrets.ATYAF_KEY_ALIAS }}
+          ATYAF_KEY_PASSWORD: ${{ secrets.ATYAF_KEY_PASSWORD }}
+        run: |
+          if [ -z "$ATYAF_KEYSTORE_BASE64" ] || [ -z "$ATYAF_KEYSTORE_PASSWORD" ] || [ -z "$ATYAF_KEY_ALIAS" ] || [ -z "$ATYAF_KEY_PASSWORD" ]; then
+            echo "::error::Android signing secrets are missing. Configure ATYAF_KEYSTORE_BASE64, ATYAF_KEYSTORE_PASSWORD, ATYAF_KEY_ALIAS, and ATYAF_KEY_PASSWORD before publishing an APK."
+            exit 1
+          fi
+
+          echo "$ATYAF_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/atyaf-release.jks"
+          mkdir -p mobile/android
+          cat > mobile/android/key.properties <<EOF
+          storePassword=$ATYAF_KEYSTORE_PASSWORD
+          keyPassword=$ATYAF_KEY_PASSWORD
+          keyAlias=$ATYAF_KEY_ALIAS
+          storeFile=$RUNNER_TEMP/atyaf-release.jks
+          EOF
+
+      - name: Build release APK
+        working-directory: mobile
+        run: |
+          flutter pub get
+          flutter build apk --release --build-number=${{ github.run_number }}
+
+      - name: Publish APK as a GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Atyaf al-Qiraat build ${{ github.run_number }}
+          body: |
+            Automated signed development build of أطياف القراءات.
+
+            Built from commit ${{ github.sha }} after CI verification passed.
+          files: mobile/build/app/outputs/flutter-apk/*.apk
+          fail_on_unmatched_files: true
+          make_latest: true
