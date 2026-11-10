@@ -81,6 +81,11 @@ class DatasetImportCoordinator {
         'active',
       ],
     );
+    await database.customStatement(
+      "UPDATE dataset_releases SET status = 'active' "
+      "WHERE id = ? AND status != 'succeeded'",
+      [releaseId],
+    );
 
     final importId = _idGenerator();
     await database.customStatement(
@@ -248,8 +253,9 @@ class DatasetImportCoordinator {
     ).get();
     if (rows.isNotEmpty) {
       await database.customStatement(
-        'UPDATE dataset_releases SET status = ? WHERE id = ?',
-        [status, rows.single.read<String>('dataset_release_id')],
+        'UPDATE dataset_releases SET status = ? '
+        'WHERE id = ? AND status != ?',
+        [status, rows.single.read<String>('dataset_release_id'), 'succeeded'],
       );
     }
   }
