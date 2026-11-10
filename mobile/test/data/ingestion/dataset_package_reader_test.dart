@@ -209,6 +209,70 @@ void main() {
       ),
     );
   });
+
+  test('rejects duplicate Ayah, Variant, and Qari natural unique keys',
+      () async {
+    Future<void> expectNaturalKeyFailure(
+      String entity,
+      List<Map<String, dynamic>> records,
+    ) async {
+      final manifestPath = File('${packageDirectory.path}/manifest.json');
+      final manifest =
+          jsonDecode(await manifestPath.readAsString()) as Map<String, dynamic>;
+      if (!(manifest['included_entities'] as List).contains(entity)) {
+        (manifest['included_entities'] as List).add(entity);
+      }
+      manifest['record_counts'][entity] = records.length;
+      await manifestPath.writeAsString(jsonEncode(manifest));
+      await File('${packageDirectory.path}/$entity.json')
+          .writeAsString(jsonEncode(records));
+
+      await expectLater(
+        reader.readAndValidate(packageDirectory),
+        throwsA(
+          isA<DatasetPackageValidationException>().having(
+            (error) => error.errors.join('\\n'),
+            'errors',
+            contains('duplicate natural unique key'),
+          ),
+        ),
+      );
+    }
+
+    final ayah = jsonDecode(
+      await File('${packageDirectory.path}/ayahs.json').readAsString(),
+    ).single as Map<String, dynamic>;
+    await expectNaturalKeyFailure('ayahs', [
+      Map<String, dynamic>.from(ayah),
+      {...ayah, 'id': 'ayah-test-2'},
+    ]);
+
+    await _writeBasePackage(packageDirectory);
+    final variant = jsonDecode(
+      await File('${packageDirectory.path}/variants.json').readAsString(),
+    ).single as Map<String, dynamic>;
+    await expectNaturalKeyFailure('variants', [
+      Map<String, dynamic>.from(variant),
+      {...variant, 'id': 'variant-test-2'},
+    ]);
+
+    await _writeBasePackage(packageDirectory);
+    await expectNaturalKeyFailure('qaris', [
+      {
+        'id': 'qari-test-1',
+        'name_ar': 'قَارِئٌ أَوَّلُ',
+        'canonical_order': 1,
+        'created_at': 'test-fixture',
+      },
+      {
+        'id': 'qari-test-2',
+        'name_ar': 'قَارِئٌ ثَانٍ',
+        'canonical_order': 1,
+        'created_at': 'test-fixture',
+      },
+    ]);
+  });
+
 }
 
 Future<void> _writeBasePackage(Directory directory) async {
