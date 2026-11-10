@@ -71,7 +71,7 @@ class DatasetDatabasePreflight {
 
   final AppDatabase database;
 
-  static const Map<String, _EntityMapping> _mappings = {
+  static final Map<String, _EntityMapping> _mappings = {
     'ayahs': _EntityMapping('ayahs', {
       'id': 'id',
       'surah_number': 'surah_number',
