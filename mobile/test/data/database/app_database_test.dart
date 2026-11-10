@@ -13,16 +13,16 @@ void main() {
     await database.close();
   });
 
-  test('creates the Stage 3 and Stage 4 tables at schema version 3',
+  test('creates the Stage 3, Stage 4, and Stage 5 tables at schema version 4',
       () async {
-    expect(database.schemaVersion, 3);
+    expect(database.schemaVersion, 4);
 
     final tables = await database
         .customSelect(
           "SELECT name FROM sqlite_master "
           "WHERE type = 'table' AND name IN "
           "('ayahs', 'variants', 'variant_readings', 'qaris', 'riwayat', "
-          "'turuq', 'transmission_associations')",
+          "'turuq', 'transmission_associations', 'rules', 'variant_rules', 'references', 'meaning_insights', 'scholarly_claims', 'claim_references')",
         )
         .get();
 
@@ -34,6 +34,12 @@ void main() {
       'riwayat',
       'turuq',
       'transmission_associations',
+      'rules',
+      'variant_rules',
+      'references',
+      'meaning_insights',
+      'scholarly_claims',
+      'claim_references',
     });
   });
 
@@ -289,4 +295,173 @@ void main() {
 
     expect(row.read<String>('reading_text_ar'), original);
   });
+
+  test('creates Stage 5 tables and enforces Variant–Rule relationships',
+      () async {
+    final tables = await database
+        .customSelect(
+          "SELECT name FROM sqlite_master WHERE type = 'table' AND name IN "
+          "('rules', 'variant_rules', 'references', 'meaning_insights', "
+          "'scholarly_claims', 'claim_references')",
+        )
+        .get();
+
+    expect(tables.map((row) => row.read<String>('name')).toSet(), {
+      'rules',
+      'variant_rules',
+      'references',
+      'meaning_insights',
+      'scholarly_claims',
+      'claim_references',
+    });
+
+    await database.customStatement(
+      "INSERT INTO ayahs (id, surah_number, ayah_number, arabic_text, created_at) "
+      "VALUES ('a-1', 1, 1, 'بِسْمِ اللَّهِ', '2026-11-09')",
+    );
+    await database.customStatement(
+      "INSERT INTO variants (id, ayah_id, variant_code, created_at, updated_at) "
+      "VALUES ('v-1', 'a-1', 'V-001', '2026-11-09', '2026-11-09')",
+    );
+    await database.customStatement(
+      "INSERT INTO rules (id, name_ar, created_at) "
+      "VALUES ('rule-1', 'إِدْغَام', '2026-11-09')",
+    );
+    await database.customStatement(
+      "INSERT INTO variant_rules (variant_id, rule_id) "
+      "VALUES ('v-1', 'rule-1')",
+    );
+
+    final link = await database
+        .customSelect(
+          "SELECT COUNT(*) AS count FROM variant_rules "
+          "WHERE variant_id = 'v-1' AND rule_id = 'rule-1'",
+        )
+        .getSingle();
+    expect(link.read<int>('count'), 1);
+
+    await expectLater(
+      database.customStatement(
+        "INSERT INTO variant_rules (variant_id, rule_id) "
+        "VALUES ('missing-variant', 'rule-1')",
+      ),
+      throwsA(anything),
+    );
+  });
+
+  test('enforces exactly one scholarly claim subject and claim references',
+      () async {
+    await database.customStatement(
+      "INSERT INTO ayahs (id, surah_number, ayah_number, arabic_text, created_at) "
+      "VALUES ('a-1', 1, 1, 'بِسْمِ اللَّهِ', '2026-11-09')",
+    );
+    await database.customStatement(
+      "INSERT INTO variants (id, ayah_id, variant_code, created_at, updated_at) "
+      "VALUES ('v-1', 'a-1', 'V-001', '2026-11-09', '2026-11-09')",
+    );
+    await database.customStatement(
+      "INSERT INTO variant_readings (id, variant_id, reading_text_ar, created_at) "
+      "VALUES ('vr-1', 'v-1', 'مَالِكِ', '2026-11-09')",
+    );
+    await database.customStatement(
+      "INSERT INTO qaris (id, name_ar, canonical_order, created_at) "
+      "VALUES ('q-1', 'نَافِع', 1, '2026-11-09')",
+    );
+    await database.customStatement(
+      "INSERT INTO riwayat (id, qari_id, name_ar, created_at) "
+      "VALUES ('r-1', 'q-1', 'وَرْش', '2026-11-09')",
+    );
+    await database.customStatement(
+      "INSERT INTO turuq (id, riwayah_id, name_ar, created_at) "
+      "VALUES ('t-1', 'r-1', 'طَرِيق', '2026-11-09')",
+    );
+    await database.customStatement(
+      "INSERT INTO transmission_associations "
+      "(id, variant_reading_id, tariq_id, created_at) "
+      "VALUES ('ta-1', 'vr-1', 't-1', '2026-11-09')",
+    );
+    await database.customStatement(
+      "INSERT INTO rules (id, name_ar, created_at) "
+      "VALUES ('rule-1', 'إِدْغَام', '2026-11-09')",
+    );
+    await database.customStatement(
+      "INSERT INTO meaning_insights "
+      "(id, variant_id, insight_type, interpretation_status, created_at, updated_at) "
+      "VALUES ('mi-1', 'v-1', 'linguistic_observation', 'unreviewed', "
+      "'2026-11-09', '2026-11-09')",
+    );
+    await database.customStatement(
+      'INSERT INTO "references" (id, title_ar, created_at) '
+      "VALUES ('ref-1', 'النَّشْر', '2026-11-09')",
+    );
+
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, variant_id, verification_status, created_at) "
+      "VALUES ('claim-1', 'scholarly_statement', 'v-1', 'unreviewed', '2026-11-09')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, variant_reading_id, verification_status, created_at) "
+      "VALUES ('claim-2', 'reading_attribution', 'vr-1', 'unreviewed', '2026-11-09')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, transmission_association_id, verification_status, created_at) "
+      "VALUES ('claim-3', 'transmission_fact', 'ta-1', 'unreviewed', '2026-11-09')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, meaning_insight_id, verification_status, created_at) "
+      "VALUES ('claim-4', 'interpretive_commentary', 'mi-1', 'unreviewed', '2026-11-09')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, rule_id, verification_status, created_at) "
+      "VALUES ('claim-5', 'rule_statement', 'rule-1', 'unreviewed', '2026-11-09')",
+    );
+
+    await database.customStatement(
+      "INSERT INTO claim_references "
+      "(claim_id, reference_id, citation_detail, quotation_ar, quotation_en) "
+      "VALUES ('claim-1', 'ref-1', 'vol. 1, p. 10', 'نص عربي', 'English translation')",
+    );
+
+    final citation = await database
+        .customSelect(
+          "SELECT COUNT(*) AS count FROM claim_references "
+          "WHERE claim_id = 'claim-1' AND reference_id = 'ref-1'",
+        )
+        .getSingle();
+    expect(citation.read<int>('count'), 1);
+
+    await expectLater(
+      database.customStatement(
+        "INSERT INTO scholarly_claims "
+        "(id, claim_type, verification_status, created_at) "
+        "VALUES ('claim-none', 'scholarly_statement', 'unreviewed', '2026-11-09')",
+      ),
+      throwsA(anything),
+    );
+    await expectLater(
+      database.customStatement(
+        "INSERT INTO scholarly_claims "
+        "(id, claim_type, variant_id, variant_reading_id, "
+        "verification_status, created_at) "
+        "VALUES ('claim-two', 'scholarly_statement', 'v-1', 'vr-1', "
+        "'unreviewed', '2026-11-09')",
+      ),
+      throwsA(anything),
+    );
+    await expectLater(
+      database.customStatement(
+        "INSERT INTO scholarly_claims "
+        "(id, claim_type, variant_id, verification_status, created_at) "
+        "VALUES ('claim-invalid-fk', 'scholarly_statement', 'missing', "
+        "'unreviewed', '2026-11-09')",
+      ),
+      throwsA(anything),
+    );
+  });
+
 }
