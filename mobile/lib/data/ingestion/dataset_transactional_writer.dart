@@ -131,9 +131,39 @@ class DatasetTransactionalWriter {
       throw ArgumentError('Package contains an unsupported entity type.');
     }
 
+    if (preparation.preflight.releaseId != preparation.session.releaseId) {
+      throw StateError('Preflight release identity does not match the import session.');
+    }
+
     final decisions = <String, DatasetRecordPreflight>{};
     for (final item in preparation.preflight.records) {
-      decisions[_decisionKey(item.entityType, item.recordKey)] = item;
+      final key = _decisionKey(item.entityType, item.recordKey);
+      if (decisions.containsKey(key)) {
+        throw StateError('Preflight contains a duplicate record decision: $key');
+      }
+      decisions[key] = item;
+    }
+
+    final expectedDecisionKeys = <String>{};
+    for (final entity in entities) {
+      final mapping = _mappings[entity];
+      if (mapping == null) {
+        throw StateError('No mapping for entity $entity');
+      }
+      for (final record in package.records[entity] ?? const []) {
+        final recordKey = mapping.keyFields
+            .map((field) => '$field=${record[field]}')
+            .join('|');
+        final key = _decisionKey(entity, recordKey);
+        if (!expectedDecisionKeys.add(key)) {
+          throw StateError('Package contains a duplicate record key: $key');
+        }
+      }
+    }
+    if (decisions.length != expectedDecisionKeys.length ||
+        !decisions.keys.toSet().containsAll(expectedDecisionKeys) ||
+        !expectedDecisionKeys.containsAll(decisions.keys)) {
+      throw StateError('Preflight decisions do not exactly match package records.');
     }
 
     final processed = entities.fold<int>(
@@ -166,6 +196,9 @@ class DatasetTransactionalWriter {
               inserted++;
             }
           }
+        }
+        if (inserted + noOp != processed) {
+          throw StateError('Written record counters do not match package record count.');
         }
       });
     } on Object catch (error, stackTrace) {
