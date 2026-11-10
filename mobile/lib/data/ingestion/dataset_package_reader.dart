@@ -96,13 +96,14 @@ class DatasetPackageReader {
   final Map<String, JsonSchema> _entityValidators;
 
   static Future<DatasetPackageReader> fromAssets({
-    AssetBundle bundle = rootBundle,
+    AssetBundle? bundle,
   }) async {
+    final assets = bundle ?? rootBundle;
     final manifestSchema = jsonDecode(
-      await bundle.loadString('assets/dataset_schemas/manifest.schema.json'),
+      await assets.loadString('assets/dataset_schemas/manifest.schema.json'),
     ) as Map<String, dynamic>;
     final entitiesSchema = jsonDecode(
-      await bundle.loadString('assets/dataset_schemas/entities.schema.json'),
+      await assets.loadString('assets/dataset_schemas/entities.schema.json'),
     ) as Map<String, dynamic>;
     return DatasetPackageReader(
       manifestSchema: manifestSchema,
