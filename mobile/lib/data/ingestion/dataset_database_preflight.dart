@@ -362,7 +362,7 @@ class DatasetDatabasePreflight {
 }
 
 class _EntityMapping {
-  const _EntityMapping(this.tableName, this.columns, this.keyFields);
+  _EntityMapping(this.tableName, this.columns, this.keyFields);
 
   final String tableName;
   final Map<String, String> columns;
