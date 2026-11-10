@@ -13,12 +13,14 @@ class DatasetImportSession {
   const DatasetImportSession({
     required this.importId,
     required this.releaseId,
-    required this.package,
+    required this.manifest,
+    this.package,
   });
 
   final String importId;
   final String releaseId;
-  final DatasetPackage package;
+  final Map<String, dynamic> manifest;
+  final DatasetPackage? package;
 }
 
 class DatasetImportPreparation {
@@ -60,13 +62,42 @@ class DatasetImportCoordinator {
   ///
   /// Existing release metadata is never overwritten. A retry always receives
   /// a new import-attempt ID.
-  Future<DatasetImportSession> startAttempt(DatasetPackage package) async {
+  Future<DatasetImportSession> startAttempt(DatasetPackage package) =>
+      _startAttempt(manifest: package.manifest, package: package);
+
+  /// Starts tracking after the manifest is readable but before entity
+  /// structural validation. This lets validation failures be audited.
+  Future<DatasetImportSession> startAttemptFromManifest(
+    Map<String, dynamic> manifest,
+  ) =>
+      _startAttempt(manifest: manifest);
+
+  Future<DatasetImportSession> _startAttempt({
+    required Map<String, dynamic> manifest,
+    DatasetPackage? package,
+  }) async {
+    final datasetId = manifest['dataset_id'];
+    final version = manifest['version'];
+    final schemaVersion = manifest['schema_version'];
+    final createdAt = manifest['created_at'];
+    if (datasetId is! String ||
+        datasetId.isEmpty ||
+        version is! String ||
+        version.isEmpty ||
+        schemaVersion is! int ||
+        createdAt is! String ||
+        createdAt.isEmpty) {
+      throw ArgumentError(
+        'A readable manifest with dataset_id, version, schema_version, '
+        'and created_at is required to create an import attempt.',
+      );
+    }
+
     final now = _clock().toUtc().toIso8601String();
     final releaseId = DatasetDatabasePreflight.releaseIdFor(
-      package.datasetId,
-      package.version,
+      datasetId,
+      version,
     );
-    final manifest = package.manifest;
 
     await database.customStatement(
       'INSERT OR IGNORE INTO dataset_releases '
@@ -74,10 +105,10 @@ class DatasetImportCoordinator {
       'VALUES (?, ?, ?, ?, ?, ?)',
       [
         releaseId,
-        package.version,
+        version,
         manifest['description'],
-        manifest['created_at'],
-        manifest['schema_version'],
+        createdAt,
+        schemaVersion,
         'active',
       ],
     );
@@ -99,6 +130,7 @@ class DatasetImportCoordinator {
     return DatasetImportSession(
       importId: importId,
       releaseId: releaseId,
+      manifest: Map<String, dynamic>.unmodifiable(manifest),
       package: package,
     );
   }
@@ -109,11 +141,24 @@ class DatasetImportCoordinator {
   /// failed. A successful result remains active for the transactional writer.
   Future<DatasetImportPreparation> prepare({
     required DatasetImportSession session,
+    DatasetPackage? package,
     ScholarlyAuthorizationAssertion? authorization,
   }) async {
+    final validatedPackage = session.package ?? package;
+    if (validatedPackage == null) {
+      throw ArgumentError(
+        'A structurally validated DatasetPackage is required for preflight.',
+      );
+    }
+    if (validatedPackage.datasetId != session.manifest['dataset_id'] ||
+        validatedPackage.version != session.manifest['version']) {
+      throw ArgumentError(
+        'The validated package identity does not match the tracked manifest.',
+      );
+    }
     final dependencies = await preflight.loadAvailableDependencyReferences();
     final result = await preflight.analyze(
-      session.package,
+      validatedPackage,
       authorization: authorization,
       availableDependencyReferences: dependencies,
     );
