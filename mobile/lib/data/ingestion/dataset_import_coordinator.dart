@@ -1,0 +1,261 @@
+import 'dart:math';
+
+import 'package:drift/drift.dart';
+
+import '../database/app_database.dart';
+import 'dataset_database_preflight.dart';
+import 'dataset_package_reader.dart';
+
+/// One tracked attempt for a package release.
+///
+/// The attempt row is created before preflight and is never reused for retries.
+class DatasetImportSession {
+  const DatasetImportSession({
+    required this.importId,
+    required this.releaseId,
+    required this.package,
+  });
+
+  final String importId;
+  final String releaseId;
+  final DatasetPackage package;
+}
+
+class DatasetImportPreparation {
+  const DatasetImportPreparation({
+    required this.session,
+    required this.preflight,
+  });
+
+  final DatasetImportSession session;
+  final DatasetPreflightResult preflight;
+
+  bool get canProceed => preflight.canImport;
+}
+
+/// Coordinates release identity, attempt tracking, authorization, and
+/// durable diagnostics. Production record writes belong to the transactional
+/// writer and are deliberately not implemented here.
+class DatasetImportCoordinator {
+  DatasetImportCoordinator({
+    required this.database,
+    required this.preflight,
+    DateTime Function()? clock,
+    String Function()? idGenerator,
+  })  : _clock = clock ?? DateTime.now,
+        _idGenerator = idGenerator ?? _newId;
+
+  final AppDatabase database;
+  final DatasetDatabasePreflight preflight;
+  final DateTime Function() _clock;
+  final String Function() _idGenerator;
+
+  static String _newId() {
+    final random = Random.secure();
+    final bytes = List<int>.generate(16, (_) => random.nextInt(256));
+    return bytes.map((byte) => byte.toRadixString(16).padLeft(2, '0')).join();
+  }
+
+  /// Creates/resolves the immutable release identity and starts a new attempt.
+  ///
+  /// Existing release metadata is never overwritten. A retry always receives
+  /// a new import-attempt ID.
+  Future<DatasetImportSession> startAttempt(DatasetPackage package) async {
+    final now = _clock().toUtc().toIso8601String();
+    final releaseId = DatasetDatabasePreflight.releaseIdFor(
+      package.datasetId,
+      package.version,
+    );
+    final manifest = package.manifest;
+
+    await database.customStatement(
+      'INSERT OR IGNORE INTO dataset_releases '
+      '(id, version, description, created_at, schema_version, status) '
+      'VALUES (?, ?, ?, ?, ?, ?)',
+      [
+        releaseId,
+        package.version,
+        manifest['description'],
+        manifest['created_at'],
+        manifest['schema_version'],
+        'active',
+      ],
+    );
+
+    final importId = _idGenerator();
+    await database.customStatement(
+      'INSERT INTO dataset_imports '
+      '(id, dataset_release_id, started_at, status, records_processed, '
+      'records_inserted, records_updated, records_rejected, error_count) '
+      'VALUES (?, ?, ?, ?, 0, 0, 0, 0, 0)',
+      [importId, releaseId, now, 'active'],
+    );
+
+    return DatasetImportSession(
+      importId: importId,
+      releaseId: releaseId,
+      package: package,
+    );
+  }
+
+  /// Applies the explicit authorization gate and read-only database preflight.
+  ///
+  /// Any blocking diagnostics are durably recorded and the attempt is marked
+  /// failed. A successful result remains active for the transactional writer.
+  Future<DatasetImportPreparation> prepare({
+    required DatasetImportSession session,
+    ScholarlyAuthorizationAssertion? authorization,
+  }) async {
+    final dependencies = await preflight.loadAvailableDependencyReferences();
+    final result = await preflight.analyze(
+      session.package,
+      authorization: authorization,
+      availableDependencyReferences: dependencies,
+    );
+
+    final processed = result.records.length;
+    final rejected = result.records
+        .where((record) => record.disposition == ExistingRecordDisposition.conflict)
+        .length;
+
+    if (!result.canImport) {
+      await _persistDiagnostics(
+        session: session,
+        messages: result.errors,
+        processed: processed,
+        rejected: rejected,
+      );
+      await _finishAttempt(
+        session.importId,
+        status: 'failed',
+        completedAt: _clock().toUtc().toIso8601String(),
+      );
+    } else {
+      await database.customStatement(
+        'UPDATE dataset_imports SET records_processed = ?, '
+        'records_rejected = ? WHERE id = ? AND status = ?',
+        [processed, rejected, session.importId, 'active'],
+      );
+    }
+
+    return DatasetImportPreparation(session: session, preflight: result);
+  }
+
+  /// Persists an operational failure outside any production-data transaction.
+  /// Package-level diagnostics intentionally have NULL record/entity fields.
+  Future<void> recordFailure({
+    required DatasetImportSession session,
+    required String errorCode,
+    required String errorMessage,
+    String? recordId,
+    String? entityType,
+    int recordsProcessed = 0,
+    int recordsRejected = 0,
+  }) async {
+    await _persistDiagnostics(
+      session: session,
+      messages: ['$errorCode: $errorMessage'],
+      processed: recordsProcessed,
+      rejected: recordsRejected,
+      recordId: recordId,
+      entityType: entityType,
+      errorCode: errorCode,
+    );
+    await _finishAttempt(
+      session.importId,
+      status: 'failed',
+      completedAt: _clock().toUtc().toIso8601String(),
+    );
+  }
+
+  /// Marks abandoned active attempts interrupted. It never resumes an attempt.
+  Future<int> recoverInterruptedImports() async {
+    final now = _clock().toUtc().toIso8601String();
+    final active = await database.customSelect(
+      "SELECT id, dataset_release_id FROM dataset_imports "
+      "WHERE status = 'active' AND completed_at IS NULL",
+    ).get();
+
+    if (active.isEmpty) return 0;
+
+    await database.transaction(() async {
+      await database.customStatement(
+        "UPDATE dataset_imports SET status = 'interrupted', completed_at = ? "
+        "WHERE status = 'active' AND completed_at IS NULL",
+        [now],
+      );
+      for (final row in active) {
+        await database.customStatement(
+          "UPDATE dataset_releases SET status = 'interrupted' "
+          "WHERE id = ? AND status = 'active'",
+          [row.read<String>('dataset_release_id')],
+        );
+      }
+    });
+
+    return active.length;
+  }
+
+  Future<void> _persistDiagnostics({
+    required DatasetImportSession session,
+    required List<String> messages,
+    required int processed,
+    required int rejected,
+    String? recordId,
+    String? entityType,
+    String? errorCode,
+  }) async {
+    final now = _clock().toUtc().toIso8601String();
+    var persisted = 0;
+    for (final message in messages) {
+      final code = errorCode ?? _codeFromMessage(message);
+      await database.customStatement(
+        'INSERT INTO import_errors '
+        '(id, import_id, record_id, entity_type, error_code, error_message, created_at) '
+        'VALUES (?, ?, ?, ?, ?, ?, ?)',
+        [
+          _idGenerator(),
+          session.importId,
+          recordId,
+          entityType,
+          code,
+          message,
+          now,
+        ],
+      );
+      persisted++;
+    }
+
+    await database.customStatement(
+      'UPDATE dataset_imports SET records_processed = ?, records_rejected = ?, '
+      'error_count = error_count + ? WHERE id = ?',
+      [processed, rejected, persisted, session.importId],
+    );
+  }
+
+  Future<void> _finishAttempt(
+    String importId, {
+    required String status,
+    required String completedAt,
+  }) async {
+    await database.customStatement(
+      'UPDATE dataset_imports SET status = ?, completed_at = ? WHERE id = ?',
+      [status, completedAt, importId],
+    );
+    final rows = await database.customSelect(
+      'SELECT dataset_release_id FROM dataset_imports WHERE id = ?',
+      variables: [Variable.withString(importId)],
+    ).get();
+    if (rows.isNotEmpty) {
+      await database.customStatement(
+        'UPDATE dataset_releases SET status = ? WHERE id = ?',
+        [status, rows.single.read<String>('dataset_release_id')],
+      );
+    }
+  }
+
+  String _codeFromMessage(String message) {
+    final separator = message.indexOf(':');
+    return separator > 0 ? message.substring(0, separator) : 'IMPORT_ERROR';
+  }
+}
