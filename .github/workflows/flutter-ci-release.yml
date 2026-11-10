@@ -37,6 +37,10 @@ jobs:
         working-directory: mobile
         run: flutter pub get
 
+      - name: Generate Drift database code
+        working-directory: mobile
+        run: dart run build_runner build --delete-conflicting-outputs
+
       - name: Analyze Flutter project
         if: ${{ hashFiles('mobile/pubspec.yaml') != '' }}
         working-directory: mobile
