@@ -30,3 +30,6 @@ Database Foundation v1.0 — Stage 4: Transmission Tables — complete
 - Stage 4 (Transmission Tables): implementation and verification complete. Qari, Riwayah, Tariq, and TransmissionAssociation are implemented; Drift generation, Flutter analysis, and tests passed in [CI run 42749721945](https://github.com/haruninatl/atyaf-al-qiraat/actions/runs/42749721945).
 
 The original Database Schema Specification v1.0 (Sections 1–17) is preserved in `docs/database-schema-v1.md`. Approved technical clarifications and amendments (Sections 18–25) are preserved in `docs/database-schema-v1-clarifications.md`. Read both documents together.
+
+
+- Stage 5 (Scholarly Structure): implementation committed; CI verification pending. Scope includes Rules and Variant–Rule relationships, References, MeaningInsights, ScholarlyClaims, and ClaimReferences.
