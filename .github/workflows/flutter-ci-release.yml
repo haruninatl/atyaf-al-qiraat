@@ -63,11 +63,11 @@ jobs:
           echo "$ATYAF_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/atyaf-release.jks"
           mkdir -p mobile/android
           cat > mobile/android/key.properties <<EOF
-storePassword=$ATYAF_KEYSTORE_PASSWORD
-keyPassword=$ATYAF_KEY_PASSWORD
-keyAlias=$ATYAF_KEY_ALIAS
-storeFile=$RUNNER_TEMP/atyaf-release.jks
-EOF
+          storePassword=$ATYAF_KEYSTORE_PASSWORD
+          keyPassword=$ATYAF_KEY_PASSWORD
+          keyAlias=$ATYAF_KEY_ALIAS
+          storeFile=$RUNNER_TEMP/atyaf-release.jks
+          EOF
 
       - name: Build signed release APK
         if: ${{ hashFiles('mobile/pubspec.yaml') != '' && github.event_name != 'pull_request' }}
