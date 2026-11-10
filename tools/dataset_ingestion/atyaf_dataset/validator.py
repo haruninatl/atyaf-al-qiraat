@@ -140,6 +140,7 @@ def validate_package(
 
         ids: set[str] = set()
         seen_composites: set[tuple[Any, ...]] = set()
+        seen_natural_keys: set[tuple[Any, ...]] = set()
         for index, record in enumerate(records):
             label = f"{filename}[{index}]"
             errors.extend(_schema_errors(record, definition, label))
@@ -158,6 +159,13 @@ def validate_package(
                 if key in seen_composites:
                     errors.append(f"{label}: duplicate composite key {composite_fields}={key!r}")
                 seen_composites.add(key)
+
+            unique_fields = NATURAL_UNIQUE_KEYS.get(entity)
+            if unique_fields:
+                key = tuple(record.get(field) for field in unique_fields)
+                if key in seen_natural_keys:
+                    errors.append(f"{label}: duplicate natural unique key {unique_fields}={key!r}")
+                seen_natural_keys.add(key)
 
         ids_by_entity[entity] = ids
 
