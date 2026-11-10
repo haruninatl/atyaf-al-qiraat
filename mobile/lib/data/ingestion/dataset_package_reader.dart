@@ -195,6 +195,7 @@ class DatasetPackageReader {
 
       final ids = <String>{};
       final composites = <String>{};
+      final naturalKeys = <String>{};
       final validRecords = <Map<String, dynamic>>[];
 
       for (var index = 0; index < decodedRecords.length; index++) {
@@ -219,6 +220,16 @@ class DatasetPackageReader {
           final key = jsonEncode(fields.map((field) => record[field]).toList());
           if (!composites.add(key)) {
             errors.add('$label: duplicate composite key $fields');
+          }
+        }
+
+        final uniqueFields = _naturalUniqueKeys[entity];
+        if (uniqueFields != null) {
+          final key = jsonEncode(
+            uniqueFields.map((field) => record[field]).toList(),
+          );
+          if (!naturalKeys.add(key)) {
+            errors.add('$label: duplicate natural unique key $uniqueFields');
           }
         }
       }
