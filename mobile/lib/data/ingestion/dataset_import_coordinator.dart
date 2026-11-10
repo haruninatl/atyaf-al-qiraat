@@ -259,6 +259,9 @@ class DatasetImportCoordinator {
     var persisted = 0;
     for (final message in messages) {
       final code = errorCode ?? _codeFromMessage(message);
+      final location = recordId == null && entityType == null
+          ? _locationFromPreflightMessage(message)
+          : null;
       await database.customStatement(
         'INSERT INTO import_errors '
         '(id, import_id, record_id, entity_type, error_code, error_message, created_at) '
@@ -266,8 +269,8 @@ class DatasetImportCoordinator {
         [
           _idGenerator(),
           session.importId,
-          recordId,
-          entityType,
+          recordId ?? location?.recordId,
+          entityType ?? location?.entityType,
           code,
           message,
           now,
@@ -303,6 +306,27 @@ class DatasetImportCoordinator {
         [status, rows.single.read<String>('dataset_release_id'), 'succeeded'],
       );
     }
+  }
+
+  ({String? recordId, String? entityType}) _locationFromPreflightMessage(
+    String message,
+  ) {
+    const prefix = 'RECORD_CONTENT_CONFLICT: ';
+    if (!message.startsWith(prefix)) {
+      return (recordId: null, entityType: null);
+    }
+
+    final details = message.substring(prefix.length).split(' ');
+    if (details.length < 2 || details[0].isEmpty) {
+      return (recordId: null, entityType: null);
+    }
+
+    final entity = details[0];
+    final key = details[1];
+    if (key.startsWith('id=') && key.length > 3) {
+      return (recordId: key.substring(3), entityType: entity);
+    }
+    return (recordId: null, entityType: entity);
   }
 
   String _codeFromMessage(String message) {
