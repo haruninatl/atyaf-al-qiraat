@@ -208,4 +208,54 @@ void main() {
     );
     expect(result.canImport, isTrue);
   });
+
+  for (final entity in ['ayahs', 'variants', 'qaris']) {
+    test('$entity natural unique-key collision is rejected', () async {
+      final existing = fixtures[entity]!.single;
+      final columns = existing.keys.map((key) => '"$key"').join(', ');
+      final placeholders = List.filled(existing.length, '?').join(', ');
+      await database.customStatement(
+        'INSERT INTO "$entity" ($columns) VALUES ($placeholders)',
+        existing.values.toList(),
+      );
+
+      final incoming = Map<String, dynamic>.from(existing)
+        ..['id'] = 'different-stable-id';
+      final package = DatasetPackage(
+        manifest: {
+          'dataset_id': 'natural-key-fixture',
+          'version': '1.0.0',
+          'schema_version': 1,
+          'description': 'Synthetic unique-key test',
+          'created_at': timestamp,
+          'included_entities': [entity],
+          'record_counts': {entity: 1},
+          'dependencies': <String>[],
+          'approval_status': 'synthetic-test-only',
+        },
+        records: {entity: [incoming]},
+      );
+
+      final result = await preflight.analyze(
+        package,
+        authorization: const ScholarlyAuthorizationAssertion(
+          datasetId: 'natural-key-fixture',
+          version: '1.0.0',
+          authorizationReference: 'synthetic-test-authorization',
+        ),
+      );
+
+      expect(result.records, hasLength(1));
+      expect(
+        result.records.single.disposition,
+        ExistingRecordDisposition.conflict,
+      );
+      expect(result.canImport, isFalse);
+      expect(
+        result.errors.any((error) => error.contains('RECORD_CONTENT_CONFLICT')),
+        isTrue,
+      );
+    });
+  }
+
 }
