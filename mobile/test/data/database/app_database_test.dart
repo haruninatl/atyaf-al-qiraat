@@ -464,4 +464,175 @@ void main() {
     );
   });
 
+
+  test('creates Stage 6 import tracking tables at schema version 5', () async {
+    expect(database.schemaVersion, 5);
+
+    final rows = await database.customSelect(
+      "SELECT name FROM sqlite_master WHERE type = 'table' AND name IN "
+      "('dataset_releases', 'dataset_imports', 'import_errors')",
+    ).get();
+
+    expect(rows.map((row) => row.read<String>('name')).toSet(), {
+      'dataset_releases',
+      'dataset_imports',
+      'import_errors',
+    });
+
+    final importIndexes = await database
+        .customSelect('PRAGMA index_list(dataset_imports)')
+        .get();
+    final errorIndexes = await database
+        .customSelect('PRAGMA index_list(import_errors)')
+        .get();
+
+    expect(
+      importIndexes.map((row) => row.read<String>('name')),
+      contains('idx_dataset_imports_dataset_release_id'),
+    );
+    expect(
+      errorIndexes.map((row) => row.read<String>('name')),
+      contains('idx_import_errors_import_id'),
+    );
+  });
+
+  test('requires release and import status and defaults all counters to zero',
+      () async {
+    await database.customStatement(
+      "INSERT INTO dataset_releases "
+      "(id, version, created_at, schema_version, status) "
+      "VALUES ('release-1', '1.0.0', '2026-11-10T00:00:00Z', 1, 'registered')",
+    );
+    await database.customStatement(
+      "INSERT INTO dataset_imports "
+      "(id, dataset_release_id, started_at, status) "
+      "VALUES ('import-1', 'release-1', '2026-11-10T00:01:00Z', 'in_progress')",
+    );
+
+    final row = await database.customSelect(
+      "SELECT records_processed, records_inserted, records_updated, "
+      "records_rejected, error_count, completed_at "
+      "FROM dataset_imports WHERE id = 'import-1'",
+    ).getSingle();
+
+    expect(row.read<int>('records_processed'), 0);
+    expect(row.read<int>('records_inserted'), 0);
+    expect(row.read<int>('records_updated'), 0);
+    expect(row.read<int>('records_rejected'), 0);
+    expect(row.read<int>('error_count'), 0);
+    expect(row.data['completed_at'], isNull);
+
+    await expectLater(
+      database.customStatement(
+        "INSERT INTO dataset_imports "
+        "(id, dataset_release_id, started_at) "
+        "VALUES ('import-no-status', 'release-1', '2026-11-10T00:02:00Z')",
+      ),
+      throwsA(anything),
+    );
+  });
+
+  test('supports package-level import errors with no record or entity type',
+      () async {
+    await database.customStatement(
+      "INSERT INTO dataset_releases "
+      "(id, version, created_at, schema_version, status) "
+      "VALUES ('release-1', '1.0.0', '2026-11-10T00:00:00Z', 1, 'registered')",
+    );
+    await database.customStatement(
+      "INSERT INTO dataset_imports "
+      "(id, dataset_release_id, started_at, status, error_count) "
+      "VALUES ('import-1', 'release-1', '2026-11-10T00:01:00Z', "
+      "'failed', 1)",
+    );
+    await database.customStatement(
+      "INSERT INTO import_errors "
+      "(id, import_id, error_code, error_message, created_at) "
+      "VALUES ('error-1', 'import-1', 'INVALID_MANIFEST', "
+      "'Manifest is invalid', '2026-11-10T00:01:01Z')",
+    );
+
+    final error = await database.customSelect(
+      "SELECT record_id, entity_type FROM import_errors WHERE id = 'error-1'",
+    ).getSingle();
+
+    expect(error.data['record_id'], isNull);
+    expect(error.data['entity_type'], isNull);
+  });
+
+  test('retains import logging after a production transaction rolls back',
+      () async {
+    await database.customStatement(
+      "INSERT INTO dataset_releases "
+      "(id, version, created_at, schema_version, status) "
+      "VALUES ('release-1', '1.0.0', '2026-11-10T00:00:00Z', 1, 'registered')",
+    );
+    await database.customStatement(
+      "INSERT INTO dataset_imports "
+      "(id, dataset_release_id, started_at, status) "
+      "VALUES ('import-1', 'release-1', '2026-11-10T00:01:00Z', 'in_progress')",
+    );
+
+    await expectLater(
+      database.transaction(() async {
+        await database.customStatement(
+          "INSERT INTO variants "
+          "(id, ayah_id, variant_code, created_at, updated_at) "
+          "VALUES ('variant-uncommitted', 'missing-ayah', 'V-FAIL', "
+          "'2026-11-10T00:01:02Z', '2026-11-10T00:01:02Z')",
+        );
+      }),
+      throwsA(anything),
+    );
+
+    await database.customStatement(
+      "INSERT INTO import_errors "
+      "(id, import_id, error_code, error_message, created_at) "
+      "VALUES ('error-1', 'import-1', 'FOREIGN_KEY_FAILURE', "
+      "'Production transaction rolled back', '2026-11-10T00:01:03Z')",
+    );
+    await database.customStatement(
+      "UPDATE dataset_imports SET status = 'failed', "
+      "completed_at = '2026-11-10T00:01:04Z', error_count = 1 "
+      "WHERE id = 'import-1'",
+    );
+
+    final productionRows = await database.customSelect(
+      "SELECT COUNT(*) AS count FROM variants "
+      "WHERE id = 'variant-uncommitted'",
+    ).getSingle();
+    final logRows = await database.customSelect(
+      "SELECT COUNT(*) AS count FROM import_errors WHERE import_id = 'import-1'",
+    ).getSingle();
+    final importRow = await database.customSelect(
+      "SELECT status, error_count FROM dataset_imports WHERE id = 'import-1'",
+    ).getSingle();
+
+    expect(productionRows.read<int>('count'), 0);
+    expect(logRows.read<int>('count'), 1);
+    expect(importRow.read<String>('status'), 'failed');
+    expect(importRow.read<int>('error_count'), 1);
+  });
+
+  test('enforces import tracking foreign keys', () async {
+    await expectLater(
+      database.customStatement(
+        "INSERT INTO dataset_imports "
+        "(id, dataset_release_id, started_at, status) "
+        "VALUES ('import-invalid', 'missing-release', "
+        "'2026-11-10T00:00:00Z', 'in_progress')",
+      ),
+      throwsA(anything),
+    );
+    await expectLater(
+      database.customStatement(
+        "INSERT INTO import_errors "
+        "(id, import_id, error_code, error_message, created_at) "
+        "VALUES ('error-invalid', 'missing-import', 'ERR', 'message', "
+        "'2026-11-10T00:00:00Z')",
+      ),
+      throwsA(anything),
+    );
+  });
+
 }
