@@ -1,6 +1,5 @@
 import 'package:drift/drift.dart';
 
-part 'tables.g.dart';
 
 @DataClassName('Ayah')
 @TableIndex(name: 'ux_ayahs_surah_ayah', columns: {#surahNumber, #ayahNumber}, unique: true)
