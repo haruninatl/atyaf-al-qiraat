@@ -490,18 +490,26 @@ void main() {
     ).getSingle();
     expect(ayahCount.read<int>('count'), 1);
 
-    final attempts = await database.customSelect(
+    final firstAttempt = await database.customSelect(
       'SELECT status, records_processed, records_inserted, records_updated, '
-      'records_rejected FROM dataset_imports ORDER BY started_at, id',
-    ).get();
-    expect(attempts, hasLength(2));
-    expect(attempts.every((row) => row.read<String>('status') == 'succeeded'),
-        isTrue);
-    expect(attempts[0].read<int>('records_inserted'), 1);
-    expect(attempts[1].read<int>('records_inserted'), 0);
-    expect(attempts[1].read<int>('records_processed'), 1);
-    expect(attempts[1].read<int>('records_updated'), 0);
-    expect(attempts[1].read<int>('records_rejected'), 0);
+      'records_rejected FROM dataset_imports WHERE id = ?',
+      variables: [Variable.withString(firstPreparation.session.importId)],
+    ).getSingle();
+    final secondAttempt = await database.customSelect(
+      'SELECT status, records_processed, records_inserted, records_updated, '
+      'records_rejected FROM dataset_imports WHERE id = ?',
+      variables: [Variable.withString(secondPreparation.session.importId)],
+    ).getSingle();
+
+    expect(firstPreparation.session.importId,
+        isNot(secondPreparation.session.importId));
+    expect(firstAttempt.read<String>('status'), 'succeeded');
+    expect(firstAttempt.read<int>('records_inserted'), 1);
+    expect(secondAttempt.read<String>('status'), 'succeeded');
+    expect(secondAttempt.read<int>('records_processed'), 1);
+    expect(secondAttempt.read<int>('records_inserted'), 0);
+    expect(secondAttempt.read<int>('records_updated'), 0);
+    expect(secondAttempt.read<int>('records_rejected'), 0);
   });
 
 }
