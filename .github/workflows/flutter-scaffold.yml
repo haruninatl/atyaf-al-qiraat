@@ -1,0 +1,55 @@
+name: Initialize Flutter Android Scaffold
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - ".github/workflows/flutter-scaffold.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  scaffold:
+    name: Generate the approved Flutter project
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Stop if a Flutter project already exists
+        id: guard
+        run: |
+          if [ -f mobile/pubspec.yaml ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+            echo "A Flutter project already exists at mobile/. No files will be changed."
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Set up Flutter stable
+        if: steps.guard.outputs.exists == 'false'
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Generate Android Flutter project
+        if: steps.guard.outputs.exists == 'false'
+        run: |
+          flutter create \
+            --platforms=android \
+            --org=com.haruninatl \
+            --project-name=atyafalqiraat \
+            mobile
+
+      - name: Commit generated scaffold
+        if: steps.guard.outputs.exists == 'false'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add mobile/
+          git commit -m "Initialize Flutter Android application scaffold"
+          git push origin HEAD:main
