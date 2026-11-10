@@ -7,6 +7,9 @@ part 'app_database.g.dart';
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(driftDatabase(name: 'atyaf_qiraat'));
 
+  // The generated Drift superclass constructor does not expose a stable
+  // parameter name for a super-parameter here.
+  // ignore: use_super_parameters
   AppDatabase.forTesting(QueryExecutor executor) : super(executor);
 
   @override
