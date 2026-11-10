@@ -278,3 +278,79 @@ class ClaimReferences extends Table {
   @override
   Set<Column> get primaryKey => {claimId, referenceId};
 }
+
+
+@DataClassName('DatasetRelease')
+class DatasetReleases extends Table {
+  TextColumn get id => text()();
+
+  TextColumn get version => text()();
+
+  TextColumn get description => text().nullable()();
+
+  TextColumn get createdAt => text()();
+
+  TextColumn get approvedAt => text().nullable()();
+
+  TextColumn get checksum => text().nullable()();
+
+  IntColumn get schemaVersion => integer()();
+
+  TextColumn get status => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('DatasetImport')
+@TableIndex(name: 'idx_dataset_imports_dataset_release_id', columns: {#datasetReleaseId})
+class DatasetImports extends Table {
+  TextColumn get id => text()();
+
+  TextColumn get datasetReleaseId =>
+      text().references(DatasetReleases, #id)();
+
+  TextColumn get startedAt => text()();
+
+  TextColumn get completedAt => text().nullable()();
+
+  TextColumn get status => text()();
+
+  IntColumn get recordsProcessed =>
+      integer().withDefault(const Constant(0))();
+
+  IntColumn get recordsInserted =>
+      integer().withDefault(const Constant(0))();
+
+  IntColumn get recordsUpdated =>
+      integer().withDefault(const Constant(0))();
+
+  IntColumn get recordsRejected =>
+      integer().withDefault(const Constant(0))();
+
+  IntColumn get errorCount => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('ImportError')
+@TableIndex(name: 'idx_import_errors_import_id', columns: {#importId})
+class ImportErrors extends Table {
+  TextColumn get id => text()();
+
+  TextColumn get importId => text().references(DatasetImports, #id)();
+
+  TextColumn get recordId => text().nullable()();
+
+  TextColumn get entityType => text().nullable()();
+
+  TextColumn get errorCode => text()();
+
+  TextColumn get errorMessage => text()();
+
+  TextColumn get createdAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
