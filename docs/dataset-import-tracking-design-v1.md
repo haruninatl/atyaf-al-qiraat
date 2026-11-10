@@ -1,6 +1,6 @@
 # Dataset Import Tracking and Transaction Strategy v1.0
 
-**Status:** Technical proposal — awaiting Copilot review  
+**Status:** Copilot reviewed — approved with required clarifications incorporated  
 **Scope:** Implementation details for the approved `dataset_releases`, `dataset_imports`, and `import_errors` tables in Database Schema Specification v1.0, Section 7.  
 **Authority:** The approved Domain Model, Architecture v1.0, Database Schema Specification v1.0, and its approved clarifications remain unchanged.
 
@@ -33,10 +33,10 @@ The following field names and types are taken from Database Schema Specification
 |---|---|---|---|
 | `id` | TEXT | NOT NULL, primary key | Stable release identifier |
 | `version` | TEXT | NOT NULL | Release version as supplied by the dataset |
-| `description` | TEXT | Review required | Specification does not state whether optional |
+| `description` | TEXT | NULL allowed | Optional release description |
 | `created_at` | TEXT | NOT NULL | Release creation timestamp |
-| `approved_at` | TEXT | Review required | May be absent before scholarly approval; confirm |
-| `checksum` | TEXT | Review required | Optional in the approved clarification; package-level only |
+| `approved_at` | TEXT | NULL allowed | Remains NULL until scholarly approval is recorded |
+| `checksum` | TEXT | NULL allowed | Optional package-level checksum; no per-record hashes required |
 | `schema_version` | INTEGER | NOT NULL | Dataset schema compatibility version |
 | `status` | TEXT | NOT NULL | Preserve as text; do not invent a closed enum |
 
@@ -53,11 +53,11 @@ No uniqueness constraint on `version` is proposed because the specification does
 | `started_at` | TEXT | NOT NULL | Set when the operation is recorded |
 | `completed_at` | TEXT | NULL until terminal state | An active import has not completed |
 | `status` | TEXT | NOT NULL | Preserve as text; do not invent a closed enum |
-| `records_processed` | INTEGER | Review required | Confirm initial value and counter semantics |
-| `records_inserted` | INTEGER | Review required | Confirm initial value and counter semantics |
-| `records_updated` | INTEGER | Review required | Confirm initial value and counter semantics |
-| `records_rejected` | INTEGER | Review required | Confirm initial value and counter semantics |
-| `error_count` | INTEGER | Review required | Confirm initial value and counter semantics |
+| `records_processed` | INTEGER | NOT NULL DEFAULT 0 | Number of records examined during this attempt |
+| `records_inserted` | INTEGER | NOT NULL DEFAULT 0 | Number of new records committed |
+| `records_updated` | INTEGER | NOT NULL DEFAULT 0 | Number of existing records changed and committed |
+| `records_rejected` | INTEGER | NOT NULL DEFAULT 0 | Number of records not accepted |
+| `error_count` | INTEGER | NOT NULL DEFAULT 0 | Number of diagnostics recorded, including package-level errors |
 
 Primary key: `id`. Foreign key: `dataset_release_id` → `dataset_releases.id`.
 
@@ -69,8 +69,8 @@ The five counters should normally begin at zero, but the approved specification 
 |---|---|---|---|
 | `id` | TEXT | NOT NULL, primary key | Stable error-row identifier |
 | `import_id` | TEXT | NOT NULL, foreign key | References `dataset_imports.id` |
-| `record_id` | TEXT | Review required | Some package-level errors may not identify a record |
-| `entity_type` | TEXT | Review required | May be absent for package-level errors |
+| `record_id` | TEXT | NULL allowed | Package-level errors do not identify an individual record |
+| `entity_type` | TEXT | NULL allowed | May be absent when an error is package-level rather than entity-specific |
 | `error_code` | TEXT | NOT NULL | Machine-readable validation/import category |
 | `error_message` | TEXT | NOT NULL | Human-readable diagnostic |
 | `created_at` | TEXT | NOT NULL | Error-record timestamp |
@@ -122,67 +122,65 @@ The import log is created before the production transaction. Failure metadata is
 
 This proposal intentionally chooses package-level atomicity. Technical processing may be chunked in memory or during validation, but chunks must not be independently committed if doing so could leave a partially applied release.
 
-### 4.3 Process interruption
+### 4.3 Process interruption and recovery
 
-A process may terminate after the import row is created but before its terminal update. Such a row may remain in an in-progress state.
-
-A recovery policy for identifying and reporting interrupted imports should be reviewed. Do not add a new status vocabulary or recovery table without approval.
+A process may terminate after the import row is created but before its terminal update. Such a row may remain in the existing in-progress status. At application startup, the import coordinator should detect imports still marked active/incomplete and mark them as interrupted using the existing status model; it must not introduce a new status value or schema field. The interrupted operation is not resumed in place. It must be re-executed as a new import attempt after package validation. The previous attempt remains in the audit history.
 
 ## 5. Repeatability and stable identifiers
 
-The approved requirements demand repeatable imports and stable identifiers, but do not define the exact conflict policy for an existing ID.
+The import process distinguishes three record-level outcomes:
 
-Conservative proposal for review:
+- **Insert:** an ID absent from the database is inserted.
+- **Update:** an existing ID is updated only when the incoming package is an explicitly authorized update under the dataset release/update policy.
+- **Reject:** duplicate IDs within a package are rejected by structural validation; an existing ID with differing content is rejected as a conflict unless an authorized update explicitly applies.
 
-- A record ID not present in the database may be inserted.
-- An existing ID with identical persisted content may be treated as an idempotent no-op.
-- An existing ID with different content must be treated as a conflict unless the release/update policy explicitly authorizes that update.
-- A conflict must not silently overwrite an existing scholarly record.
-- All changes in one package remain inside the same atomic transaction.
-
-This avoids unintended duplication and silent scholarly-content replacement. Copilot should confirm whether this policy fits the intended release/update model.
+An existing ID with identical persisted content is an idempotent no-op and must not create a duplicate or be counted as an insert/update. The importer must never silently overwrite differing scholarly content. All permitted changes in one package remain inside the same atomic transaction.
 
 No per-record hashes, entity checksums, extra tracking columns, staging tables, or new domain entities are proposed.
 
-## 6. Approval boundary
+## 6. Approval boundary and status distinction
 
-Structural validation is not scholarly approval.
+Structural validation is not scholarly approval. The manifest `approval_status` and `dataset_releases.status` represent separate concerns and must never be treated as synonyms or automatically mapped to one another.
 
-Before a package can modify production scholarly records, the import boundary must verify that the package/release has the required approved state according to the project's scholarly review process.
+- Manifest `approval_status` answers: **Has this dataset been scholarly reviewed and approved?** It is publisher-supplied scholarly workflow metadata. The JSON Schema requires a non-empty string but deliberately does not define a closed enum; validation must preserve it and must never infer, grant, or change approval.
+- `dataset_releases.status` answers: **What is the operational state of this release in the local import system?** It is a required text field and must not be derived automatically from manifest approval metadata.
 
-The validator must not grant approval, infer authenticity, or convert an arbitrary status string into approval. The exact mapping between manifest `approval_status` and database release `status` requires review.
+The import coordinator must receive an explicit, trusted approval decision from the project's scholarly review process before permitting production scholarly records to be imported. A structurally valid package, or an operationally registered release, is not thereby scholarly approved. The exact vocabulary for publisher approval metadata remains governed by the dataset review workflow, not invented by the database layer.
 
-## 7. Counter semantics requiring confirmation
+## 7. Counter and error semantics
 
-Proposed meanings:
+All five counters are `NOT NULL DEFAULT 0` because zero is a meaningful initial value and NULL would introduce ambiguity:
 
 - `records_processed`: records examined during the import attempt.
 - `records_inserted`: new records committed.
 - `records_updated`: existing records changed and committed.
 - `records_rejected`: records not accepted because of validation or import errors.
-- `error_count`: diagnostic rows recorded for the import.
+- `error_count`: all diagnostic error rows recorded for the import.
 
-For a rolled-back transaction, inserted/updated production counts should represent committed changes, therefore remain zero after rollback. Processed/rejected/error counts may still describe the failed attempt.
+For a rolled-back production transaction, `records_inserted` and `records_updated` represent committed changes and therefore remain zero. `records_processed`, `records_rejected`, and `error_count` may still describe the failed attempt.
 
-Confirm whether package-level errors count toward `error_count` when they do not correspond to an individual record.
+Package-level errors (for example, invalid manifest, missing dependency package, incompatible schema version, or corrupt package structure) increment `error_count` even when they do not identify an individual record. Their `import_errors.record_id` is NULL; `entity_type` may also be NULL when no entity can be identified. Each persisted diagnostic contributes one to `error_count`.
 
-## 8. Copilot review questions
+## 8. Copilot review outcome
 
-Please review only the technical details in this proposal; do not reopen the approved domain model, architecture, or schema structure.
+Copilot reviewed this design and returned **APPROVED WITH REQUIRED CLARIFICATIONS**. The mandatory clarifications have been incorporated:
 
-1. Are the proposed nullability choices appropriate for release creation, active imports, and package-level errors?
-2. Should the five import counters be NOT NULL with zero defaults?
-3. Is package-level atomicity the correct interpretation of transactional import safety, with validation/error logging outside the production-data transaction?
-4. Is the proposed stable-ID conflict policy safe for both full and incremental releases?
-5. What is the appropriate release identity/version uniqueness rule, if any, without inventing a global uniqueness assumption?
-6. How should manifest approval status map to the database release status while keeping scholarly approval external to structural validation?
-7. Is a recovery policy for interrupted in-progress imports needed in v1.0, and can it be implemented without adding schema fields or statuses?
+1. All five import counters are NOT NULL with DEFAULT 0.
+2. Package-level errors increment error_count and may have NULL record_id (and NULL entity_type when no entity can be identified).
+3. Manifest scholarly approval status and database release operational status are separate concerns and are not automatically mapped.
+
+The following recommended behaviors are also documented:
+
+- Interrupted active imports are detected at startup and marked using the existing status model; they are re-executed as a new attempt.
+- Stable-ID handling distinguishes insert, authorized update, idempotent no-op, and reject/conflict.
+
+Copilot confirmed package-level atomicity, separation of production-data transactions from durable import logging, and pre-commit relationship validation. No new tables, fields, enums, or architectural changes were authorized.
 
 ## 9. Implementation gate
 
 Do not implement the three tables or importer until the review questions affecting schema constraints and import semantics are resolved.
 
-Once approved, implementation should be limited to:
+Following Copilot's approval and incorporation of the mandatory clarifications, implementation is authorized and should be limited to:
 
 - Three Drift table definitions matching the approved schema.
 - Registration and migration from the current database schema version.
