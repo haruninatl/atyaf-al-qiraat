@@ -133,5 +133,45 @@ class DatasetValidatorTests(unittest.TestCase):
         self.assertTrue(any("duplicate composite key" in error for error in errors))
 
 
+    def test_duplicate_ayah_natural_key_is_rejected(self):
+        path = self.package / "ayahs.json"
+        rows = json.loads(path.read_text(encoding="utf-8"))
+        duplicate = dict(rows[0])
+        duplicate["id"] = "ayah-test-2"
+        rows.append(duplicate)
+        path.write_text(json.dumps(rows), encoding="utf-8")
+        manifest_path = self.package / "manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["record_counts"]["ayahs"] = 2
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        self.assertTrue(any("duplicate natural unique key" in error for error in self.errors()))
+
+    def test_duplicate_variant_code_is_rejected(self):
+        path = self.package / "variants.json"
+        rows = json.loads(path.read_text(encoding="utf-8"))
+        duplicate = dict(rows[0])
+        duplicate["id"] = "variant-test-2"
+        rows.append(duplicate)
+        path.write_text(json.dumps(rows), encoding="utf-8")
+        manifest_path = self.package / "manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["record_counts"]["variants"] = 2
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        self.assertTrue(any("duplicate natural unique key" in error for error in self.errors()))
+
+    def test_duplicate_qari_canonical_order_is_rejected(self):
+        manifest_path = self.package / "manifest.json"
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        manifest["included_entities"].append("qaris")
+        manifest["record_counts"]["qaris"] = 2
+        manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+        qaris = [
+            {"id": "qari-test-1", "name_ar": "قَارِئٌ أَوَّلُ", "canonical_order": 1, "created_at": "test-fixture"},
+            {"id": "qari-test-2", "name_ar": "قَارِئٌ ثَانٍ", "canonical_order": 1, "created_at": "test-fixture"},
+        ]
+        (self.package / "qaris.json").write_text(json.dumps(qaris, ensure_ascii=False), encoding="utf-8")
+        self.assertTrue(any("duplicate natural unique key" in error for error in self.errors()))
+
+
 if __name__ == "__main__":
     unittest.main()
