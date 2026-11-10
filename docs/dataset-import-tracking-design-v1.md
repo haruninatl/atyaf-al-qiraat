@@ -4,7 +4,7 @@
 **Scope:** Implementation details for the approved `dataset_releases`, `dataset_imports`, and `import_errors` tables in Database Schema Specification v1.0, Section 7.  
 **Authority:** The approved Domain Model, Architecture v1.0, Database Schema Specification v1.0, and its approved clarifications remain unchanged.
 
-This proposal does not authorize database implementation. It identifies a conservative mapping of the approved fields and the transaction behavior needed to satisfy the approved import requirements.
+This document records the implementation mapping and transaction behavior after Copilot review. Implementation of the three import-tracking tables is authorized subject to the clarifications recorded below.
 
 ---
 
@@ -61,7 +61,7 @@ No uniqueness constraint on `version` is proposed because the specification does
 
 Primary key: `id`. Foreign key: `dataset_release_id` → `dataset_releases.id`.
 
-The five counters should normally begin at zero, but the approved specification does not explicitly state defaults or nullability. Confirm before encoding defaults or CHECK constraints.
+Copilot reviewed and approved NOT NULL with DEFAULT 0 for all five counters. No additional counter CHECK constraints are introduced.
 
 ### 2.3 `import_errors`
 
@@ -178,9 +178,7 @@ Copilot confirmed package-level atomicity, separation of production-data transac
 
 ## 9. Implementation gate
 
-Do not implement the three tables or importer until the review questions affecting schema constraints and import semantics are resolved.
-
-Following Copilot's approval and incorporation of the mandatory clarifications, implementation is authorized and should be limited to:
+Copilot's approval and the mandatory clarifications are now incorporated. Implementation is authorized and is limited to:
 
 - Three Drift table definitions matching the approved schema.
 - Registration and migration from the current database schema version.
