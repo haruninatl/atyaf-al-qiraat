@@ -85,6 +85,25 @@ void main() {
     expect(releases.single.read<String>('id'), current.releaseId);
   });
 
+  test('can audit entity validation failure after manifest tracking begins',
+      () async {
+    final manifest = package().manifest;
+    final session = await coordinator.startAttemptFromManifest(manifest);
+
+    await coordinator.recordFailure(
+      session: session,
+      errorCode: 'PACKAGE_VALIDATION_FAILURE',
+      errorMessage: 'Synthetic malformed entity fixture',
+    );
+
+    final attempt = await database.customSelect(
+      'SELECT status, error_count FROM dataset_imports WHERE id = ?',
+      variables: [Variable.withString(session.importId)],
+    ).getSingle();
+    expect(attempt.read<String>('status'), 'failed');
+    expect(attempt.read<int>('error_count'), 1);
+  });
+
   test('manifest approval metadata does not satisfy authorization gate', () async {
     final session = await coordinator.startAttempt(package(
       overrides: {
