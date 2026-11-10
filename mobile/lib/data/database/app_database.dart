@@ -20,6 +20,9 @@ part 'app_database.g.dart';
     MeaningInsights,
     ScholarlyClaims,
     ClaimReferences,
+    DatasetReleases,
+    DatasetImports,
+    ImportErrors,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -31,7 +34,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(QueryExecutor executor) : super(executor);
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -57,6 +60,11 @@ class AppDatabase extends _$AppDatabase {
             await migrator.createTable(meaningInsights);
             await migrator.createTable(scholarlyClaims);
             await migrator.createTable(claimReferences);
+          }
+          if (from < 5) {
+            await migrator.createTable(datasetReleases);
+            await migrator.createTable(datasetImports);
+            await migrator.createTable(importErrors);
           }
         },
         beforeOpen: (details) async {
