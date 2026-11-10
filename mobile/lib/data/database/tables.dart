@@ -57,3 +57,75 @@ class VariantReadings extends Table {
   @override
   Set<Column> get primaryKey => {id};
 }
+
+@DataClassName('Qari')
+@TableIndex(name: 'ux_qaris_canonical_order', columns: {#canonicalOrder}, unique: true)
+class Qaris extends Table {
+  TextColumn get id => text()();
+
+  TextColumn get nameAr => text()();
+
+  TextColumn get nameEn => text().nullable()();
+
+  TextColumn get kunyahOrTitle => text().nullable()();
+
+  TextColumn get biography => text().nullable()();
+
+  IntColumn get canonicalOrder => integer()();
+
+  TextColumn get createdAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('Riwayah')
+@TableIndex(name: 'idx_riwayat_qari_id', columns: {#qariId})
+class Riwayat extends Table {
+  TextColumn get id => text()();
+
+  TextColumn get qariId => text().references(Qaris, #id)();
+
+  TextColumn get nameAr => text()();
+
+  TextColumn get nameEn => text().nullable()();
+
+  TextColumn get createdAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('Tariq')
+@TableIndex(name: 'idx_turuq_riwayah_id', columns: {#riwayahId})
+class Turuq extends Table {
+  TextColumn get id => text()();
+
+  TextColumn get riwayahId => text().references(Riwayat, #id)();
+
+  TextColumn get nameAr => text()();
+
+  TextColumn get nameEn => text().nullable()();
+
+  TextColumn get createdAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('TransmissionAssociation')
+@TableIndex(name: 'idx_transmission_associations_variant_reading_id', columns: {#variantReadingId})
+@TableIndex(name: 'idx_transmission_associations_tariq_id', columns: {#tariqId})
+class TransmissionAssociations extends Table {
+  TextColumn get id => text()();
+
+  TextColumn get variantReadingId =>
+      text().references(VariantReadings, #id)();
+
+  TextColumn get tariqId => text().references(Turuq, #id)();
+
+  TextColumn get createdAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
