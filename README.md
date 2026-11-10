@@ -21,11 +21,12 @@ Every authentic variation contributes a unique perspective that enriches underst
 
 ## Current Stage
 
-Database Foundation v1.0 — Stage 3: Core Tables
+Database Foundation v1.0 — Stage 4: Transmission Tables
 
 - Stage 0 (Domain Verification): complete.
 - Stage 1 (Repository & Dependency Verification): complete. Flutter/Android environment verification, dependency resolution, static analysis, and tests passed in [CI run 42743704150](https://github.com/haruninatl/atyaf-al-qiraat/actions/runs/42743704150). Android release signing is not configured, so APK publishing was skipped.
 - Stage 2 (Database Initialization): complete. Drift code generation, Flutter analysis, and database initialization tests passed in [CI run 42746165645](https://github.com/haruninatl/atyaf-al-qiraat/actions/runs/42746165645). Android release signing is not configured, so APK publishing was skipped.
-- Stage 3 (Core Tables): underway. Implementation is limited to Ayah, Variant, and VariantReading, following the approved Database Schema Specification v1.0.
+- Stage 3 (Core Tables): implementation and verification complete. Ayah, Variant, and VariantReading are implemented under the approved Database Schema Specification v1.0. Drift generation, Flutter analysis, and tests passed in [CI run 42749160038](https://github.com/haruninatl/atyaf-al-qiraat/actions/runs/42749160038).
+- Stage 4 (Transmission Tables): implementation underway. Scope is limited to Qari, Riwayah, Tariq, and TransmissionAssociation.
 
-The database schema's approved Variant-level scholarly claim subject amendment is recorded in `docs/database-schema-v1-clarifications.md`.
+The approved Variant-level scholarly claim subject amendment is recorded in `docs/database-schema-v1-clarifications.md`.
