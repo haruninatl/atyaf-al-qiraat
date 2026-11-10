@@ -110,6 +110,51 @@ void main() {
     );
   });
 
+
+  test('supports multiple Variants per Ayah and multiple readings per Variant',
+      () async {
+    await database.customStatement(
+      "INSERT INTO ayahs "
+      "(id, surah_number, ayah_number, arabic_text, created_at) "
+      "VALUES ('a-1', 1, 1, 'بِسْمِ اللَّهِ', '2026-11-09')",
+    );
+    await database.customStatement(
+      "INSERT INTO variants "
+      "(id, ayah_id, variant_code, created_at, updated_at) "
+      "VALUES ('v-1', 'a-1', 'V-001', '2026-11-09', '2026-11-09')",
+    );
+    await database.customStatement(
+      "INSERT INTO variants "
+      "(id, ayah_id, variant_code, created_at, updated_at) "
+      "VALUES ('v-2', 'a-1', 'V-002', '2026-11-09', '2026-11-09')",
+    );
+    await database.customStatement(
+      "INSERT INTO variant_readings "
+      "(id, variant_id, reading_text_ar, created_at) "
+      "VALUES ('vr-1', 'v-1', 'مَالِكِ', '2026-11-09')",
+    );
+    await database.customStatement(
+      "INSERT INTO variant_readings "
+      "(id, variant_id, reading_text_ar, created_at) "
+      "VALUES ('vr-2', 'v-1', 'مَلِكِ', '2026-11-09')",
+    );
+
+    final variantCount = await database
+        .customSelect(
+          "SELECT COUNT(*) AS count FROM variants WHERE ayah_id = 'a-1'",
+        )
+        .getSingle();
+    final readingCount = await database
+        .customSelect(
+          "SELECT COUNT(*) AS count FROM variant_readings "
+          "WHERE variant_id = 'v-1'",
+        )
+        .getSingle();
+
+    expect(variantCount.read<int>('count'), 2);
+    expect(readingCount.read<int>('count'), 2);
+  });
+
   test('preserves original Arabic text and tashkīl', () async {
     const original = 'مَالِكِ';
     await database.customStatement(
