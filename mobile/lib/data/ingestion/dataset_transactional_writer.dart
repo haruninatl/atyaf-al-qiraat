@@ -151,7 +151,7 @@ class DatasetTransactionalWriter {
           }
           for (final record in package.records[entity] ?? const []) {
             final recordKey = mapping.keyFields
-                .map((field) => field + '=' + record[field].toString())
+                .map((field) => '$field=${record[field]}')
                 .join('|');
             final decision = decisions[_decisionKey(entity, recordKey)];
             if (decision == null ||
