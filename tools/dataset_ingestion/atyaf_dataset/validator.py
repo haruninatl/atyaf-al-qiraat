@@ -51,6 +51,12 @@ COMPOSITE_KEYS = {
     "claim_references": ("claim_id", "reference_id"),
 }
 
+NATURAL_UNIQUE_KEYS = {
+    "ayahs": ("surah_number", "ayah_number"),
+    "variants": ("variant_code",),
+    "qaris": ("canonical_order",),
+}
+
 
 def _load_json(path: Path) -> Any:
     with path.open("r", encoding="utf-8") as stream:
