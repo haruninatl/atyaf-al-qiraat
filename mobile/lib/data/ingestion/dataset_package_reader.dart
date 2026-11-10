@@ -49,6 +49,12 @@ const Map<String, List<String>> _compositeKeys = {
   'claim_references': ['claim_id', 'reference_id'],
 };
 
+const Map<String, List<String>> _naturalUniqueKeys = {
+  'ayahs': ['surah_number', 'ayah_number'],
+  'variants': ['variant_code'],
+  'qaris': ['canonical_order'],
+};
+
 class DatasetPackage {
   const DatasetPackage({
     required this.manifest,
