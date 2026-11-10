@@ -1,0 +1,823 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://atyaf-al-qiraat.invalid/schemas/entities.schema.json",
+  "title": "Atyaf al-Qiraat Entity Record Schemas",
+  "description": "Record schemas mirror the implemented Database Schema Specification v1.0 tables. Structural validation is not scholarly authentication.",
+  "$defs": {
+    "ayah": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier; preserve across dataset releases."
+        },
+        "surah_number": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 114
+        },
+        "ayah_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "arabic_text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Authoritative Arabic text; preserve exact orthography and tashkīl."
+        },
+        "created_at": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "surah_number",
+        "ayah_number",
+        "arabic_text",
+        "created_at"
+      ]
+    },
+    "variant": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier; preserve across dataset releases."
+        },
+        "ayah_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier; preserve across dataset releases."
+        },
+        "variant_code": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description_ar": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description_en": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "updated_at": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "ayah_id",
+        "variant_code",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "variant_reading": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier; preserve across dataset releases."
+        },
+        "variant_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier; preserve across dataset releases."
+        },
+        "reading_text_ar": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Preserve original Arabic form, including tashkīl and orthography."
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "variant_id",
+        "reading_text_ar",
+        "created_at"
+      ]
+    },
+    "qari": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier; preserve across dataset releases."
+        },
+        "name_ar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name_en": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "kunyah_or_title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "biography": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "canonical_order": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "created_at": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "name_ar",
+        "canonical_order",
+        "created_at"
+      ]
+    },
+    "riwayah": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier; preserve across dataset releases."
+        },
+        "qari_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier; preserve across dataset releases."
+        },
+        "name_ar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name_en": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "qari_id",
+        "name_ar",
+        "created_at"
+      ]
+    },
+    "tariq": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier; preserve across dataset releases."
+        },
+        "riwayah_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier; preserve across dataset releases."
+        },
+        "name_ar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name_en": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "riwayah_id",
+        "name_ar",
+        "created_at"
+      ]
+    },
+    "transmission_association": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier; preserve across dataset releases."
+        },
+        "variant_reading_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier; preserve across dataset releases."
+        },
+        "tariq_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier; preserve across dataset releases."
+        },
+        "created_at": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "variant_reading_id",
+        "tariq_id",
+        "created_at"
+      ]
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier; preserve across dataset releases."
+        },
+        "name_ar": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name_en": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description_ar": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description_en": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "name_ar",
+        "created_at"
+      ]
+    },
+    "variant_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "variant_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier; preserve across dataset releases."
+        },
+        "rule_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier; preserve across dataset releases."
+        }
+      },
+      "required": [
+        "variant_id",
+        "rule_id"
+      ]
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier; preserve across dataset releases."
+        },
+        "title_ar": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "title_en": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "author_ar": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "author_en": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "work_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "edition": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "publisher": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "publication_year": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "volume": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "page": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_locator": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "created_at": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "created_at"
+      ]
+    },
+    "meaning_insight": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier; preserve across dataset releases."
+        },
+        "variant_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier; preserve across dataset releases."
+        },
+        "insight_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "explanation_ar": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "explanation_en": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "interpretation_status": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "updated_at": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "variant_id",
+        "insight_type",
+        "interpretation_status",
+        "created_at",
+        "updated_at"
+      ]
+    },
+    "scholarly_claim": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stable identifier; preserve across dataset releases."
+            },
+            "claim_type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "claim_text_ar": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "claim_text_en": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "verification_status": {
+              "type": "string",
+              "minLength": 1
+            },
+            "created_at": {
+              "type": "string",
+              "minLength": 1
+            },
+            "variant_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stable identifier; preserve across dataset releases."
+            },
+            "variant_reading_id": {
+              "type": "null"
+            },
+            "transmission_association_id": {
+              "type": "null"
+            },
+            "meaning_insight_id": {
+              "type": "null"
+            },
+            "rule_id": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "id",
+            "claim_type",
+            "variant_id",
+            "verification_status",
+            "created_at"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stable identifier; preserve across dataset releases."
+            },
+            "claim_type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "claim_text_ar": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "claim_text_en": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "verification_status": {
+              "type": "string",
+              "minLength": 1
+            },
+            "created_at": {
+              "type": "string",
+              "minLength": 1
+            },
+            "variant_id": {
+              "type": "null"
+            },
+            "variant_reading_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stable identifier; preserve across dataset releases."
+            },
+            "transmission_association_id": {
+              "type": "null"
+            },
+            "meaning_insight_id": {
+              "type": "null"
+            },
+            "rule_id": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "id",
+            "claim_type",
+            "variant_reading_id",
+            "verification_status",
+            "created_at"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stable identifier; preserve across dataset releases."
+            },
+            "claim_type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "claim_text_ar": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "claim_text_en": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "verification_status": {
+              "type": "string",
+              "minLength": 1
+            },
+            "created_at": {
+              "type": "string",
+              "minLength": 1
+            },
+            "variant_id": {
+              "type": "null"
+            },
+            "variant_reading_id": {
+              "type": "null"
+            },
+            "transmission_association_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stable identifier; preserve across dataset releases."
+            },
+            "meaning_insight_id": {
+              "type": "null"
+            },
+            "rule_id": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "id",
+            "claim_type",
+            "transmission_association_id",
+            "verification_status",
+            "created_at"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stable identifier; preserve across dataset releases."
+            },
+            "claim_type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "claim_text_ar": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "claim_text_en": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "verification_status": {
+              "type": "string",
+              "minLength": 1
+            },
+            "created_at": {
+              "type": "string",
+              "minLength": 1
+            },
+            "variant_id": {
+              "type": "null"
+            },
+            "variant_reading_id": {
+              "type": "null"
+            },
+            "transmission_association_id": {
+              "type": "null"
+            },
+            "meaning_insight_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stable identifier; preserve across dataset releases."
+            },
+            "rule_id": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "id",
+            "claim_type",
+            "meaning_insight_id",
+            "verification_status",
+            "created_at"
+          ]
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stable identifier; preserve across dataset releases."
+            },
+            "claim_type": {
+              "type": "string",
+              "minLength": 1
+            },
+            "claim_text_ar": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "claim_text_en": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "verification_status": {
+              "type": "string",
+              "minLength": 1
+            },
+            "created_at": {
+              "type": "string",
+              "minLength": 1
+            },
+            "variant_id": {
+              "type": "null"
+            },
+            "variant_reading_id": {
+              "type": "null"
+            },
+            "transmission_association_id": {
+              "type": "null"
+            },
+            "meaning_insight_id": {
+              "type": "null"
+            },
+            "rule_id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Stable identifier; preserve across dataset releases."
+            }
+          },
+          "required": [
+            "id",
+            "claim_type",
+            "rule_id",
+            "verification_status",
+            "created_at"
+          ]
+        }
+      ],
+      "description": "Exactly one non-null subject FK is required. This structural rule does not verify the scholarly claim."
+    },
+    "claim_reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "claim_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier; preserve across dataset releases."
+        },
+        "reference_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable identifier; preserve across dataset releases."
+        },
+        "citation_detail": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quotation_ar": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Original Arabic quotation; preserve exactly."
+        },
+        "quotation_en": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Translation or explanatory rendering; keep distinct from the original quotation."
+        }
+      },
+      "required": [
+        "claim_id",
+        "reference_id"
+      ]
+    }
+  }
+}
