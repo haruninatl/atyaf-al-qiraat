@@ -188,10 +188,12 @@ void main() {
     expect(attempt.read<int>('error_count'), 1);
 
     final diagnostic = await database.customSelect(
-      'SELECT error_code FROM import_errors WHERE import_id = ?',
+      'SELECT record_id, entity_type, error_code FROM import_errors WHERE import_id = ?',
       variables: [Variable.withString(session.importId)],
     ).getSingle();
     expect(diagnostic.read<String>('error_code'), 'RECORD_CONTENT_CONFLICT');
+    expect(diagnostic.read<String>('record_id'), 'existing-ayah');
+    expect(diagnostic.read<String>('entity_type'), 'ayahs');
 
     final productionCount = await database.customSelect(
       "SELECT COUNT(*) AS count FROM ayahs WHERE id = 'existing-ayah'",
