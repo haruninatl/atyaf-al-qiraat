@@ -21,4 +21,6 @@ Every authentic variation contributes a unique perspective that enriches underst
 
 ## Current Stage
 
-Vision & Domain Modeling
+Database Foundation v1.0 — Stage 1: Repository & Dependency Verification
+
+Stage 0 (Domain Verification) is complete. The database schema's approved Variant-level scholarly claim subject amendment is recorded in `docs/database-schema-v1-clarifications.md`.
