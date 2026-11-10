@@ -151,6 +151,69 @@ void main() {
     expect(attempt.read<int>('error_count'), 0);
   });
 
+  test('records success and final counters after production commit', () async {
+    final currentPackage = package(
+      records: {
+        'ayahs': [
+          {
+            'id': 'committed-ayah',
+            'surah_number': 1,
+            'ayah_number': 1,
+            'arabic_text': 'الْحَمْدُ لِلَّهِ',
+            'created_at': '2026-11-10T00:00:00Z',
+          },
+        ],
+      },
+    );
+    final session = await coordinator.startAttempt(currentPackage);
+    final prepared = await coordinator.prepare(
+      session: session,
+      authorization: authorization,
+    );
+    expect(prepared.canProceed, isTrue);
+
+    // Simulate the transactional writer having committed its production row.
+    await database.transaction(() async {
+      await database.customStatement(
+        'INSERT INTO ayahs (id, surah_number, ayah_number, arabic_text, created_at) '
+        'VALUES (?, ?, ?, ?, ?)',
+        [
+          'committed-ayah',
+          1,
+          1,
+          'الْحَمْدُ لِلَّهِ',
+          '2026-11-10T00:00:00Z',
+        ],
+      );
+    });
+
+    await coordinator.recordCommittedImport(
+      preparation: prepared,
+      recordsInserted: 1,
+      recordsUpdated: 0,
+    );
+
+    final attempt = await database.customSelect(
+      'SELECT status, completed_at, records_processed, records_inserted, '
+      'records_updated, records_rejected, error_count '
+      'FROM dataset_imports WHERE id = ?',
+      variables: [Variable.withString(session.importId)],
+    ).getSingle();
+    expect(attempt.read<String>('status'), 'succeeded');
+    expect(attempt.data['completed_at'], isNotNull);
+    expect(attempt.read<int>('records_processed'), 1);
+    expect(attempt.read<int>('records_inserted'), 1);
+    expect(attempt.read<int>('records_updated'), 0);
+    expect(attempt.read<int>('records_rejected'), 0);
+    expect(attempt.read<int>('error_count'), 0);
+
+    final release = await database.customSelect(
+      'SELECT status FROM dataset_releases WHERE id = ?',
+      variables: [Variable.withString(session.releaseId)],
+    ).getSingle();
+    expect(release.read<String>('status'), 'succeeded');
+  });
+
   test('persists preflight conflicts and fails attempt without production writes',
       () async {
     await database.customStatement(
