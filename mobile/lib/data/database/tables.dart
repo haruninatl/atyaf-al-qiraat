@@ -7,9 +7,9 @@ class Ayahs extends Table {
   TextColumn get id => text()();
 
   IntColumn get surahNumber =>
-      integer().check(surahNumber.isBetweenValues(1, 114))();
+      integer().customConstraint('CHECK (surah_number BETWEEN 1 AND 114)')();
 
-  IntColumn get ayahNumber => integer().check(ayahNumber.isBiggerThanValue(0))();
+  IntColumn get ayahNumber => integer().customConstraint('CHECK (ayah_number > 0)')();
 
   TextColumn get arabicText => text()();
 
