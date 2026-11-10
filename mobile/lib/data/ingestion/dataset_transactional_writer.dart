@@ -24,7 +24,7 @@ class DatasetImportWriteException implements Exception {
   final String message;
 
   @override
-  String toString() => 'DatasetImportWriteException: ' + message;
+  String toString() => 'DatasetImportWriteException: $message';
 }
 
 /// Writes a complete approved package in one production transaction.
@@ -147,7 +147,7 @@ class DatasetTransactionalWriter {
         for (final entity in entities) {
           final mapping = _mappings[entity];
           if (mapping == null) {
-            throw StateError('No mapping for entity ' + entity);
+            throw StateError('No mapping for entity $entity');
           }
           for (final record in package.records[entity] ?? const []) {
             final recordKey = mapping.keyFields
@@ -156,8 +156,7 @@ class DatasetTransactionalWriter {
             final decision = decisions[_decisionKey(entity, recordKey)];
             if (decision == null ||
                 decision.disposition == ExistingRecordDisposition.conflict) {
-              throw StateError('Missing or conflicting preflight decision: ' +
-                  entity + ' ' + recordKey);
+              throw StateError('Missing or conflicting preflight decision: $entity $recordKey');
             }
             if (decision.disposition == ExistingRecordDisposition.noOp) {
               await _verifyNoOp(mapping, record);
@@ -199,10 +198,10 @@ class DatasetTransactionalWriter {
 
   Future<void> _insert(_Mapping mapping, Map<String, dynamic> record) async {
     final fields = mapping.columns.keys.toList(growable: false);
-    final columns = fields.map((field) => '"' + mapping.columns[field]! + '"').join(', ');
+    final columns = fields.map((field) => '"${mapping.columns[field]}"').join(', ');
     final marks = List.filled(fields.length, '?').join(', ');
     await database.customStatement(
-      'INSERT INTO "' + mapping.table + '" (' + columns + ') VALUES (' + marks + ')',
+      'INSERT INTO "${mapping.table}" ($columns) VALUES ($marks)',
       fields.map((field) => record[field]).toList(growable: false),
     );
   }
@@ -212,10 +211,10 @@ class DatasetTransactionalWriter {
     Map<String, dynamic> record,
   ) async {
     final where = mapping.keyFields
-        .map((field) => '"' + mapping.columns[field]! + '" = ?')
+        .map((field) => '"${mapping.columns[field]}" = ?')
         .join(' AND ');
     final rows = await database.customSelect(
-      'SELECT * FROM "' + mapping.table + '" WHERE ' + where + ' LIMIT 1',
+      'SELECT * FROM "${mapping.table}" WHERE $where LIMIT 1',
       variables: mapping.keyFields
           .map((field) => Variable(record[field])).toList(growable: false),
     ).get();
