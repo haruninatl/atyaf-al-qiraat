@@ -1,4 +1,3 @@
-import 'package:drift/drift.dart' hide isNull, isNotNull;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:atyafalqiraat/data/database/app_database.dart';
@@ -21,7 +20,7 @@ void main() {
       database: database,
       preflight: preflight,
       clock: () => DateTime.utc(2026, 11, 10, 12),
-      idGenerator: () => 'writer-test-' + (id++).toString(),
+      idGenerator: () => 'writer-test-${id++}',
     );
     writer = DatasetTransactionalWriter(
       database: database,
