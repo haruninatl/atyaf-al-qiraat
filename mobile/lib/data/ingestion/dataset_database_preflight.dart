@@ -78,7 +78,7 @@ class DatasetDatabasePreflight {
       'ayah_number': 'ayah_number',
       'arabic_text': 'arabic_text',
       'created_at': 'created_at',
-    }, const ['id']),
+    }, const ['id'], uniqueKeyFields: const [['surah_number', 'ayah_number']]),
     'variants': _EntityMapping('variants', {
       'id': 'id',
       'ayah_id': 'ayah_id',
@@ -87,7 +87,7 @@ class DatasetDatabasePreflight {
       'description_en': 'description_en',
       'created_at': 'created_at',
       'updated_at': 'updated_at',
-    }, const ['id']),
+    }, const ['id'], uniqueKeyFields: const [['variant_code']]),
     'variant_readings': _EntityMapping('variant_readings', {
       'id': 'id',
       'variant_id': 'variant_id',
@@ -103,7 +103,7 @@ class DatasetDatabasePreflight {
       'biography': 'biography',
       'canonical_order': 'canonical_order',
       'created_at': 'created_at',
-    }, const ['id']),
+    }, const ['id'], uniqueKeyFields: const [['canonical_order']]),
     'riwayat': _EntityMapping('riwayat', {
       'id': 'id',
       'qari_id': 'qari_id',
@@ -312,11 +312,44 @@ class DatasetDatabasePreflight {
             .map((field) => '$field=${record[field]}')
             .join('|');
         if (query.isEmpty) {
-          decisions.add(DatasetRecordPreflight(
-            entityType: entity,
-            recordKey: recordKey,
-            disposition: ExistingRecordDisposition.insert,
-          ));
+          QueryRow? naturalKeyMatch;
+          List<String>? matchedUniqueKey;
+          for (final uniqueKey in mapping.uniqueKeyFields) {
+            final uniqueWhere = uniqueKey
+                .map((field) => '"$field" = ?')
+                .join(' AND ');
+            final uniqueRows = await database.customSelect(
+              'SELECT * FROM "${mapping.tableName}" '
+              'WHERE $uniqueWhere LIMIT 1',
+              variables: uniqueKey
+                  .map((field) => Variable(record[field]))
+                  .toList(growable: false),
+            ).get();
+            if (uniqueRows.isNotEmpty) {
+              naturalKeyMatch = uniqueRows.single;
+              matchedUniqueKey = uniqueKey;
+              break;
+            }
+          }
+
+          if (naturalKeyMatch != null) {
+            final collisionKey = matchedUniqueKey!
+                .map((field) => '$field=${record[field]}')
+                .join('|');
+            decisions.add(DatasetRecordPreflight(
+              entityType: entity,
+              recordKey: recordKey,
+              disposition: ExistingRecordDisposition.conflict,
+              message: 'Natural unique key collision ($collisionKey) with '
+                  'a different stable ID; v1 does not permit identity changes.',
+            ));
+          } else {
+            decisions.add(DatasetRecordPreflight(
+              entityType: entity,
+              recordKey: recordKey,
+              disposition: ExistingRecordDisposition.insert,
+            ));
+          }
           continue;
         }
 
@@ -362,9 +395,15 @@ class DatasetDatabasePreflight {
 }
 
 class _EntityMapping {
-  _EntityMapping(this.tableName, this.columns, this.keyFields);
+  _EntityMapping(
+    this.tableName,
+    this.columns,
+    this.keyFields, {
+    this.uniqueKeyFields = const [],
+  });
 
   final String tableName;
   final Map<String, String> columns;
   final List<String> keyFields;
+  final List<List<String>> uniqueKeyFields;
 }
