@@ -14,6 +14,12 @@ part 'app_database.g.dart';
     Riwayat,
     Turuq,
     TransmissionAssociations,
+    Rules,
+    VariantRules,
+    References,
+    MeaningInsights,
+    ScholarlyClaims,
+    ClaimReferences,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -25,7 +31,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(QueryExecutor executor) : super(executor);
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -43,6 +49,14 @@ class AppDatabase extends _$AppDatabase {
             await migrator.createTable(riwayat);
             await migrator.createTable(turuq);
             await migrator.createTable(transmissionAssociations);
+          }
+          if (from < 4) {
+            await migrator.createTable(rules);
+            await migrator.createTable(variantRules);
+            await migrator.createTable(references);
+            await migrator.createTable(meaningInsights);
+            await migrator.createTable(scholarlyClaims);
+            await migrator.createTable(claimReferences);
           }
         },
         beforeOpen: (details) async {
