@@ -212,6 +212,20 @@ void main() {
   for (final entity in ['ayahs', 'variants', 'qaris']) {
     test('$entity natural unique-key collision is rejected', () async {
       final existing = fixtures[entity]!.single;
+      if (entity == 'variants') {
+        final ayah = fixtures['ayahs']!.single;
+        await database.customStatement(
+          'INSERT INTO "ayahs" ("id", "surah_number", "ayah_number", '
+          '"arabic_text", "created_at") VALUES (?, ?, ?, ?, ?)',
+          [
+            ayah['id'],
+            ayah['surah_number'],
+            ayah['ayah_number'],
+            ayah['arabic_text'],
+            ayah['created_at'],
+          ],
+        );
+      }
       final columns = existing.keys.map((key) => '"$key"').join(', ');
       final placeholders = List.filled(existing.length, '?').join(', ');
       await database.customStatement(
