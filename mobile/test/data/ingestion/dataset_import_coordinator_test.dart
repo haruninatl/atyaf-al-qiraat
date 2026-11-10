@@ -198,6 +198,25 @@ void main() {
     expect(row.read<String>('error_code'), 'PACKAGE_READ_FAILURE');
   });
 
+  test('failed retry does not invalidate a previously successful release',
+      () async {
+    final initial = await coordinator.startAttempt(package());
+    await database.customStatement(
+      "UPDATE dataset_releases SET status = 'succeeded' WHERE id = ?",
+      [initial.releaseId],
+    );
+
+    final retry = await coordinator.startAttempt(package());
+    final failed = await coordinator.prepare(session: retry);
+    expect(failed.canProceed, isFalse);
+
+    final release = await database.customSelect(
+      'SELECT status FROM dataset_releases WHERE id = ?',
+      variables: [Variable.withString(initial.releaseId)],
+    ).getSingle();
+    expect(release.read<String>('status'), 'succeeded');
+  });
+
   test('marks abandoned active attempts interrupted without resuming them',
       () async {
     final first = await coordinator.startAttempt(package());
