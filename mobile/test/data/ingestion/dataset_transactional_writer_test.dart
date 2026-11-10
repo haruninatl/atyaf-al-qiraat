@@ -218,4 +218,36 @@ void main() {
     ).getSingle();
     expect(stored.read<String>('arabic_text'), 'نَصٌّ مُغَيَّرٌ');
   });
+
+  test('writes dependent ayah and variant records in dependency order', () async {
+    final data = package(
+      entities: ['ayahs', 'variants'],
+      records: {
+        'ayahs': [ayah()],
+        'variants': [
+          {
+            'id': 'variant-chain-1',
+            'ayah_id': 'ayah-1',
+            'variant_code': 'SYNTHETIC-CHAIN-1',
+            'description_ar': null,
+            'description_en': 'Synthetic dependency-order test',
+            'created_at': '2026-11-10T00:00:00Z',
+            'updated_at': '2026-11-10T00:00:00Z',
+          },
+        ],
+      },
+    );
+    final prepared = await prepare(data);
+    expect(prepared.canProceed, isTrue);
+
+    final result = await writer.write(preparation: prepared, package: data);
+
+    expect(result.recordsProcessed, 2);
+    expect(result.recordsInserted, 2);
+    final storedVariant = await database.customSelect(
+      "SELECT ayah_id FROM variants WHERE id = 'variant-chain-1'",
+    ).getSingle();
+    expect(storedVariant.read<String>('ayah_id'), 'ayah-1');
+  });
+
 }
