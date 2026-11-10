@@ -182,3 +182,34 @@ Understanding
 One Revelation.
 Many Authentic Readings.
 Countless Shades of Meaning.
+
+25. Approved Targeted Amendment — Variant-Level Scholarly Claims
+
+Review Status: COPILOT APPROVED
+
+This amendment is limited to adding direct Variant-level subject support to the scholarly_claims structure. It does not reopen or modify any other approved architecture, domain, transmission, provenance, or schema decision.
+
+Direct Variant-level scholarly claims are conceptually valid and technically justified. Examples include claims concerning:
+
+- Identification or classification of a Variant.
+- Relationships between multiple attested VariantReadings.
+- Linguistic observations concerning a Variant as a whole.
+- Scholarly discussions whose subject is the Variant rather than a specific VariantReading, TransmissionAssociation, MeaningInsight, or Rule.
+
+The scholarly_claims subject relationships are therefore:
+
+- variant_id (nullable)
+- variant_reading_id (nullable)
+- transmission_association_id (nullable)
+- meaning_insight_id (nullable)
+- rule_id (nullable)
+
+Exactly one subject relationship must be populated for each scholarly_claim record. A claim must not reference multiple subjects simultaneously.
+
+The database implementation must enforce this invariant through database integrity constraints and validation. In SQLite, the exactly-one condition can be expressed as a CHECK constraint that sums the five IS NOT NULL predicates and requires the result to equal 1.
+
+This is a targeted schema amendment only. It does not require changes to the approved Domain Model, Architecture, claim-reference model, transmission hierarchy, or other schema relationships.
+
+All previously approved decisions remain unchanged.
+
+The amendment is part of Database Schema Specification v1.0 and must be applied when implementing the scholarly_claims table.
