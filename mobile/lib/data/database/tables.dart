@@ -129,3 +129,152 @@ class TransmissionAssociations extends Table {
   @override
   Set<Column> get primaryKey => {id};
 }
+
+
+@DataClassName('Rule')
+class Rules extends Table {
+  TextColumn get id => text()();
+
+  TextColumn get nameAr => text()();
+
+  TextColumn get nameEn => text().nullable()();
+
+  TextColumn get descriptionAr => text().nullable()();
+
+  TextColumn get descriptionEn => text().nullable()();
+
+  TextColumn get createdAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('VariantRule')
+@TableIndex(name: 'idx_variant_rules_rule_id', columns: {#ruleId})
+class VariantRules extends Table {
+  TextColumn get variantId => text().references(Variants, #id)();
+
+  TextColumn get ruleId => text().references(Rules, #id)();
+
+  @override
+  Set<Column> get primaryKey => {variantId, ruleId};
+}
+
+@DataClassName('ScholarlyReference')
+class References extends Table {
+  TextColumn get id => text()();
+
+  TextColumn get titleAr => text().nullable()();
+
+  TextColumn get titleEn => text().nullable()();
+
+  TextColumn get authorAr => text().nullable()();
+
+  TextColumn get authorEn => text().nullable()();
+
+  TextColumn get workType => text().nullable()();
+
+  TextColumn get edition => text().nullable()();
+
+  TextColumn get publisher => text().nullable()();
+
+  TextColumn get publicationYear => text().nullable()();
+
+  TextColumn get volume => text().nullable()();
+
+  TextColumn get page => text().nullable()();
+
+  TextColumn get sourceLocator => text().nullable()();
+
+  TextColumn get sourceNotes => text().nullable()();
+
+  TextColumn get createdAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+
+  @override
+  String get tableName => 'references';
+}
+
+@DataClassName('MeaningInsight')
+@TableIndex(name: 'idx_meaning_insights_variant_id', columns: {#variantId})
+class MeaningInsights extends Table {
+  TextColumn get id => text()();
+
+  TextColumn get variantId => text().references(Variants, #id)();
+
+  TextColumn get insightType => text()();
+
+  TextColumn get explanationAr => text().nullable()();
+
+  TextColumn get explanationEn => text().nullable()();
+
+  TextColumn get interpretationStatus => text()();
+
+  TextColumn get createdAt => text()();
+
+  TextColumn get updatedAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('ScholarlyClaim')
+@TableIndex(name: 'idx_scholarly_claims_variant_id', columns: {#variantId})
+@TableIndex(name: 'idx_scholarly_claims_variant_reading_id', columns: {#variantReadingId})
+@TableIndex(name: 'idx_scholarly_claims_transmission_association_id', columns: {#transmissionAssociationId})
+@TableIndex(name: 'idx_scholarly_claims_meaning_insight_id', columns: {#meaningInsightId})
+@TableIndex(name: 'idx_scholarly_claims_rule_id', columns: {#ruleId})
+class ScholarlyClaims extends Table {
+  TextColumn get id => text().customConstraint(
+        'CHECK ((variant_id IS NOT NULL) + '
+        '(variant_reading_id IS NOT NULL) + '
+        '(transmission_association_id IS NOT NULL) + '
+        '(meaning_insight_id IS NOT NULL) + '
+        '(rule_id IS NOT NULL) = 1)',
+      )();
+
+  TextColumn get claimType => text()();
+
+  TextColumn get variantId => text().nullable().references(Variants, #id)();
+
+  TextColumn get variantReadingId =>
+      text().nullable().references(VariantReadings, #id)();
+
+  TextColumn get transmissionAssociationId =>
+      text().nullable().references(TransmissionAssociations, #id)();
+
+  TextColumn get meaningInsightId =>
+      text().nullable().references(MeaningInsights, #id)();
+
+  TextColumn get ruleId => text().nullable().references(Rules, #id)();
+
+  TextColumn get claimTextAr => text().nullable()();
+
+  TextColumn get claimTextEn => text().nullable()();
+
+  TextColumn get verificationStatus => text()();
+
+  TextColumn get createdAt => text()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+@DataClassName('ClaimReference')
+@TableIndex(name: 'idx_claim_references_reference_id', columns: {#referenceId})
+class ClaimReferences extends Table {
+  TextColumn get claimId => text().references(ScholarlyClaims, #id)();
+
+  TextColumn get referenceId => text().references(References, #id)();
+
+  TextColumn get citationDetail => text().nullable()();
+
+  TextColumn get quotationAr => text().nullable()();
+
+  TextColumn get quotationEn => text().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {claimId, referenceId};
+}
