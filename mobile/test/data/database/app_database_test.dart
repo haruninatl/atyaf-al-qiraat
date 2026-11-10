@@ -13,9 +13,9 @@ void main() {
     await database.close();
   });
 
-  test('creates the Stage 3, Stage 4, and Stage 5 tables at schema version 4',
+  test('retains the Stage 3, Stage 4, and Stage 5 tables at schema version 5',
       () async {
-    expect(database.schemaVersion, 4);
+    expect(database.schemaVersion, 5);
 
     final tables = await database
         .customSelect(
