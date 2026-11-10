@@ -250,4 +250,34 @@ void main() {
     expect(storedVariant.read<String>('ayah_id'), 'ayah-1');
   });
 
+
+  test('success audit failure is surfaced without rolling back committed data', () async {
+    final data = package(records: {'ayahs': [ayah()]});
+    final prepared = await prepare(data);
+    expect(prepared.canProceed, isTrue);
+
+    await database.customStatement(
+      "CREATE TRIGGER reject_success_audit BEFORE UPDATE ON dataset_imports "
+      "WHEN NEW.status = 'succeeded' "
+      "BEGIN SELECT RAISE(ABORT, 'synthetic success audit failure'); END",
+    );
+
+    await expectLater(
+      writer.write(preparation: prepared, package: data),
+      throwsA(isA<Object>()),
+    );
+
+    final stored = await database.customSelect(
+      "SELECT arabic_text FROM ayahs WHERE id = 'ayah-1'",
+    ).get();
+    expect(stored, hasLength(1));
+    expect(stored.single.read<String>('arabic_text'), 'الْحَمْدُ لِلَّهِ');
+
+    final attempt = await database.customSelect(
+      'SELECT status, completed_at FROM dataset_imports',
+    ).getSingle();
+    expect(attempt.read<String>('status'), 'active');
+    expect(attempt.data['completed_at'], isNull);
+  });
+
 }
