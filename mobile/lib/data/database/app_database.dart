@@ -5,7 +5,17 @@ import 'tables.dart';
 
 part 'app_database.g.dart';
 
-@DriftDatabase(tables: [Ayahs, Variants, VariantReadings])
+@DriftDatabase(
+  tables: [
+    Ayahs,
+    Variants,
+    VariantReadings,
+    Qaris,
+    Riwayat,
+    Turuq,
+    TransmissionAssociations,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase() : super(driftDatabase(name: 'atyaf_qiraat'));
 
@@ -15,7 +25,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.forTesting(QueryExecutor executor) : super(executor);
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -27,6 +37,12 @@ class AppDatabase extends _$AppDatabase {
             await migrator.createTable(ayahs);
             await migrator.createTable(variants);
             await migrator.createTable(variantReadings);
+          }
+          if (from < 3) {
+            await migrator.createTable(qaris);
+            await migrator.createTable(riwayat);
+            await migrator.createTable(turuq);
+            await migrator.createTable(transmissionAssociations);
           }
         },
         beforeOpen: (details) async {
