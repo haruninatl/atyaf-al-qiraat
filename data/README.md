@@ -43,6 +43,10 @@ Only files named by the manifest's `included_entities` are part of a package. A 
 - `variant_rules` records connect Variants and Rules using their stable IDs.
 - A dataset checksum, when supplied, is package-level metadata. Per-record hashes are not required in v1.0.
 
+## Validator usage
+
+See [VALIDATION.md](VALIDATION.md) for installation, CLI commands, incremental relationship checks, and the validator's explicit limitations.
+
 ## Validation boundary
 
 JSON Schema validation proves only that package metadata and records conform to the structural contract. Separate validation must check identifier uniqueness, foreign-key relationships, dependencies, duplicate records, and import safety.
