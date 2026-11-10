@@ -106,7 +106,7 @@ class DatasetImportCoordinator {
       [
         releaseId,
         version,
-        manifest['description'],
+        manifest['description'] is String ? manifest['description'] : null,
         createdAt,
         schemaVersion,
         'active',
