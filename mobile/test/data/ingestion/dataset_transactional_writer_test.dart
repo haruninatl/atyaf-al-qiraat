@@ -280,4 +280,185 @@ void main() {
     expect(attempt.data['completed_at'], isNull);
   });
 
+  test('writes all thirteen entity mappings as one atomic package', () async {
+    const timestamp = '2026-11-10T00:00:00Z';
+    final entities = [
+      'ayahs',
+      'qaris',
+      'rules',
+      'references',
+      'variants',
+      'variant_readings',
+      'riwayat',
+      'turuq',
+      'transmission_associations',
+      'variant_rules',
+      'meaning_insights',
+      'scholarly_claims',
+      'claim_references',
+    ];
+    final data = package(
+      entities: entities,
+      records: {
+        'ayahs': [
+          ayah(id: 'full-ayah-1', text: 'نَصٌّ تَجْرِيبِيٌّ'),
+        ],
+        'qaris': [
+          {
+            'id': 'full-qari-1',
+            'name_ar': 'قَارِئٌ تَجْرِيبِيٌّ',
+            'name_en': 'Synthetic Qari',
+            'kunyah_or_title': null,
+            'biography': null,
+            'canonical_order': 1,
+            'created_at': timestamp,
+          },
+        ],
+        'rules': [
+          {
+            'id': 'full-rule-1',
+            'name_ar': 'قَاعِدَةٌ تَجْرِيبِيَّةٌ',
+            'name_en': 'Synthetic rule',
+            'description_ar': null,
+            'description_en': null,
+            'created_at': timestamp,
+          },
+        ],
+        'references': [
+          {
+            'id': 'full-reference-1',
+            'title_ar': 'مَرْجِعٌ تَجْرِيبِيٌّ',
+            'title_en': 'Synthetic reference',
+            'author_ar': null,
+            'author_en': null,
+            'work_type': null,
+            'edition': null,
+            'publisher': null,
+            'publication_year': null,
+            'volume': null,
+            'page': null,
+            'source_locator': null,
+            'source_notes': null,
+            'created_at': timestamp,
+          },
+        ],
+        'variants': [
+          {
+            'id': 'full-variant-1',
+            'ayah_id': 'full-ayah-1',
+            'variant_code': 'SYNTHETIC-FULL-1',
+            'description_ar': null,
+            'description_en': 'Synthetic writer integration fixture',
+            'created_at': timestamp,
+            'updated_at': timestamp,
+          },
+        ],
+        'variant_readings': [
+          {
+            'id': 'full-reading-1',
+            'variant_id': 'full-variant-1',
+            'reading_text_ar': 'قِرَاءَةٌ تَجْرِيبِيَّةٌ',
+            'description': null,
+            'created_at': timestamp,
+          },
+        ],
+        'riwayat': [
+          {
+            'id': 'full-riwayah-1',
+            'qari_id': 'full-qari-1',
+            'name_ar': 'رِوَايَةٌ تَجْرِيبِيَّةٌ',
+            'name_en': 'Synthetic Riwayah',
+            'created_at': timestamp,
+          },
+        ],
+        'turuq': [
+          {
+            'id': 'full-tariq-1',
+            'riwayah_id': 'full-riwayah-1',
+            'name_ar': 'طَرِيقٌ تَجْرِيبِيٌّ',
+            'name_en': 'Synthetic Tariq',
+            'created_at': timestamp,
+          },
+        ],
+        'transmission_associations': [
+          {
+            'id': 'full-association-1',
+            'variant_reading_id': 'full-reading-1',
+            'tariq_id': 'full-tariq-1',
+            'created_at': timestamp,
+          },
+        ],
+        'variant_rules': [
+          {
+            'variant_id': 'full-variant-1',
+            'rule_id': 'full-rule-1',
+          },
+        ],
+        'meaning_insights': [
+          {
+            'id': 'full-insight-1',
+            'variant_id': 'full-variant-1',
+            'insight_type': 'synthetic',
+            'explanation_ar': null,
+            'explanation_en': null,
+            'interpretation_status': 'unverified',
+            'created_at': timestamp,
+            'updated_at': timestamp,
+          },
+        ],
+        'scholarly_claims': [
+          {
+            'id': 'full-claim-1',
+            'claim_type': 'synthetic',
+            'variant_id': 'full-variant-1',
+            'variant_reading_id': null,
+            'transmission_association_id': null,
+            'meaning_insight_id': null,
+            'rule_id': null,
+            'claim_text_ar': null,
+            'claim_text_en': null,
+            'verification_status': 'unverified',
+            'created_at': timestamp,
+          },
+        ],
+        'claim_references': [
+          {
+            'claim_id': 'full-claim-1',
+            'reference_id': 'full-reference-1',
+            'citation_detail': null,
+            'quotation_ar': null,
+            'quotation_en': null,
+          },
+        ],
+      },
+    );
+
+    final prepared = await prepare(data);
+    expect(prepared.canProceed, isTrue, reason: prepared.preflight.errors.join('; '));
+    expect(prepared.preflight.records, hasLength(13));
+
+    final result = await writer.write(preparation: prepared, package: data);
+
+    expect(result.recordsProcessed, 13);
+    expect(result.recordsInserted, 13);
+    expect(result.recordsNoOp, 0);
+
+    for (final entity in entities) {
+      final count = await database.customSelect(
+        'SELECT COUNT(*) AS count FROM "$entity"',
+      ).getSingle();
+      expect(count.read<int>('count'), 1, reason: 'Expected one $entity row');
+    }
+
+    final attempt = await database.customSelect(
+      'SELECT status, records_processed, records_inserted, records_updated, '
+      'records_rejected FROM dataset_imports',
+    ).getSingle();
+    expect(attempt.read<String>('status'), 'succeeded');
+    expect(attempt.read<int>('records_processed'), 13);
+    expect(attempt.read<int>('records_inserted'), 13);
+    expect(attempt.read<int>('records_updated'), 0);
+    expect(attempt.read<int>('records_rejected'), 0);
+  });
+
 }
