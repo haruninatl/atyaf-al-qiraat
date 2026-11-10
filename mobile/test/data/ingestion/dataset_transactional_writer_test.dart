@@ -461,4 +461,47 @@ void main() {
     expect(attempt.read<int>('records_rejected'), 0);
   });
 
+
+  test('reimporting an identical package is idempotent across attempts', () async {
+    final data = package(records: {'ayahs': [ayah()]});
+
+    final firstPreparation = await prepare(data);
+    expect(firstPreparation.canProceed, isTrue);
+    final firstResult = await writer.write(
+      preparation: firstPreparation,
+      package: data,
+    );
+    expect(firstResult.recordsInserted, 1);
+    expect(firstResult.recordsNoOp, 0);
+
+    final secondPreparation = await prepare(data);
+    expect(secondPreparation.canProceed, isTrue);
+    final secondResult = await writer.write(
+      preparation: secondPreparation,
+      package: data,
+    );
+
+    expect(secondResult.recordsProcessed, 1);
+    expect(secondResult.recordsInserted, 0);
+    expect(secondResult.recordsNoOp, 1);
+
+    final ayahCount = await database.customSelect(
+      "SELECT COUNT(*) AS count FROM ayahs WHERE id = 'ayah-1'",
+    ).getSingle();
+    expect(ayahCount.read<int>('count'), 1);
+
+    final attempts = await database.customSelect(
+      'SELECT status, records_processed, records_inserted, records_updated, '
+      'records_rejected FROM dataset_imports ORDER BY started_at, id',
+    ).get();
+    expect(attempts, hasLength(2));
+    expect(attempts.every((row) => row.read<String>('status') == 'succeeded'),
+        isTrue);
+    expect(attempts[0].read<int>('records_inserted'), 1);
+    expect(attempts[1].read<int>('records_inserted'), 0);
+    expect(attempts[1].read<int>('records_processed'), 1);
+    expect(attempts[1].read<int>('records_updated'), 0);
+    expect(attempts[1].read<int>('records_rejected'), 0);
+  });
+
 }
