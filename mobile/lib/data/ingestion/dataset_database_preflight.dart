@@ -188,6 +188,41 @@ class DatasetDatabasePreflight {
     }, const ['claim_id', 'reference_id']),
   };
 
+  /// Returns persisted stable IDs for the package reader's FK validation.
+  /// Composite-link entities intentionally have no standalone ID column.
+  Future<Map<String, Set<String>>> loadExistingIds() async {
+    const idTables = {
+      'ayahs': 'ayahs',
+      'variants': 'variants',
+      'variant_readings': 'variant_readings',
+      'qaris': 'qaris',
+      'riwayat': 'riwayat',
+      'turuq': 'turuq',
+      'transmission_associations': 'transmission_associations',
+      'rules': 'rules',
+      'references': 'references',
+      'meaning_insights': 'meaning_insights',
+      'scholarly_claims': 'scholarly_claims',
+    };
+    final result = <String, Set<String>>{};
+    for (final entry in idTables.entries) {
+      final rows = await database
+          .customSelect('SELECT id FROM "${entry.value}"')
+          .get();
+      result[entry.key] = rows.map((row) => row.read<String>('id')).toSet();
+    }
+    return result;
+  }
+
+  /// Dependency references are exact deterministic release IDs. Only
+  /// successfully imported releases satisfy a dependency.
+  Future<Set<String>> loadAvailableDependencyReferences() async {
+    final rows = await database.customSelect(
+      "SELECT id FROM dataset_releases WHERE status = 'succeeded'",
+    ).get();
+    return rows.map((row) => row.read<String>('id')).toSet();
+  }
+
   /// Deterministic, unambiguous release identity derived from the exact pair.
   static String releaseIdFor(String datasetId, String version) {
     final encoded = base64Url
