@@ -191,6 +191,67 @@ class DatasetImportCoordinator {
     return DatasetImportPreparation(session: session, preflight: result);
   }
 
+  /// Records success only after the transactional writer has committed all
+  /// production records. The writer must call this method after its transaction
+  /// completes successfully; never call it from inside that transaction.
+  ///
+  /// Audit completion is deliberately a separate transaction. If it fails,
+  /// the caller must surface the audit failure: production data may already
+  /// have committed, but the attempt must not be reported as successfully
+  /// audited.
+  Future<void> recordCommittedImport({
+    required DatasetImportPreparation preparation,
+    required int recordsInserted,
+    required int recordsUpdated,
+  }) async {
+    if (!preparation.canProceed) {
+      throw StateError('A blocked import preparation cannot be completed.');
+    }
+    if (recordsInserted < 0 ||
+        recordsUpdated < 0 ||
+        recordsInserted + recordsUpdated > preparation.preflight.records.length) {
+      throw ArgumentError('Committed counters are inconsistent with preflight.');
+    }
+
+    final session = preparation.session;
+    final completedAt = _clock().toUtc().toIso8601String();
+    await database.transaction(() async {
+      final changed = await database.customStatement(
+        "UPDATE dataset_imports SET status = 'succeeded', completed_at = ?, "
+        'records_processed = ?, records_inserted = ?, records_updated = ?, '
+        'records_rejected = 0 WHERE id = ? AND status = ?',
+        [
+          completedAt,
+          preparation.preflight.records.length,
+          recordsInserted,
+          recordsUpdated,
+          session.importId,
+          'active',
+        ],
+      );
+      if (changed != 1) {
+        throw StateError(
+          'Import attempt is not active; success cannot be recorded.',
+        );
+      }
+
+      final releaseChanged = await database.customStatement(
+        "UPDATE dataset_releases SET status = 'succeeded' "
+        "WHERE id = ? AND status != 'succeeded'",
+        [session.releaseId],
+      );
+      if (releaseChanged != 1) {
+        final rows = await database.customSelect(
+          'SELECT status FROM dataset_releases WHERE id = ?',
+          variables: [Variable.withString(session.releaseId)],
+        ).get();
+        if (rows.isEmpty || rows.single.read<String>('status') != 'succeeded') {
+          throw StateError('Dataset release success status could not be recorded.');
+        }
+      }
+    });
+  }
+
   /// Persists an operational failure outside any production-data transaction.
   /// Package-level diagnostics intentionally have NULL record/entity fields.
   Future<void> recordFailure({
