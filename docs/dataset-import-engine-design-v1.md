@@ -1,6 +1,6 @@
 # Dataset Import Engine Design v1.0
 
-**Status:** Proposed — awaiting Copilot technical/domain review  
+**Status:** Approved for implementation after Copilot review and required clarifications  
 **Scope:** A Flutter-side import coordinator that applies structurally validated dataset packages to the local Drift/SQLite database and records each attempt using the approved import-tracking tables.  
 **Authority:** Domain Model v1.0, Architecture v1.0, Database Schema Specification v1.0, approved clarifications 18–25, and Dataset Import Tracking and Transaction Strategy v1.0 remain governing documents.
 
@@ -103,7 +103,7 @@ A package that fails validation must not begin a production-data transaction.
 
 Structural validity is not scholarly approval.
 
-The import coordinator must require an explicit authorization decision from a trusted scholarly review workflow before it imports scholarly application records. This authorization must be supplied separately from the package manifest and must not be inferred from:
+The import coordinator must require an explicit authorization signal supplied by a trusted external scholarly authorization process before it imports scholarly application records. Version 1 does not wait for an in-app scholarly-review workflow. The importer only verifies that the external authorization signal is present and matches the package release identity; it does not create authorization or judge scholarly validity. The signal must be supplied separately from the package manifest and must not be inferred from:
 
 - `approval_status`;
 - `approved_at`;
@@ -111,7 +111,7 @@ The import coordinator must require an explicit authorization decision from a tr
 - `dataset_releases.status`;
 - a previous successful import.
 
-The current repository does not yet define a trusted in-app scholarly approval workflow. Until that workflow exists, the importer must expose a narrow authorization boundary that cannot be satisfied merely by parsing a manifest. The exact representation and trusted source of authorization require Copilot review before implementation.
+The current repository does not define the external authorization provider. Version 1 therefore exposes a narrow input boundary for an externally issued authorization assertion, bound to the exact `dataset_id` and `version`. The importing application does not treat a manifest field, successful validation, or previous import as that assertion.
 
 The operational status of a release remains separate from its scholarly approval status. No automatic mapping is permitted.
 
@@ -119,7 +119,7 @@ The operational status of a release remains separate from its scholarly approval
 
 The current manifest contains `dataset_id` and `version`, but no dedicated release ID. The approved database has a stable `dataset_releases.id` and a separate `version` field.
 
-**Proposed release identity:** derive a deterministic release key from the exact pair `dataset_id` + `version`, using an unambiguous encoding. This allows repeat imports to resolve the same release row without adding a schema field. Copilot must review this identity policy before implementation.
+**Approved release identity:** derive a deterministic release key from the exact pair `dataset_id` + `version`, using an unambiguous encoding. This allows repeat imports to resolve the same release row without adding a schema field. If the same identity is presented with differing release metadata, reject it as a release conflict; never silently overwrite metadata.
 
 Proposed mapping:
 
@@ -136,7 +136,7 @@ Proposed mapping:
 
 The manifest's optional `checksums` object describes package-file hashes. It must not be copied into the scalar database `checksum` field or treated as a package-level checksum. File-checksum verification is a separate package-integrity check and must be implemented only according to the existing contract.
 
-The release row should be inserted once and resolved on later attempts. Existing release metadata must not be silently overwritten by a package reusing the same release identity with differing metadata; treat that as a release conflict unless an explicit, reviewed policy permits it.
+The release row should be inserted once and resolved on later attempts. Existing release metadata must not be silently overwritten by a package reusing the same release identity with differing metadata. Version 1 always treats this as a release conflict.
 
 ## 7. Entity dependency order
 
@@ -178,21 +178,20 @@ For every record with a stable `id`:
 
 - **Insert:** ID is absent; insert the record.
 - **No-op:** ID exists and every persisted field is identical; do not write or count as inserted/updated.
-- **Authorized update:** ID exists with differing content and a separately approved update policy explicitly authorizes the change; update inside the same package transaction.
-- **Conflict/reject:** ID exists with differing content and no explicit update authorization; reject the package.
+- **Conflict/reject:** ID exists with differing content; reject the package. Version 1 has no update authorization or update workflow.
 
 For composite-key records without an `id`:
 
 - `variant_rules`: compare by (`variant_id`, `rule_id`).
 - `claim_references`: compare by (`claim_id`, `reference_id`).
 - Existing identical rows are no-ops.
-- Differing citation detail or quotation content for an existing composite key is a conflict unless an explicitly authorized update policy applies.
+- Differing citation detail or quotation content for an existing composite key is a conflict. Version 1 has no update authorization or update workflow.
 
 No upsert that overwrites differing content by default is permitted.
 
 Equality must compare normalized database field values, not JSON object key order. Missing nullable JSON fields and explicit JSON null must resolve consistently to SQL NULL. Required fields must be present. Do not normalize or rewrite Arabic source text.
 
-The exact definition of authorized updates, including whether authorization is per package, release, entity, or record, requires Copilot review. Until defined, differing existing content must be rejected.
+Version 1 never updates differing existing content. A future update policy requires a separate design and review.
 
 ## 9. SQLite field mapping
 
@@ -321,23 +320,24 @@ Each step must be independently tested. No scholarly package is to be imported a
 
 ## 16. Open decisions requiring Copilot review
 
-1. Is deterministic release identity from `dataset_id` + `version` acceptable, or should the manifest contract be amended in a separately reviewed change?
-2. What trusted object or workflow supplies scholarly import authorization while keeping it separate from manifest metadata?
-3. What exact release operational status transitions should be used without introducing a closed enum?
-4. What exact import status strings should represent active, succeeded, failed, and interrupted attempts?
-5. Should update authorization be package-wide or scoped more narrowly? What evidence must accompany it?
-6. How should package file checksums be verified given the manifest's per-file `checksums` object and the database's scalar nullable `checksum` field?
-7. Should Flutter duplicate JSON Schema validation, or should a small shared contract/parity strategy be adopted without runtime Python dependency?
-8. Confirm dependency-order processing and the current schema field mappings.
-9. Confirm the current database schema supports all required comparisons and writes without migration.
+Copilot resolved the implementation-blocking decisions as follows:
 
-No implementation should begin until these decisions are reviewed and the design is approved.
+1. Release identity is deterministic from `dataset_id` + `version`; differing metadata for the same identity is a release conflict.
+2. Scholarly authorization is an explicit external signal, separate from the manifest. The importer verifies its presence and release binding; it does not issue or judge authorization.
+3. Release operational states are `active`, `succeeded`, `failed`, and `interrupted` as applicable to the existing lifecycle; import attempt states are `active`, `succeeded`, `failed`, and `interrupted`.
+4. Version 1 has no update workflow. Same ID + same content is a no-op; same ID + different content is rejected. The same rule applies to composite-key records.
+5. Checksums are package-integrity data only and never scholarly authorization.
+6. Python and Flutter remain independent implementations of the same package contract, with parity tests and no runtime Python dependency.
+7. The proposed dependency order is approved.
+8. The current schema is sufficient; no schema or domain-model changes are authorized.
+
+Interrupted imports are detected and marked `interrupted`; attempts are not resumed. Audit records must be persisted outside the production transaction so they survive rollback.
 
 ---
 
 ## 17. Approval gate
 
-**Current status: Proposed — awaiting Copilot review.**
+**Current status: Approved for implementation.**
 
 Copilot review should identify:
 
@@ -347,4 +347,4 @@ Copilot review should identify:
 - release identity, authorization, update-policy, or checksum ambiguities;
 - any proposed schema changes, which must be separately justified and approved.
 
-Implementation may begin only after review findings are resolved. The approved Domain Model, Architecture, Database Schema Specification, and import-tracking design remain authoritative.
+Implementation is authorized under the clarifications above. The approved Domain Model, Architecture, Database Schema Specification, and import-tracking design remain authoritative.
