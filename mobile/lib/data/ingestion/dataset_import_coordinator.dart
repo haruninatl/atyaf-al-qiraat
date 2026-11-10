@@ -216,7 +216,7 @@ class DatasetImportCoordinator {
     final session = preparation.session;
     final completedAt = _clock().toUtc().toIso8601String();
     await database.transaction(() async {
-      final changed = await database.customStatement(
+      await database.customStatement(
         "UPDATE dataset_imports SET status = 'succeeded', completed_at = ?, "
         'records_processed = ?, records_inserted = ?, records_updated = ?, '
         'records_rejected = 0 WHERE id = ? AND status = ?',
@@ -229,18 +229,24 @@ class DatasetImportCoordinator {
           'active',
         ],
       );
-      if (changed != 1) {
+      final changedRows = await database.customSelect(
+        'SELECT changes() AS changed',
+      ).getSingle();
+      if (changedRows.read<int>('changed') != 1) {
         throw StateError(
           'Import attempt is not active; success cannot be recorded.',
         );
       }
 
-      final releaseChanged = await database.customStatement(
+      await database.customStatement(
         "UPDATE dataset_releases SET status = 'succeeded' "
         "WHERE id = ? AND status != 'succeeded'",
         [session.releaseId],
       );
-      if (releaseChanged != 1) {
+      final releaseChangedRows = await database.customSelect(
+        'SELECT changes() AS changed',
+      ).getSingle();
+      if (releaseChangedRows.read<int>('changed') != 1) {
         final rows = await database.customSelect(
           'SELECT status FROM dataset_releases WHERE id = ?',
           variables: [Variable.withString(session.releaseId)],
