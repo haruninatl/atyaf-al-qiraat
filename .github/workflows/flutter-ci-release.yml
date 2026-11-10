@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   flutter-ci:
-    name: Verify Flutter and publish APK when app is initialized
+    name: Verify Flutter and publish APK when signing is configured
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -47,7 +47,8 @@ jobs:
         working-directory: mobile
         run: flutter test
 
-      - name: Configure persistent Android release signing
+      - name: Check Android release signing configuration
+        id: signing
         if: ${{ hashFiles('mobile/pubspec.yaml') != '' && github.event_name != 'pull_request' }}
         env:
           ATYAF_KEYSTORE_BASE64: ${{ secrets.ATYAF_KEYSTORE_BASE64 }}
@@ -55,11 +56,21 @@ jobs:
           ATYAF_KEY_ALIAS: ${{ secrets.ATYAF_KEY_ALIAS }}
           ATYAF_KEY_PASSWORD: ${{ secrets.ATYAF_KEY_PASSWORD }}
         run: |
-          if [ -z "$ATYAF_KEYSTORE_BASE64" ] || [ -z "$ATYAF_KEYSTORE_PASSWORD" ] || [ -z "$ATYAF_KEY_ALIAS" ] || [ -z "$ATYAF_KEY_PASSWORD" ]; then
-            echo "::error::Android signing secrets are missing. Configure ATYAF_KEYSTORE_BASE64, ATYAF_KEYSTORE_PASSWORD, ATYAF_KEY_ALIAS, and ATYAF_KEY_PASSWORD before publishing an APK."
-            exit 1
+          if [ -n "$ATYAF_KEYSTORE_BASE64" ] && [ -n "$ATYAF_KEYSTORE_PASSWORD" ] && [ -n "$ATYAF_KEY_ALIAS" ] && [ -n "$ATYAF_KEY_PASSWORD" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "Android signing secrets are not configured; CI verification will continue without publishing a release APK."
           fi
 
+      - name: Configure persistent Android release signing
+        if: ${{ steps.signing.outputs.available == 'true' }}
+        env:
+          ATYAF_KEYSTORE_BASE64: ${{ secrets.ATYAF_KEYSTORE_BASE64 }}
+          ATYAF_KEYSTORE_PASSWORD: ${{ secrets.ATYAF_KEYSTORE_PASSWORD }}
+          ATYAF_KEY_ALIAS: ${{ secrets.ATYAF_KEY_ALIAS }}
+          ATYAF_KEY_PASSWORD: ${{ secrets.ATYAF_KEY_PASSWORD }}
+        run: |
           echo "$ATYAF_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/atyaf-release.jks"
           mkdir -p mobile/android
           cat > mobile/android/key.properties <<EOF
@@ -70,12 +81,12 @@ jobs:
           EOF
 
       - name: Build signed release APK
-        if: ${{ hashFiles('mobile/pubspec.yaml') != '' && github.event_name != 'pull_request' }}
+        if: ${{ steps.signing.outputs.available == 'true' }}
         working-directory: mobile
         run: flutter build apk --release --build-number=${{ github.run_number }}
 
       - name: Publish APK as a GitHub Release
-        if: ${{ hashFiles('mobile/pubspec.yaml') != '' && github.event_name != 'pull_request' }}
+        if: ${{ steps.signing.outputs.available == 'true' }}
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
