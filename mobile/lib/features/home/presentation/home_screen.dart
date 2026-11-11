@@ -122,7 +122,7 @@ class _Introduction extends StatelessWidget {
             width: 42,
             height: 2,
             decoration: BoxDecoration(
-              color: AtyafColors.meaningPrimary.withOpacity(0.7),
+              color: AtyafColors.meaningPrimary.withValues(alpha: 0.7),
               borderRadius: BorderRadius.circular(2),
             ),
           ),
