@@ -1,0 +1,16 @@
+import 'package:flutter/material.dart';
+
+import 'core/theme/app_theme.dart';
+import 'features/home/presentation/home_screen.dart';
+
+class AtyafApp extends StatelessWidget {
+  const AtyafApp({super.key});
+
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+        title: 'أطياف القراءات',
+        debugShowCheckedModeBanner: false,
+        theme: AtyafTheme.light(),
+        home: const HomeScreen(),
+      );
+}
