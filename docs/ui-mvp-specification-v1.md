@@ -2,7 +2,7 @@
 ## UI MVP Specification v1.0
 
 **Document:** UI MVP Specification v1.0  
-**Status:** Proposed UI specification — awaiting review and user approval  
+**Status:** Approved UI specification — Copilot implementation-readiness clarifications incorporated  
 **Scope:** Mobile-first Flutter MVP presentation and interaction design  
 **Governing documents:** Domain Model v1.0, Architecture v1.0, Implementation Plan v1.1, Database Schema Specification v1.0 and approved clarifications
 
@@ -199,6 +199,7 @@ Where reading-form attribution is available, show it through the valid Transmiss
 
 - Show only recorded and valid associations.
 - Present the transmission hierarchy clearly: Qāriʾ → Riwayah → Tariq, connected to the relevant VariantReading through TransmissionAssociation.
+- UI components must render only transmission entities and relationships represented by the approved Domain Model and Database Schema. They must not introduce conceptual node types or additional hierarchy levels for presentation convenience.
 - A reading form may have multiple valid transmission associations; the UI must support this without duplicating the Variant itself.
 - If transmission information is absent, say it is not available in the current dataset. Do not infer missing links.
 
@@ -214,8 +215,10 @@ Each insight should show, where available:
 - The actual explanation or observation.
 - Its content type / scholarly layer: for example, linguistic observation, tafsīr implication, educational summary, or AI-generated explanation.
 - Author, scholar, or attribution when recorded.
-- Verification status when recorded.
+- Verification status when explicitly supplied by approved records.
 - Supporting scholarly claims and their references.
+
+Verification must never be inferred from missing data. Absence of verification information is not equivalent to Verified, approved, authenticated, or authoritative. Missing attribution must not produce placeholder scholars or fabricated attribution.
 
 Important display rules:
 
@@ -253,6 +256,10 @@ The page should show a readable summary of each section and allow expansion for 
 - Expand a reference to inspect citation and quotation details.
 
 Do not hide the existence of important scholarly layers behind obscure gestures. Use visible section headings and clear expand/collapse controls.
+
+#### Related Variants (when supported)
+
+Related Variants may be displayed only when supported by existing approved relationships available through the approved data-access layer. The UI must not infer thematic similarity, scholarly connections, semantic similarity, or transmission similarity. If no supported relationships are available, hide the section.
 
 ### 4.4 Detail screen state handling
 
@@ -695,9 +702,9 @@ Implementation verification should include:
 
 ---
 
-## 14. Design Decisions Requiring Review
+## 14. Design Decisions and Review Resolution
 
-The following are proposed UI decisions, not changes to approved domain architecture:
+The following UI decisions were reviewed with Copilot and approved as the MVP design baseline. They do not change the approved domain architecture:
 
 1. Use Home, Variant Explorer, Search, and Variant Detail as the complete MVP navigation destinations.
 2. Present Study, Transmission, and Research as sections within Variant Detail initially, rather than empty top-level tabs.
@@ -706,7 +713,7 @@ The following are proposed UI decisions, not changes to approved domain architec
 5. Keep filters limited to fields supported by populated, approved data.
 6. Defer recent-history UI if it requires new persistence or distracts from the core Variant workflow.
 
-These decisions should be reviewed before Flutter widgets are implemented. Any change must remain consistent with Domain Model v1.0, Architecture v1.0, and Implementation Plan v1.1.
+These decisions have been reviewed. The three required implementation clarifications are recorded in `docs/ui-implementation-readiness-v1.md` and incorporated into this specification and `docs/component-api-specification-v1.md`. The UI package is implementation-ready. Any future change must remain consistent with Domain Model v1.0, Architecture v1.0, and Implementation Plan v1.1.
 
 ---
 
