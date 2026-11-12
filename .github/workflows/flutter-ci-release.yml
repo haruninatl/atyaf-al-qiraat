@@ -51,6 +51,20 @@ jobs:
         working-directory: mobile
         run: flutter test
 
+      - name: Build debug APK for device testing
+        if: ${{ hashFiles('mobile/pubspec.yaml') != '' }}
+        working-directory: mobile
+        run: flutter build apk --debug --build-number=${{ github.run_number }}
+
+      - name: Upload debug APK
+        if: ${{ hashFiles('mobile/pubspec.yaml') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: atyaf-debug-apk-${{ github.run_number }}
+          path: mobile/build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+
       - name: Check Android release signing configuration
         id: signing
         if: ${{ hashFiles('mobile/pubspec.yaml') != '' && github.event_name != 'pull_request' }}
