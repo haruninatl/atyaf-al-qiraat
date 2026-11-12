@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AtyafPrimaryButton extends StatelessWidget {
   const AtyafPrimaryButton({required this.label, required this.onPressed, super.key});

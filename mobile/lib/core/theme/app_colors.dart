@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Semantic tokens from the approved Visual Design Specification v1.0.
 abstract final class AtyafColors {
