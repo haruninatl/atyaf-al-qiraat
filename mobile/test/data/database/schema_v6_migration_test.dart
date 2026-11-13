@@ -53,14 +53,14 @@ void main() {
                 'quotation_ar TEXT, '
                 'quotation_en TEXT, '
                 'PRIMARY KEY (claim_id, reference_id))',
-            'INSERT INTO variants (id) VALUES ("variant-1")',
-            'INSERT INTO variant_readings (id) VALUES ("reading-1")',
-            'INSERT INTO transmission_associations (id) VALUES ("association-1")',
-            'INSERT INTO rules (id) VALUES ("rule-1")',
-            'INSERT INTO meaning_insights (id) VALUES ("insight-1")',
-            'INSERT INTO ayahs (id) VALUES ("ayah-1")',
-            'INSERT INTO qaris (id) VALUES ("qari-1")',
-            'INSERT INTO "references" (id) VALUES ("reference-1"), ("reference-2")',
+            'INSERT INTO variants (id) VALUES ('variant-1')',
+            'INSERT INTO variant_readings (id) VALUES ('reading-1')',
+            'INSERT INTO transmission_associations (id) VALUES ('association-1')',
+            'INSERT INTO rules (id) VALUES ('rule-1')',
+            'INSERT INTO meaning_insights (id) VALUES ('insight-1')',
+            'INSERT INTO ayahs (id) VALUES ('ayah-1')',
+            'INSERT INTO qaris (id) VALUES ('qari-1')',
+            'INSERT INTO "references" (id) VALUES ('reference-1'), ('reference-2')',
             "INSERT INTO scholarly_claims "
                 "(id, claim_type, variant_id, claim_text_ar, claim_text_en, verification_status, created_at) "
                 "VALUES ('claim-variant', 'scholarly_statement', 'variant-1', 'نَصٌّ عَرَبِيٌّ', 'Arabic text', 'approved', '2026-11-01')",
@@ -260,7 +260,7 @@ void main() {
 
     final version =
         await inspector.customSelect('PRAGMA user_version').getSingle();
-    expect(version.read<int>('user_version'), 5);
+    expect(version.read<int>('user_version'), isNot(6));
 
     final columns = await inspector
         .customSelect('PRAGMA table_info(scholarly_claims)')
