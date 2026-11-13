@@ -189,6 +189,9 @@ Examples:
 - VariantReadings
 - Rules
 - Meaning Insights
+- Ayah Context
+- Bounded Qāriʾ Historical Context
+- Scholarly Claims and their References
 - References
 - Reciters
 - Riwayat
@@ -383,6 +386,56 @@ Claims may connect to:
 
 - Variant
 - VariantReading
+- Ayah
+- Qāriʾ
+- Rule
+- Meaning Insight
+- TransmissionAssociation
+
+Claim verification and report grading are separate concerns.
+
+Verification concerns the platform's review of whether a claim accurately represents its cited source, has appropriate attribution and documentation, and is suitable for inclusion.
+
+Report grading concerns scholarly assessment of the report itself, including its authenticity, reliability, or source-specific classification. Where available, preserve the assessment, the scholar or authority responsible, its supporting source, and differing assessments.
+
+An Approved claim does not establish that a report it describes is authentic or strong. Conversely, a source's grading of a report does not automatically mean the platform's claim has been reviewed and approved.
+
+These two kinds of status must never be collapsed into one field or treated as interchangeable.
+
+For a report concerning multiple āyāt, use One Claim per Ayah: each Ayah-specific contextual assertion is represented by its own claim and references. Claims may derive from the same underlying report. The technical representation of shared report identity is deferred to schema review.
+
+This prevents references from becoming detached from the specific assertions they support and preserves the distinction between source assessment and platform verification.
+
+---
+
+Scholarly Claims & Provenance
+
+A single Variant may support multiple independent claims.
+
+Examples:
+
+- A transmission claim
+- A linguistic observation
+- A rhetorical observation
+- A tafsīr implication
+- An educational summary
+
+These claims may require different sources.
+
+The architecture must therefore support claim-level provenance.
+
+Conceptually:
+
+Reference
+↓
+Claim
+↓
+Domain Entity
+
+Claims may connect to:
+
+- Variant
+- VariantReading
 - Rule
 - Meaning Insight
 - TransmissionAssociation
@@ -427,9 +480,14 @@ Historical and recitational context.
 Contains:
 
 - Qurrāʾ
+- Bounded historical context relevant to canonical Qurrāʾ and their transmission
 - Riwāyāt
 - Ṭuruq
 - Transmission Networks
+
+Qāriʾ historical context is limited to information directly relevant to understanding the history, transmission, or scholarly standing of the canonical Qirāʾah. This does not establish a general biography encyclopedia or unrestricted historical-person graph.
+
+Historical-biographical claims must remain distinguishable from established transmission facts.
 
 
 ---
@@ -459,6 +517,9 @@ Qur'anic Context
 - Surah
 - Ayah
 - Location
+- Relevant Ayah Context, including sourced revelation context, historical context, and tafsīr discussion
+
+Ayah Context may inform the surrounding context of multiple Variants at the same Ayah. It does not by itself establish a meaning implication for a particular Variant. A connection between an Ayah-level tafsīr discussion and a specific reading difference must be supported by an explicit source; Variant-specific implications remain in Meaning Insights.
 
 Variant Readings
 
