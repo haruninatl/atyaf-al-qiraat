@@ -85,6 +85,19 @@ class AppDatabase extends _$AppDatabase {
                   ),
                 );
 
+                // TableMigration preserves existing indexes, but does not
+                // create indexes declared only for newly added columns.
+                await customStatement(
+                  'CREATE INDEX IF NOT EXISTS '
+                  'idx_scholarly_claims_ayah_id '
+                  'ON scholarly_claims (ayah_id)',
+                );
+                await customStatement(
+                  'CREATE INDEX IF NOT EXISTS '
+                  'idx_scholarly_claims_qari_id '
+                  'ON scholarly_claims (qari_id)',
+                );
+
                 final violations =
                     await customSelect('PRAGMA foreign_key_check').get();
                 if (violations.isNotEmpty) {
