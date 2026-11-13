@@ -105,9 +105,10 @@ Expected paths include:
 
 - v5 → v6: perform only the new scholarly-claim migration.
 - v4 → v6: perform the existing v5 migration, then the v6 migration.
+- v1–v3 → v6: the historical upgrade steps create `scholarly_claims` from the current v6 table definition, so the v6 rebuild must be skipped for these source versions.
 - Fresh database: `onCreate` creates the complete v6 schema through `createAll()`; it must not run the v6 upgrade rebuild.
 
-The implementation must not rewrite or reorder the historical v1–v5 migration logic.
+Accordingly, run the table rebuild only when the source schema is v4 or v5 (`from >= 4 && from < 6`). Preserve the historical v1–v5 migration branches without rewriting or reordering them.
 
 ## 7. Required migration tests
 
