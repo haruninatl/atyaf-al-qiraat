@@ -292,8 +292,6 @@ The sequence remains:
 6. Implementation — Only after explicit authorization.
 
 Variant  
-
-Variant  
 ↓  
 Meaning  
 ↓  
