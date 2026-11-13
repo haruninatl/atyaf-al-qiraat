@@ -408,43 +408,6 @@ This prevents references from becoming detached from the specific assertions the
 
 ---
 
-Scholarly Claims & Provenance
-
-A single Variant may support multiple independent claims.
-
-Examples:
-
-- A transmission claim
-- A linguistic observation
-- A rhetorical observation
-- A tafsīr implication
-- An educational summary
-
-These claims may require different sources.
-
-The architecture must therefore support claim-level provenance.
-
-Conceptually:
-
-Reference
-↓
-Claim
-↓
-Domain Entity
-
-Claims may connect to:
-
-- Variant
-- VariantReading
-- Rule
-- Meaning Insight
-- TransmissionAssociation
-
-This prevents references from becoming detached from the specific assertions they support.
-
-
----
-
 Initial Navigation Structure
 
 Explore
