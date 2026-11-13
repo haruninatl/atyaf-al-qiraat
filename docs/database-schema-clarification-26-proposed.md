@@ -33,7 +33,7 @@ Meaning
 ↓  
 Understanding
 
-Variant remains the central domain entity. Ayah Context and bounded Qāriʾ Historical Context are supporting context layers.
+Variant remains the central domain entity. Ayah Context and bounded Qāriʾ Historical Context are supporting context layers only. They must not become independent navigation domains or study areas competing with Variant exploration.
 
 The transmission hierarchy remains unchanged:
 
@@ -87,11 +87,9 @@ The final implementation must use the exact column names and SQLite expression s
 
 ### 3.3 Riwayah subject explicitly excluded
 
-Do not add `riwayah_id` as a scholarly claim subject in this amendment.
+Do not add `riwayah_id` or `tariq_id` as scholarly claim subjects in this amendment. Do not introduce general person entities.
 
-A future proposal may reconsider it only after providing concrete scholarly assertions genuinely about a Riwāyah itself and demonstrating that they are not more appropriately attached to Qāriʾ, Ṭarīq, or TransmissionAssociation.
-
-The subject count remains seven. It must not be increased speculatively.
+The approval of Ayah and Qāriʾ subjects does not imply approval of any additional subject relationship. A future proposal for Riwayah or Tariq subjects, or for general person entities, requires independent review and concrete scholarly use cases. The subject count remains seven and must not be increased speculatively.
 
 ## 4. Ayah Context claims
 
@@ -103,13 +101,12 @@ The supported context categories are:
 - Historical Context
 - Tafsīr Discussion
 
-The claim category must distinguish these contexts in a controlled, validated manner. Proposed stable identifiers for review are:
+The claim category must distinguish these contexts in a controlled, validated manner. Use the following approved claim-category vocabulary:
 
-- `ayah_revelation_context`
-- `ayah_historical_context`
-- `ayah_tafsir_discussion`
+- `revelation_context`
+- `tafsir_discussion`
 
-These are classifications of the claim. They do not establish report authenticity or a connection to a specific Variant.
+These are classifications of the claim, not domain entities. They do not establish report authenticity or a connection to a specific Variant.
 
 Requirements:
 
@@ -126,9 +123,9 @@ No separate `ayah_contexts` table is introduced.
 
 Represent each sourced historical assertion within the approved bounded scope as a scholarly claim whose sole subject is the relevant canonical Qāriʾ through `qari_id`.
 
-Proposed stable claim category:
+Use the following approved claim-category vocabulary:
 
-- `qari_historical_context`
+- `reciter_history`
 
 The permitted scope remains limited to historical information directly relevant to understanding the canonical Qirāʾah, its transmission, or the Qāriʾ's scholarly standing. Examples include historical period, geographical setting, scholarly influences, teachers, students, and relevant standing where reliably documented.
 
@@ -147,12 +144,11 @@ The existing `claim_type` field must support the bounded categories required by 
 
 The proposed new stable values are:
 
-- `ayah_revelation_context`
-- `ayah_historical_context`
-- `ayah_tafsir_discussion`
-- `qari_historical_context`
+- `revelation_context`
+- `reciter_history`
+- `tafsir_discussion`
 
-These values require corresponding updates to the formal allowed-value definition and independent dataset validation, if the reviewer approves them.
+These values are documentation vocabulary for classifying scholarly claims. They do not create domain entities or additional schema structures. Their allowed-value definition and independent dataset validation must remain aligned.
 
 Do not add a separate `report_grading` table, report entity, or report-subject FK.
 
@@ -249,7 +245,8 @@ No new table is proposed by this clarification.
 
 This clarification does not introduce:
 
-- `riwayah_id` as a claim subject.
+- `riwayah_id` or `tariq_id` as claim subjects.
+- General person entities.
 - Shared report identity structures.
 - Report assessment tables.
 - Claim-to-report junction tables.
