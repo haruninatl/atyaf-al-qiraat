@@ -88,21 +88,18 @@ void main() {
           for (final statement in statements) {
             rawDatabase.execute(statement);
           }
+          if (invalidReference) {
+            rawDatabase.execute('PRAGMA foreign_keys = OFF');
+            rawDatabase.execute(
+              "INSERT INTO claim_references "
+              "(claim_id, reference_id, citation_detail) "
+              "VALUES ('claim-variant', 'missing-reference', 'invalid fixture')",
+            );
+            rawDatabase.execute('PRAGMA foreign_keys = ON');
+          }
         },
       ),
     );
-
-    // Keep the directory alive for the lifetime of this database. The caller
-    // closes the connection and removes the temporary directory in each test.
-    if (invalidReference) {
-      rawDatabase.execute('PRAGMA foreign_keys = OFF');
-      rawDatabase.execute(
-        "INSERT INTO claim_references "
-        "(claim_id, reference_id, citation_detail) "
-        "VALUES ('claim-variant', 'missing-reference', 'invalid fixture')",
-      );
-      rawDatabase.execute('PRAGMA foreign_keys = ON');
-    }
 
     return (database: database, directory: directory);
   }
