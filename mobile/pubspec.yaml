@@ -10,6 +10,7 @@ dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.8
+  material_ui: ^1.11.0
 
   # Approved application stack: SQLite through Drift, with Riverpod state management.
   drift: ^2.35.4
