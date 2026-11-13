@@ -42,7 +42,7 @@ class HomeScreen extends StatelessWidget {
                       const SizedBox(height: 14),
                       AtyafPrimaryButton(
                         label: 'Explore Variants',
-                        onPressed: () => _announceFutureScreen(context, 'Variant Explorer'),
+                        onPressed: () => Navigator.of(context).pushNamed('/variants'),
                       ),
                       const SizedBox(height: 34),
                       const _LearningJourney(),
