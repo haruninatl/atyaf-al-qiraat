@@ -93,7 +93,7 @@ class _BrandHeader extends StatelessWidget {
                 Text(
                   'أَطْيَافُ الْقِرَاءَات',
                   textDirection: TextDirection.rtl,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(fontSize: 19, fontWeight: FontWeight.w700),
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(\n                        fontSize: 22,\n                        height: 1.65,\n                        fontWeight: FontWeight.w800,\n                        color: AtyafColors.accentPrimary,\n                        letterSpacing: 0.15,\n                      ),
                 ),
                 const SizedBox(height: 2),
                 Text(
@@ -128,7 +128,7 @@ class _Introduction extends StatelessWidget {
           ),
           const SizedBox(height: 19),
           Text(
-            'Explore the shades of meaning\nwithin authentic Qirāʾāt.',
+            'Discover the shades of\nauthentic readings.',
             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   fontSize: 29,
                   height: 1.22,
