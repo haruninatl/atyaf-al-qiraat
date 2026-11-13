@@ -1,7 +1,7 @@
 # أطياف القراءات
 ## Database Schema Impact Review — Domain Model Clarification 26
 
-**Status:** PROPOSED FOR TECHNICAL REVIEW — NOT APPROVED FOR IMPLEMENTATION  
+**Status:** COPILOT REVIEWED — APPROVED WITH TARGETED REVISIONS INCORPORATED; FORMAL SCHEMA AMENDMENT TO FOLLOW  
 **Dependency:** Architecture Clarification 26 (approved; represented in the base branch)  
 **Scope:** Schema implications only. This document does not modify Database Schema Specification v1.0, authorize migrations, or authorize implementation.
 
@@ -49,7 +49,7 @@ Approved Clarification 25 defines five nullable subject foreign keys:
 
 Exactly one of these five must be populated.
 
-Clarification 26 adds two new claim subjects: Ayah and Qāriʾ. It also requires report grading to remain separate from claim verification and requires One Claim per Ayah for multi-Ayah reports.
+Clarification 26 adds two new claim subjects: Ayah and Qāriʾ. Copilot approved those additions and the seven-subject constraint. It also requires report grading to remain separate from claim verification and requires One Claim per Ayah for multi-Ayah reports. Copilot deferred Riwayah-subject claims, shared report identity structures, and dedicated year fields.
 
 ## 3. Ayah Context
 
@@ -100,14 +100,14 @@ No dedicated Qāriʾ biography table is recommended.
 
 ## 5. Scholarly claim subject constraint
 
-### 5.1 Proposed amendment
+### 5.1 Approved subject additions
 
-Extend the existing subject set from five to seven nullable foreign keys by adding:
+Copilot approved adding exactly two subject foreign keys to the existing five:
 
 - `ayah_id`
 - `qari_id`
 
-The database must enforce exactly one populated subject among all seven:
+The final subject set for this amendment is seven:
 
 1. `variant_id`
 2. `variant_reading_id`
@@ -117,19 +117,29 @@ The database must enforce exactly one populated subject among all seven:
 6. `ayah_id`
 7. `qari_id`
 
-The existing one-subject-per-claim invariant remains mandatory. The CHECK constraint must be updated accordingly, and all subject foreign keys must retain referential integrity.
+The database must enforce exactly one populated subject among these seven. The existing one-subject-per-claim invariant remains mandatory. The CHECK constraint must be updated accordingly, and all subject foreign keys must retain referential integrity.
 
-This is an extension of the existing provenance model, not a generalized polymorphic subject table.
+### 5.2 Riwayah-subject claims deferred
 
-### 5.2 Claim categories
+Do not add `riwayah_id` in this amendment.
 
-The existing `claim_type` classification should be extended only as needed to distinguish the three Ayah Context categories and bounded Qāriʾ historical context. The exact enum/value governance should be reviewed alongside the dataset schema; do not silently introduce uncontrolled values.
+A future proposal must provide concrete scholarly claim examples that are genuinely about a Riwayah itself and cannot be more appropriately attached to Qāriʾ, Ṭarīq, or TransmissionAssociation. The existence of a transmission hierarchy alone is not sufficient justification for another claim subject.
+
+If Riwayah-subject claims are approved in a future review, the subject count and CHECK constraint must be revisited then. They are not part of this seven-subject amendment.
+
+### 5.3 Claim categories
+
+The existing `claim_type` classification should be extended only as needed to distinguish the three Ayah Context categories and bounded Qāriʾ historical context. The exact values and validation governance must be specified in the formal schema amendment and aligned with dataset validation. Do not silently introduce uncontrolled values.
+
+No separate report entity or report-subject FK is introduced by this amendment.
 
 ## 6. Verification versus Report Grading
 
 ### 6.1 Platform verification remains on scholarly_claims
 
-The existing `scholarly_claims.verification_status` continues to represent the platform's review of the claim:
+The existing `scholarly_claims.verification_status` continues to represent the platform's review of whether a claim accurately represents its cited source, has appropriate attribution and documentation, and has been reviewed for inclusion.
+
+Statuses remain:
 
 - Unreviewed
 - Under Review
@@ -137,42 +147,27 @@ The existing `scholarly_claims.verification_status` continues to represent the p
 - Rejected
 - Superseded
 
-It must not represent the authenticity or strength of a report.
+It must not represent the authenticity, reliability, or strength of a report.
 
-### 6.2 Report grading requires separate records
+### 6.2 Report grading remains separately represented as sourced scholarly assertions
 
-**Recommendation for technical review:** Introduce a minimal underlying report identity record and a separate report-assessment record structure, distinct from `scholarly_claims`.
+Copilot approved preserving the distinction but deferred a separate report identity object and report-assessment tables.
 
-A provisional relational shape is:
+For this amendment:
 
-- `source_reports`: stable technical identity for an underlying revelation-related report.
-- `claim_reports`: many-to-many association between Ayah-specific scholarly claims and the underlying report identity.
-- `report_assessments`: one or more scholarly assessments of a report, preserving each assessment independently.
+- Do not introduce `source_reports`, `claim_reports`, or `report_assessments`.
+- Preserve a report grading or assessment as an attributed scholarly assertion in the existing claim-and-reference system, where it is relevant to an Ayah Context claim.
+- The assertion must identify the scholar or authority and cite the source that records the assessment.
+- Preserve original grading terminology and differing scholarly assessments rather than collapsing them into one universal authenticity value.
+- The platform's verification of the claim remains independent of the report grading it describes.
 
-A report may be associated with multiple Ayah-specific claims. A claim may reference more than one underlying report where appropriate. Multiple authorities may assess the same report differently.
+An Ayah Context claim may be Approved because it accurately represents what a cited source says even if that source describes the underlying report as weak or disputed. Conversely, a source's grading of a report does not automatically approve the platform's claim.
 
-The assessment record should preserve, at minimum:
+This is a bounded representation of sourced scholarly statements, not a report database, hadith grading engine, or isnād system.
 
-- The report identity being assessed.
-- The assessment/grading as expressed by the source, preserving its original terminology where available.
-- The scholar or authority responsible for the assessment.
-- A supporting `reference_id` and precise source locator/citation details.
-- Optional explanatory notes and original Arabic text where needed.
+### 6.3 Deferred future requirement
 
-Use the existing `references` table for the supporting scholarly source. Do not create a separate authority/person entity for assessors in this bounded scope.
-
-Do not reduce differing scholarly gradings to a single boolean or universal authenticity enum. Preserve distinct assessments and their provenance.
-
-### 6.3 Open design questions for reviewer
-
-The proposed report identity structure requires technical review before approval:
-
-- What minimum stable identifier and metadata are sufficient to distinguish one underlying report from another?
-- Should `claim_reports` be many-to-many, or does the actual domain evidence require a narrower cardinality?
-- Should assessment source location reuse the existing Reference/citation model directly, or retain a report-assessment-specific locator in addition to `reference_id`?
-- How should identity be assigned when the same report appears with textual or source-specific differences?
-
-Do not infer report identity automatically from similar wording. Any identity assignment must be explicit and traceable. This is not authorization to build an isnād database or grade reports automatically.
+A separate report identity and assessment model may be reconsidered only if a demonstrated scholarly workflow cannot be represented accurately through Ayah-subject claims and their references. Any such proposal requires concrete use cases and separate domain/schema approval.
 
 ## 7. One Claim per Ayah
 
@@ -181,35 +176,34 @@ For a report concerning multiple āyāt:
 - Create one Ayah-subject scholarly claim for each Ayah-specific contextual assertion.
 - Each claim has exactly one subject: its `ayah_id`.
 - Each claim retains its own supporting claim references.
-- Each claim may link through `claim_reports` to the same underlying `source_reports` record.
-- Report assessments attach to the underlying report identity, not to the platform verification status of an individual Ayah claim.
+- Multiple Ayah-specific claims may cite the same reference and source material.
+- Do not introduce a shared report identity record or claim-to-report junction in this amendment.
+- Any report grading mentioned in a claim must remain an attributed, source-supported scholarly assertion, distinct from the claim's platform verification status.
 
-This preserves one claim per Ayah while avoiding repeated or contradictory copies of the same report grading.
-
-A report's grading does not automatically approve or reject any of the Ayah-specific claims derived from it.
+This preserves One Claim per Ayah without introducing a new report entity. A report's grading does not automatically approve or reject any Ayah-specific claim.
 
 ## 8. Claim references
 
-The existing `claim_references` table remains in place.
+The existing `claim_references` table remains unchanged.
 
-It continues to record sources supporting the claim itself. Report assessment records separately reference the sources that support each grading.
+It continues to record sources supporting individual claims. Multiple Ayah-specific claims may cite the same Reference record and source material.
 
-Do not assume that a source supporting the existence or wording of a contextual claim is necessarily the same source that grades the underlying report.
+Where a claim records a scholarly report assessment, its attribution and supporting source location must be preserved in the claim text and citation details available through the existing provenance structure. Do not assume that a source supporting the contextual assertion necessarily grades the underlying report.
 
-No replacement of claim-level provenance is proposed.
+No report identity table, report-assessment table, or claim-to-report relationship is introduced.
 
 ## 9. Indexing and validation implications
 
 If this proposal is approved, subsequent schema work must consider:
 
 - Indexes on `scholarly_claims.ayah_id` and `scholarly_claims.qari_id`.
-- Indexes and uniqueness rules for stable `source_reports` identity.
-- Foreign-key indexes for `claim_reports` and `report_assessments`.
-- Referential validation across claim, Ayah, Qāriʾ, report, and Reference records.
 - Exactly-one-of-seven subject validation in SQLite and in the independent dataset validator.
-- Validation that report assessments have a report identity and supporting authority/source data.
-- Preservation of multiple conflicting assessments without overwriting one another.
+- Referential validation across scholarly claims, Ayahs, and Qurrāʾ.
+- Validation of the approved claim categories for Ayah Context and bounded Qāriʾ historical context.
+- Preservation of multiple claims and differing scholarly assessments without overwriting one another.
 - Dataset JSON schemas, package dependencies, import ordering, and parity tests.
+
+No `riwayah_id` claim subject, report identity tables, report assessment tables, or report junctions are included.
 
 These are identified implications only. No validator, importer, dataset, or application change is authorized here.
 
@@ -219,8 +213,6 @@ The current database foundation has already implemented the existing five-subjec
 
 Adding `ayah_id` and `qari_id` changes that constraint. In SQLite, replacing an existing CHECK constraint may require rebuilding `scholarly_claims` rather than a simple column addition. This must be confirmed against the actual Drift schema and migration implementation.
 
-The proposed report identity and assessment structures would also require new tables and foreign keys if approved.
-
 Before any migration is designed, the following must be reviewed:
 
 - Existing table definition and generated Drift schema.
@@ -229,6 +221,14 @@ Before any migration is designed, the following must be reviewed:
 - Migration preservation and rollback behavior.
 - Dataset schema and validator compatibility.
 - Tests against representative existing databases.
+
+### 10.1 Dedicated year fields deferred
+
+Do not add dedicated birth/death year fields for Qāriʾ or Riwāyah in this amendment.
+
+Date-related historical assertions should be represented through the existing scholarly claim and reference system, with attribution and provenance. This avoids divergence between dedicated entity columns and the scholarly claims describing those dates.
+
+Dedicated date fields may be reconsidered only if a demonstrated application requirement emerges, such as historical timelines, chronological sorting, or temporal visualization. Any such change requires a separate justification and review.
 
 No migration number, SQL, Drift code, generated code, or database change is prescribed by this impact review.
 
@@ -246,34 +246,52 @@ This review does not authorize:
 - Automatic report grading or authenticity decisions.
 - Automatic creation or approval of scholarly claims.
 
-## 12. Decisions requested from technical review
+## 12. Copilot review outcome and incorporated decisions
 
-Please review and respond separately to:
+Copilot review status: **APPROVED WITH TARGETED REVISIONS**.
 
-1. Is Ayah Context correctly represented as Ayah-subject scholarly claims, without a dedicated `ayah_contexts` table?
-2. Is bounded Qāriʾ historical context correctly represented as Qāriʾ-subject scholarly claims, without a biography table?
-3. Is extending the one-subject CHECK constraint from five to seven subjects correct?
-4. Is the proposed `source_reports` + `claim_reports` + `report_assessments` structure the smallest sound way to preserve shared report identity and multiple independent gradings?
-5. Are the proposed claim/reference/report relationships consistent with the approved Domain Model, Architecture, and Clarifications 18–25?
-6. What migration risks or data-preservation concerns must be resolved before a migration review?
-7. Are there any concrete reasons to amend existing tables differently or add another structure?
+| Area | Decision |
+|---|---|
+| Ayah-subject claims | Approved |
+| Qāriʾ-subject claims | Approved, within bounded scope |
+| Exactly-one subject constraint | Approved with seven subjects |
+| Verification vs Report Grading | Approved; mandatory distinction |
+| One Claim per Ayah | Approved |
+| Riwayah-subject claims | Deferred pending concrete scholarly examples |
+| Shared report identity and separate report tables | Deferred; not part of this amendment |
+| Dedicated Qāriʾ/Riwāyah year fields | Deferred; dates remain sourced claims |
 
-A response must distinguish required changes from optional recommendations. Do not redesign the approved core model for implementation convenience.
+### 12.1 Remaining formal schema decisions
+
+The formal schema amendment must specify:
+
+1. The nullable `ayah_id` and `qari_id` columns and their foreign keys.
+2. The exactly-one-of-seven CHECK constraint.
+3. The bounded claim categories for Ayah Context and Qāriʾ historical context.
+4. How report grading is represented as an attributed, sourced scholarly assertion without conflating it with platform verification.
+5. One Claim per Ayah and the reuse of existing References without a report identity object.
+6. Required indexes and dataset validation changes.
+
+The formal amendment must not add a Riwayah subject, report identity tables, report-assessment tables, or dedicated year fields.
+
+A response to this review is not authorization for migration implementation.
 
 ## 13. Approval boundary
 
-This document is a schema impact proposal only.
+This revised impact review incorporates Copilot's targeted revisions. It does not itself modify Database Schema Specification v1.0 or authorize migrations.
 
-Approval of this review would permit preparation of a formal targeted Schema Clarification 26 and a separate migration review. It would not itself authorize migration implementation.
+The next document is a formal, narrowly scoped Schema Clarification 26 for technical review. It must include only the approved seven-subject expansion and associated safeguards.
 
 The sequence remains:
 
 1. Domain Model Clarification 26 — Approved and incorporated on its review branch.
 2. Architecture implications — Approved; synchronized PR #4.
-3. Schema impact review — Submitted for technical review here.
-4. Formal schema amendment — Only after review approval.
+3. Schema impact review — Copilot approved with targeted revisions; revisions incorporated here.
+4. Formal Schema Clarification 26 — To be drafted for review.
 5. Migration strategy review — Separate approval.
 6. Implementation — Only after explicit authorization.
+
+Variant  
 
 Variant  
 ↓  
