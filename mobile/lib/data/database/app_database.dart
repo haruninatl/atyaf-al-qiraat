@@ -66,7 +66,10 @@ class AppDatabase extends _$AppDatabase {
             await migrator.createTable(datasetImports);
             await migrator.createTable(importErrors);
           }
-          if (from < 6) {
+          // Versions before 4 create scholarly_claims from the current v6
+          // definition in the historical create-table migration above.
+          // Only v4 and v5 databases contain the legacy five-subject table.
+          if (from >= 4 && from < 6) {
             // SQLite requires foreign keys to be disabled before a transaction
             // when rebuilding a referenced parent table.
             await customStatement('PRAGMA foreign_keys = OFF');
