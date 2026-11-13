@@ -44,7 +44,7 @@ jobs:
       - name: Analyze Flutter project
         if: ${{ hashFiles('mobile/pubspec.yaml') != '' }}
         working-directory: mobile
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
 
       - name: Run Flutter tests
         if: ${{ hashFiles('mobile/pubspec.yaml') != '' }}

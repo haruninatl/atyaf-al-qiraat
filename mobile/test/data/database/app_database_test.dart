@@ -13,9 +13,9 @@ void main() {
     await database.close();
   });
 
-  test('retains the Stage 3, Stage 4, and Stage 5 tables at schema version 5',
+  test('retains the Stage 3, Stage 4, and Stage 5 tables at schema version 6',
       () async {
-    expect(database.schemaVersion, 5);
+    expect(database.schemaVersion, 6);
 
     final tables = await database
         .customSelect(
@@ -465,8 +465,8 @@ void main() {
   });
 
 
-  test('creates Stage 6 import tracking tables at schema version 5', () async {
-    expect(database.schemaVersion, 5);
+  test('creates Stage 5 import tracking tables at schema version 6', () async {
+    expect(database.schemaVersion, 6);
 
     final rows = await database.customSelect(
       "SELECT name FROM sqlite_master WHERE type = 'table' AND name IN "
