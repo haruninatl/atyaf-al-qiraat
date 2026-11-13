@@ -226,13 +226,17 @@ class MeaningInsights extends Table {
 @TableIndex(name: 'idx_scholarly_claims_transmission_association_id', columns: {#transmissionAssociationId})
 @TableIndex(name: 'idx_scholarly_claims_meaning_insight_id', columns: {#meaningInsightId})
 @TableIndex(name: 'idx_scholarly_claims_rule_id', columns: {#ruleId})
+@TableIndex(name: 'idx_scholarly_claims_ayah_id', columns: {#ayahId})
+@TableIndex(name: 'idx_scholarly_claims_qari_id', columns: {#qariId})
 class ScholarlyClaims extends Table {
   TextColumn get id => text().customConstraint(
         'CHECK ((variant_id IS NOT NULL) + '
         '(variant_reading_id IS NOT NULL) + '
         '(transmission_association_id IS NOT NULL) + '
         '(meaning_insight_id IS NOT NULL) + '
-        '(rule_id IS NOT NULL) = 1)',
+        '(rule_id IS NOT NULL) + '
+        '(ayah_id IS NOT NULL) + '
+        '(qari_id IS NOT NULL) = 1)',
       )();
 
   TextColumn get claimType => text()();
@@ -249,6 +253,10 @@ class ScholarlyClaims extends Table {
       text().nullable().references(MeaningInsights, #id)();
 
   TextColumn get ruleId => text().nullable().references(Rules, #id)();
+
+  TextColumn get ayahId => text().nullable().references(Ayahs, #id)();
+
+  TextColumn get qariId => text().nullable().references(Qaris, #id)();
 
   TextColumn get claimTextAr => text().nullable()();
 
