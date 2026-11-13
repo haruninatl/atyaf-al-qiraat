@@ -57,11 +57,14 @@ VariantReading
 ↓
 Transmission
 
-Supporting Objects
+Supporting Objects and Context Layers
 
 - Ayah
+- Ayah Context
+- Bounded Qāriʾ Historical Context
 - Rule
 - Meaning Insight
+- Scholarly Claim
 - Reference
 - Personal Note
 
@@ -215,6 +218,34 @@ One Ayah may contain many Variants.
 
 ---
 
+
+Ayah Context
+
+Definition
+
+Ayah Context records sourced contextual material relevant to understanding an Ayah. It is a supporting context layer and does not displace the Variant as the primary object of study.
+
+Categories
+
+- Revelation Context, including Asbāb al-Nuzūl and reports related to revelation
+- Historical Context
+- Tafsīr Discussion
+
+Requirements
+
+- Ayah Context may be relevant to multiple Variants within the same Ayah.
+- Ayah Context does not define a Variant and does not automatically establish a semantic implication for any Variant.
+- A Tafsīr discussion about an Ayah must not be presented as explaining a specific reading difference unless a source explicitly establishes that connection.
+- Variant-specific linguistic, rhetorical, and interpretive implications remain represented through Meaning Insights.
+- Preserve source attribution, provenance, differences in report assessment, and differences in scholarly interpretation.
+- Disputed or weak reports must not be presented as established historical facts.
+- AI-generated explanations must be identified as AI-generated and must not be represented as established scholarly positions without verification.
+
+Ayah remains the Qur'anic location and surrounding context. Variant remains the central object of investigation.
+
+
+---
+
 Rule
 
 Definition
@@ -256,6 +287,40 @@ Examples
 Relationship
 
 One Reciter may have multiple Riwāyāt.
+
+
+---
+
+
+Bounded Qāriʾ Historical Context
+
+Purpose
+
+A Qāriʾ may have relevant historical and biographical context that helps students understand the history, transmission, and scholarly standing of the canonical Qirāʾah.
+
+Permitted Context
+
+- Historical period
+- Geographical setting
+- Teachers and scholarly influences
+- Students and transmission relationships, where reliably documented
+- Historical standing and scholarly reputation
+- Other biographical information directly relevant to the transmission or historical understanding of the canonical Qirāʾah
+
+Scope Boundaries
+
+- This context is supporting material, not an independent biographical study domain or reciter encyclopedia.
+- It must not create a generalized historical-person database or unrestricted teacher-student graph.
+- Historical information about transmitters beyond the canonical Qurrāʾ is outside the current scope unless separately justified and approved.
+- Preserve the distinction between Qirāʾah, Qāriʾ, Riwāyah, and Ṭarīq.
+- The Qāriʾ is the historical Imam of a Qirāʾah. A Riwāyah is a transmission from a Qāriʾ; it is not a biographical subject.
+- Historical-biographical claims must remain distinguishable from established transmission facts.
+
+The existing transmission hierarchy is unchanged:
+
+VariantReading → TransmissionAssociation → Ṭarīq → Riwāyah → Qāriʾ
+
+This context must support understanding of Variants and their transmission, not compete with Variant exploration.
 
 
 ---
@@ -334,6 +399,63 @@ Not every Variant produces a distinct semantic implication.
 AI-generated insights must always be identified as AI-generated.
 
 AI-generated insights must never be presented as established scholarly positions without verification.
+
+
+---
+
+
+Scholarly Claims: Verification and Report Grading
+
+A scholarly claim is a documented assertion associated with a domain subject and supported by one or more references. Claim verification and the grading of a report cited by that claim are separate concepts.
+
+Verification
+
+Verification concerns the platform's scholarly record: whether a claim accurately represents its source, has appropriate attribution and documentation, and has been reviewed for inclusion.
+
+Illustrative verification statuses include:
+
+- Unreviewed
+- Under Review
+- Approved
+- Rejected
+- Superseded
+
+An Approved claim means that the platform has reviewed the claim as a representation of its cited source. It does not, by itself, establish that a report cited by the claim is authentic or strong.
+
+Report Grading
+
+Report Grading concerns scholarly assessment of the report itself, such as its authenticity, reliability, or source-specific classification.
+
+Where available, preserve:
+
+- The grading or assessment
+- The scholar or authority making the assessment
+- The supporting source
+- Differing scholarly assessments
+
+Requirements
+
+- Verification status must never be used as a substitute for report grading.
+- A claim may be Approved because it accurately represents a source even when the report discussed by that source is weak or disputed.
+- A claim may remain Under Review even when a source grades the report authentic.
+- Different scholarly assessments of the same report must be preserved rather than collapsed into one platform status.
+- The platform must distinguish the accuracy and review status of its own claim from the scholarly assessment of the report described by that claim.
+
+
+
+Multi-Ayah Revelation Reports
+
+One Claim per Ayah
+
+When a single revelation-related report concerns multiple āyāt, represent the contextual assertion for each Ayah as a separate scholarly claim.
+
+Each claim must:
+
+- Identify the specific Ayah to which it applies
+- Preserve the references supporting that Ayah-specific claim
+- Retain the distinction between the Ayah context and any Variant-specific Meaning Insight
+
+Separate Ayah claims may derive from the same underlying report. The technical representation of a shared underlying report identity is deferred to a future schema review and is not prescribed by this Domain Model clarification.
 
 
 ---
