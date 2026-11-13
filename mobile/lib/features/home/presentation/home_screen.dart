@@ -97,7 +97,7 @@ class _BrandHeader extends StatelessWidget {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
-                  'أَطْيَافُ الْقِرَاءَات',
+                    'أَطْيَافُ الْقِرَاءَات',
                   textDirection: TextDirection.rtl,
                   style: Theme.of(context).textTheme.titleLarge?.copyWith(
                         fontSize: 22,
@@ -141,8 +141,7 @@ class _Introduction extends StatelessWidget {
           ),
           const SizedBox(height: 19),
           Text(
-            'Discover the shades of
-authentic readings.',
+            'Discover the shades of authentic readings.',
             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   fontSize: 29,
                   height: 1.22,
