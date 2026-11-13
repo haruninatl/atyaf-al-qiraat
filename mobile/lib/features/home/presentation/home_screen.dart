@@ -90,10 +90,23 @@ class _BrandHeader extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: AtyafColors.accentSoft.withValues(alpha: 0.55),
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: Text(
                   'أَطْيَافُ الْقِرَاءَات',
                   textDirection: TextDirection.rtl,
-                  style: Theme.of(context).textTheme.titleLarge?.copyWith(\n                        fontSize: 22,\n                        height: 1.65,\n                        fontWeight: FontWeight.w800,\n                        color: AtyafColors.accentPrimary,\n                        letterSpacing: 0.15,\n                      ),
+                  style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                        fontSize: 22,
+                        height: 1.65,
+                        fontWeight: FontWeight.w800,
+                        color: AtyafColors.accentPrimary,
+                        letterSpacing: 0.15,
+                      ),
+                  ),
                 ),
                 const SizedBox(height: 2),
                 Text(
@@ -128,7 +141,8 @@ class _Introduction extends StatelessWidget {
           ),
           const SizedBox(height: 19),
           Text(
-            'Discover the shades of\nauthentic readings.',
+            'Discover the shades of
+authentic readings.',
             style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                   fontSize: 29,
                   height: 1.22,
