@@ -5,7 +5,8 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  Future<AppDatabase> openLegacyDatabase(int version) async {
+  Future<({AppDatabase database, Directory directory})> openLegacyDatabase(
+    int version, {bool invalidReference = false}) async {
     final directory = await Directory.systemTemp.createTemp('atyaf-v$version-');
     final file = File('${directory.path}/legacy.sqlite');
 
@@ -93,19 +94,26 @@ void main() {
 
     // Keep the directory alive for the lifetime of this database. The caller
     // closes the connection and removes the temporary directory in each test.
-    return database;
+    if (invalidReference) {
+      rawDatabase.execute('PRAGMA foreign_keys = OFF');
+      rawDatabase.execute(
+        "INSERT INTO claim_references "
+        "(claim_id, reference_id, citation_detail) "
+        "VALUES ('claim-variant', 'missing-reference', 'invalid fixture')",
+      );
+      rawDatabase.execute('PRAGMA foreign_keys = ON');
+    }
+
+    return (database: database, directory: directory);
   }
 
   test('migrates persisted v5 claims and claim references without data loss',
       () async {
-    final database = await openLegacyDatabase(5);
+    final fixture = await openLegacyDatabase(5);
+    final database = fixture.database;
     addTearDown(() async {
-      final file = await database.customSelect('PRAGMA database_list').getSingle();
       await database.close();
-      final path = file.read<String>('file');
-      if (path.isNotEmpty) {
-        await Directory(File(path).parent.path).delete(recursive: true);
-      }
+      await fixture.directory.delete(recursive: true);
     });
 
     expect(database.schemaVersion, 6);
@@ -179,8 +187,12 @@ void main() {
 
   test('supports Ayah and Qari claims and enforces all seven subjects',
       () async {
-    final database = await openLegacyDatabase(5);
-    addTearDown(database.close);
+    final fixture = await openLegacyDatabase(5);
+    final database = fixture.database;
+    addTearDown(() async {
+      await database.close();
+      await fixture.directory.delete(recursive: true);
+    });
 
     await database.customStatement(
       "INSERT INTO scholarly_claims "
@@ -227,10 +239,58 @@ void main() {
     );
   });
 
+
+  test('rolls back the rebuild when foreign-key validation fails', () async {
+    final fixture = await openLegacyDatabase(5, invalidReference: true);
+    final database = fixture.database;
+
+    await expectLater(
+      database.customSelect('PRAGMA user_version').get(),
+      throwsA(anything),
+    );
+    await database.close();
+
+    final inspector = AppDatabase.forTesting(
+      NativeDatabase(
+        File('${fixture.directory.path}/legacy.sqlite'),
+        enableMigrations: false,
+      ),
+    );
+    addTearDown(() async {
+      await inspector.close();
+      await fixture.directory.delete(recursive: true);
+    });
+
+    final version =
+        await inspector.customSelect('PRAGMA user_version').getSingle();
+    expect(version.read<int>('user_version'), 5);
+
+    final columns = await inspector
+        .customSelect('PRAGMA table_info(scholarly_claims)')
+        .get();
+    final columnNames = columns.map((row) => row.read<String>('name')).toSet();
+    expect(columnNames, isNot(contains('ayah_id')));
+    expect(columnNames, isNot(contains('qari_id')));
+
+    final claims = await inspector
+        .customSelect('SELECT COUNT(*) AS count FROM scholarly_claims')
+        .getSingle();
+    expect(claims.read<int>('count'), 5);
+
+    final citations = await inspector
+        .customSelect('SELECT COUNT(*) AS count FROM claim_references')
+        .getSingle();
+    expect(citations.read<int>('count'), 3);
+  });
+
   test('upgrades a v4 database through the existing v5 step and into v6',
       () async {
-    final database = await openLegacyDatabase(4);
-    addTearDown(database.close);
+    final fixture = await openLegacyDatabase(4);
+    final database = fixture.database;
+    addTearDown(() async {
+      await database.close();
+      await fixture.directory.delete(recursive: true);
+    });
 
     expect(database.schemaVersion, 6);
     final rows = await database.customSelect(
