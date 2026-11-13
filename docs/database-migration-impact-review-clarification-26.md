@@ -1,13 +1,15 @@
 # Database Migration Impact Review — Schema Clarification 26
 
-**Status:** Draft for technical review  
-**Scope:** Migration impact assessment only  
-**Target schema:** Version 6 (proposed; not implemented)  
+**Status:** Approved migration-impact assessment  \
+**Scope:** Migration impact assessment only  \
+**Target schema:** Version 6 (proposed; not implemented)  \
 **Baseline inspected:** `main`, current Drift database implementation
 
 ## 1. Purpose and review boundary
 
 This review assesses the effect of the Copilot-approved Proposed Database Schema Clarification 26 on the existing Drift/SQLite database.
+
+**This document analyzes migration implications only. Its approval does not constitute approval of the schema amendment, migration implementation, or deployment.** Those remain separate approval stages.
 
 It does not authorize or perform:
 - Changes to `app_database.dart` or `tables.dart`
@@ -163,10 +165,12 @@ This migration does not require:
 
 ## 8. Review conclusion
 
-**Migration impact: bounded, but not a simple add-column migration.**
+**Migration impact: approved, bounded, but not a simple add-column migration.**
 
 The implementation impact is localized to the scholarly-claim table and its migration/version tests. The key technical requirement is rebuilding the table so the seven-subject constraint and new nullable foreign keys are enforced without losing existing claims or claim-reference links.
 
 The proposed approach is to introduce schema version 6 and use Drift's supported table-migration mechanism, with explicit foreign-key handling and migration tests against a real v5 fixture. This is a technical recommendation for the next review stage, not implementation authorization.
 
-**Implementation remains NOT AUTHORIZED.** A separate Copilot technical review and user approval of the migration-impact review are required before any Drift schema, migration, generated file, validator, importer, dataset, or application code is changed.
+**Approval boundary:** This document analyzes migration implications only. Approval of this assessment does not approve the formal schema amendment, migration implementation, or deployment. Those remain separate approval stages.
+
+**Implementation remains NOT AUTHORIZED.** The next step is to draft and review the concrete migration design after the formal schema clarification is approved. Implementation requires a separate explicit authorization after that design review.
