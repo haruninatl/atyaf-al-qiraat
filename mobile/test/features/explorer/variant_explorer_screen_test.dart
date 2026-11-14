@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:atyafalqiraat/features/explorer/data/variant_explorer_repository.dart';
+import 'package:atyafalqiraat/features/explorer/data/development_variant_preview.dart';
 import 'package:atyafalqiraat/features/explorer/presentation/variant_explorer_screen.dart';
 
 void main() {
@@ -102,4 +103,62 @@ void main() {
     expect(find.text('Surah 1 · Ayah 4'), findsOneWidget);
     expect(find.text('Surah 2 · Ayah 3'), findsNothing);
   });
+
+  testWidgets('opens the source-traceable Variant preview', (tester) async {
+    final item = developmentVariantPreviewItems.single;
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          variantExplorerItemsProvider.overrideWith((ref) async => [item]),
+        ],
+        child: const MaterialApp(home: VariantExplorerScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Development preview'), findsOneWidget);
+    expect(find.text('مَالِكِ يَوْمِ الدِّينِ'), findsOneWidget);
+    expect(find.text('مَلِكِ يَوْمِ الدِّينِ'), findsOneWidget);
+
+    await tester.tap(find.text('مَالِكِ يَوْمِ الدِّينِ'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Variant preview'), findsOneWidget);
+    expect(find.text('Source reference'), findsOneWidget);
+    expect(find.textContaining('المبسوط في القراءات العشر'), findsOneWidget);
+    expect(find.textContaining('not yet part of an approved production dataset'), findsOneWidget);
+  });
+
+  testWidgets('builds the populated Explorer as a scrollable gallery', (tester) async {
+    final items = List<VariantExplorerItem>.generate(
+      15,
+      (index) => VariantExplorerItem(
+        id: 'variant-${index + 1}',
+        variantCode: 'V-${(index + 1).toString().padLeft(3, '0')}',
+        surahNumber: 1,
+        ayahNumber: index + 1,
+        readingForms: ['قِرَاءَةٌ'],
+        hasMeaningInsights: false,
+      ),
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          variantExplorerItemsProvider.overrideWith((ref) async => items),
+        ],
+        child: const MaterialApp(home: VariantExplorerScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('V-001'), findsOneWidget);
+    expect(find.text('V-015'), findsNothing);
+
+    await tester.drag(find.byType(ListView), const Offset(0, -5000));
+    await tester.pumpAndSettle();
+
+    expect(find.text('V-015'), findsOneWidget);
+  });
+
 }
