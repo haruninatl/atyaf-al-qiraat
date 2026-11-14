@@ -6,6 +6,9 @@ import 'variant_detail_repository.dart';
 /// These records exist only in memory for UI review. They are not part of an
 /// approved production dataset and are never written to the scholarly database.
 VariantDetail buildDevelopmentVariantDetailPreview(VariantExplorerItem item) {
+  if (item.id != 'preview-al-fatihah-1-4-malik') {
+    return VariantDetail.fromExplorerItem(item);
+  }
   const mabsoot = ScholarlyReferenceDetail(
     id: 'preview-reference-mabsoot-82',
     titleAr: 'الْمَبْسُوطُ فِي الْقِرَاءَاتِ الْعَشْرِ',
