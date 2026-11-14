@@ -642,7 +642,9 @@ class _ReferenceTile extends StatelessWidget {
         ? reference.authorAr
         : reference.authorEn;
 
-    return ExpansionTile(
+    return Material(
+      color: Colors.transparent,
+      child: ExpansionTile(
       tilePadding: EdgeInsets.zero,
       childrenPadding: const EdgeInsets.only(bottom: 10),
       title: Text(
@@ -658,6 +660,7 @@ class _ReferenceTile extends StatelessWidget {
       children: [
         _ReferenceMetadata(reference: reference),
       ],
+      ),
     );
   }
 }
