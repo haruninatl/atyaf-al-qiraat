@@ -59,7 +59,9 @@ class _DetailContent extends StatelessWidget {
             _RulesSection(rules: detail.rules),
             const SizedBox(height: 18),
             _EvidenceSection(
-              claims: detail.claims,
+              claims: detail.claims
+                  .where((claim) => claim.subjectLabel != 'Meaning Insight')
+                  .toList(growable: false),
               previewCitation: detail.previewSourceCitation,
               previewUrl: detail.previewSourceUrl,
             ),
@@ -431,6 +433,16 @@ class _MeaningInsightsSection extends StatelessWidget {
                                   ),
                             ),
                           ],
+                          if (insight.claims.isNotEmpty) ...[
+                            const SizedBox(height: 14),
+                            Text(
+                              'Supporting scholarly claims',
+                              style: Theme.of(context).textTheme.labelLarge,
+                            ),
+                            const SizedBox(height: 8),
+                            for (final claim in insight.claims)
+                              _ClaimEvidenceTile(claim: claim),
+                          ],
                           if (insight.explanationAr == null &&
                               insight.explanationEn == null)
                             const _SectionEmpty(
@@ -546,62 +558,71 @@ class _EvidenceSection extends StatelessWidget {
               )
             else
               for (final claim in claims)
-                Container(
-                  width: double.infinity,
-                  margin: const EdgeInsets.only(bottom: 12),
-                  padding: const EdgeInsets.all(14),
-                  decoration: BoxDecoration(
-                    color: AtyafColors.backgroundSecondary,
-                    borderRadius: BorderRadius.circular(14),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Wrap(
-                        spacing: 8,
-                        runSpacing: 6,
-                        children: [
-                          _MetadataPill(label: claim.subjectLabel),
-                          _MetadataPill(label: claim.claimType),
-                          _MetadataPill(
-                              label: 'Verification: ${claim.verificationStatus}'),
-                        ],
+                _ClaimEvidenceTile(claim: claim),
+          ],
+        ),
+      );
+}
+
+class _ClaimEvidenceTile extends StatelessWidget {
+  const _ClaimEvidenceTile({required this.claim});
+
+  final ScholarlyClaimDetail claim;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: double.infinity,
+        margin: const EdgeInsets.only(bottom: 10),
+        padding: const EdgeInsets.all(13),
+        decoration: BoxDecoration(
+          color: AtyafColors.backgroundSecondary,
+          borderRadius: BorderRadius.circular(13),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                _MetadataPill(label: claim.subjectLabel),
+                _MetadataPill(label: claim.claimType),
+                _MetadataPill(
+                    label: 'Verification: ${claim.verificationStatus}'),
+              ],
+            ),
+            if (claim.textAr?.trim().isNotEmpty == true) ...[
+              const SizedBox(height: 10),
+              Directionality(
+                textDirection: TextDirection.rtl,
+                child: Text(
+                  claim.textAr!,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        height: 1.8,
+                        color: AtyafColors.textPrimary,
                       ),
-                      if (claim.textAr?.trim().isNotEmpty == true) ...[
-                        const SizedBox(height: 10),
-                        Directionality(
-                          textDirection: TextDirection.rtl,
-                          child: Text(
-                            claim.textAr!,
-                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                  height: 1.8,
-                                  color: AtyafColors.textPrimary,
-                                ),
-                          ),
-                        ),
-                      ],
-                      if (claim.textEn?.trim().isNotEmpty == true) ...[
-                        const SizedBox(height: 8),
-                        Text(
-                          claim.textEn!,
-                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                height: 1.5,
-                                color: AtyafColors.textSecondary,
-                              ),
-                        ),
-                      ],
-                      const SizedBox(height: 12),
-                      if (claim.references.isEmpty)
-                        const _SectionEmpty(
-                          message:
-                              'No reference is linked to this claim in the current dataset.',
-                        )
-                      else
-                        for (final reference in claim.references)
-                          _ReferenceTile(reference: reference),
-                    ],
-                  ),
                 ),
+              ),
+            ],
+            if (claim.textEn?.trim().isNotEmpty == true) ...[
+              const SizedBox(height: 8),
+              Text(
+                claim.textEn!,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      height: 1.5,
+                      color: AtyafColors.textSecondary,
+                    ),
+              ),
+            ],
+            const SizedBox(height: 12),
+            if (claim.references.isEmpty)
+              const _SectionEmpty(
+                message:
+                    'No reference is linked to this claim in the current dataset.',
+              )
+            else
+              for (final reference in claim.references)
+                _ReferenceTile(reference: reference),
           ],
         ),
       );

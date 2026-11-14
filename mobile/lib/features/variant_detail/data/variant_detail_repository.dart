@@ -139,6 +139,13 @@ class VariantDetailRepository {
     final claimRows = await _database.customSelect(
       'SELECT sc.id, sc.claim_type, sc.claim_text_ar, sc.claim_text_en, '
       'sc.verification_status, '
+      'CASE WHEN sc.variant_id IS NOT NULL THEN sc.variant_id '
+      'WHEN sc.ayah_id IS NOT NULL THEN sc.ayah_id '
+      'WHEN sc.variant_reading_id IS NOT NULL THEN sc.variant_reading_id '
+      'WHEN sc.transmission_association_id IS NOT NULL THEN sc.transmission_association_id '
+      'WHEN sc.meaning_insight_id IS NOT NULL THEN sc.meaning_insight_id '
+      'WHEN sc.rule_id IS NOT NULL THEN sc.rule_id '
+      'WHEN sc.qari_id IS NOT NULL THEN sc.qari_id END AS subject_id, '
       'CASE WHEN sc.variant_id IS NOT NULL THEN \'Variant\' '
       'WHEN sc.ayah_id IS NOT NULL THEN \'Ayah\' '
       'WHEN sc.variant_reading_id IS NOT NULL THEN \'Reading form\' '
@@ -165,6 +172,7 @@ class VariantDetailRepository {
       claims.add(ScholarlyClaimDetail(
         id: claimId,
         claimType: claim.read<String>('claim_type'),
+        subjectId: claim.read<String>('subject_id'),
         subjectLabel: claim.read<String>('subject_label'),
         textAr: claim.read<String?>('claim_text_ar'),
         textEn: claim.read<String?>('claim_text_en'),
@@ -208,6 +216,11 @@ class VariantDetailRepository {
             explanationAr: row.read<String?>('explanation_ar'),
             explanationEn: row.read<String?>('explanation_en'),
             interpretationStatus: row.read<String>('interpretation_status'),
+            claims: claims
+                .where((claim) =>
+                    claim.subjectLabel == 'Meaning Insight' &&
+                    claim.subjectId == row.read<String>('id'))
+                .toList(growable: false),
           ),
       ],
       rules: [
@@ -324,6 +337,7 @@ class MeaningInsightDetail {
     required this.id,
     required this.type,
     required this.interpretationStatus,
+    required this.claims,
     this.explanationAr,
     this.explanationEn,
   });
@@ -332,6 +346,7 @@ class MeaningInsightDetail {
   final String interpretationStatus;
   final String? explanationAr;
   final String? explanationEn;
+  final List<ScholarlyClaimDetail> claims;
 
   bool get isAiGenerated {
     final normalized = '${type.toLowerCase()} ${interpretationStatus.toLowerCase()}';
@@ -359,6 +374,7 @@ class ScholarlyClaimDetail {
   const ScholarlyClaimDetail({
     required this.id,
     required this.claimType,
+    required this.subjectId,
     required this.subjectLabel,
     required this.verificationStatus,
     required this.references,
@@ -367,6 +383,7 @@ class ScholarlyClaimDetail {
   });
   final String id;
   final String claimType;
+  final String subjectId;
   final String subjectLabel;
   final String verificationStatus;
   final String? textAr;
