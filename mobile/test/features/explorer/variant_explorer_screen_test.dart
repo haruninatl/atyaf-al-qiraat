@@ -107,7 +107,7 @@ void main() {
   });
 
   testWidgets('opens the source-traceable Variant preview', (tester) async {
-    final item = developmentVariantPreviewItems.single;
+    final item = developmentVariantPreviewItems.firstWhere((item) => item.id == 'preview-al-fatihah-1-4-malik');
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -171,6 +171,64 @@ void main() {
     expect(find.text('جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ'), findsOneWidget);
     expect(find.textContaining('transmission_route'), findsOneWidget);
     expect(find.textContaining('tafsir_discussion'), findsOneWidget);
+  });
+
+
+  testWidgets('shows a phonetic Variant without inventing a semantic implication', (tester) async {
+    final item = developmentVariantPreviewItems.firstWhere(
+      (item) => item.id == 'preview-al-fatihah-1-6-sirat',
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          variantExplorerItemsProvider.overrideWith((ref) async => [item]),
+          variantDetailProvider.overrideWith(
+            (ref, variantId) async => buildDevelopmentVariantDetailPreview(item),
+          ),
+        ],
+        child: const MaterialApp(home: VariantExplorerScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('PREVIEW-002'), findsOneWidget);
+    await tester.tap(find.text('السِّرَاطَ الْمُسْتَقِيمَ'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ'), findsOneWidget);
+    expect(find.text('الصِّرَاطَ الْمُسْتَقِيمَ'), findsOneWidget);
+    expect(find.text('السِّرَاطَ الْمُسْتَقِيمَ'), findsOneWidget);
+
+    final detailScroll = find.byType(Scrollable).last;
+    await tester.scrollUntilVisible(
+      find.text('Meaning Insights'),
+      350,
+      scrollable: detailScroll,
+    );
+    expect(find.text('linguistic_observation'), findsOneWidget);
+    expect(
+      find.textContaining('this source does not establish a distinct semantic'),
+      findsOneWidget,
+    );
+
+    await tester.scrollUntilVisible(
+      find.text('Related Rules'),
+      350,
+      scrollable: detailScroll,
+    );
+    expect(
+      find.text('No related Rule is recorded for this Variant in the current dataset.'),
+      findsOneWidget,
+    );
+
+    await tester.scrollUntilVisible(
+      find.text('References and scholarly evidence'),
+      350,
+      scrollable: detailScroll,
+    );
+    expect(find.textContaining('reading_attribution'), findsOneWidget);
+    expect(find.textContaining('linguistic_analysis'), findsOneWidget);
+    expect(find.textContaining('النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ'), findsNWidgets(2));
   });
 
   testWidgets('builds the populated Explorer as a scrollable gallery', (tester) async {
