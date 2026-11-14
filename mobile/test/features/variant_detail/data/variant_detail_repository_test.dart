@@ -87,6 +87,8 @@ void main() {
     expect(detail.readings.single.transmissions.single.tariqNameAr, 'طَرِيقُ الْأَزْرَقِ');
     expect(detail.insights.single.type, 'linguistic_observation');
     expect(detail.insights.single.interpretationStatus, 'unreviewed');
+    expect(detail.insights.single.claims.single.id, 'claim-insight');
+    expect(detail.insights.single.claims.single.references, isEmpty);
     expect(detail.rules.single.nameAr, 'إِمَالَة');
     expect(detail.claims, hasLength(2));
 

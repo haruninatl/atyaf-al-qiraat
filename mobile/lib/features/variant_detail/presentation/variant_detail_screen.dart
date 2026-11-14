@@ -554,7 +554,7 @@ class _EvidenceSection extends StatelessWidget {
             if (claims.isEmpty)
               const _SectionEmpty(
                 message:
-                    'No scholarly claims with linked references are recorded for this Variant in the current dataset.',
+                    'No additional scholarly claims are recorded outside the Meaning Insight sections.',
               )
             else
               for (final claim in claims)
