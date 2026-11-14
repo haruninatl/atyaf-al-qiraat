@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:atyafalqiraat/features/explorer/data/variant_explorer_repository.dart';
 import 'package:atyafalqiraat/features/explorer/data/development_variant_preview.dart';
+import 'package:atyafalqiraat/features/variant_detail/data/variant_detail_repository.dart';
 import 'package:atyafalqiraat/features/explorer/presentation/variant_explorer_screen.dart';
 
 void main() {
@@ -123,10 +124,22 @@ void main() {
     await tester.tap(find.text('مَالِكِ يَوْمِ الدِّينِ'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Variant preview'), findsOneWidget);
-    expect(find.text('Source reference'), findsOneWidget);
+    expect(find.text('Variant Detail'), findsOneWidget);
+    expect(find.text('Variant and Qur’anic context'), findsOneWidget);
+    expect(find.text('Reading forms'), findsOneWidget);
+    expect(find.text('Transmission context'), findsOneWidget);
+    expect(find.text('Meaning Insights'), findsOneWidget);
+    expect(find.text('Related Rules'), findsOneWidget);
+    expect(find.text('References and scholarly evidence'), findsOneWidget);
     expect(find.textContaining('المبسوط في القراءات العشر'), findsOneWidget);
-    expect(find.textContaining('not yet part of an approved production dataset'), findsOneWidget);
+    expect(
+      find.text('No documented meaning insight is available in this dataset.'),
+      findsOneWidget,
+    );
+    expect(
+      find.textContaining('No attribution is inferred from the reading forms'),
+      findsOneWidget,
+    );
   });
 
   testWidgets('builds the populated Explorer as a scrollable gallery', (tester) async {
