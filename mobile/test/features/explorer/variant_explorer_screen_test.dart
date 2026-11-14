@@ -151,7 +151,7 @@ void main() {
     expect(find.text('Meaning Insights'), findsOneWidget);
     expect(find.text('tafsir_implication'), findsOneWidget);
     expect(find.textContaining('يشرح الطبري الفرق بين الْمُلْكِ والْمِلْكِ'), findsOneWidget);
-    expect(find.textContaining('Al-Tabari distinguishes sovereignty and dominion'), findsOneWidget);
+    expect(find.textContaining('In his discussion of this verse, al-Tabari'), findsOneWidget);
 
     await tester.scrollUntilVisible(
       find.text('Related Rules'),
