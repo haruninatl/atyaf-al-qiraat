@@ -5,9 +5,10 @@ import '../data/variant_explorer_repository.dart';
 
 /// Presents the attested reading forms as the focal point of a Variant card.
 class VariantCard extends StatelessWidget {
-  const VariantCard({super.key, required this.item});
+  const VariantCard({super.key, required this.item, required this.onTap});
 
   final VariantExplorerItem item;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -15,7 +16,12 @@ class VariantCard extends StatelessWidget {
         ? item.descriptionEn
         : item.descriptionAr;
 
-    return Container(
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(22),
+        child: Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -26,6 +32,32 @@ class VariantCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (item.isDevelopmentPreview) ...[
+            Row(
+              children: [
+                const Icon(
+                  Icons.science_outlined,
+                  size: 14,
+                  color: AtyafColors.textMuted,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  'Development preview',
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: AtyafColors.textMuted,
+                        fontWeight: FontWeight.w600,
+                      ),
+                ),
+                const Spacer(),
+                const Icon(
+                  Icons.open_in_new_rounded,
+                  size: 16,
+                  color: AtyafColors.textMuted,
+                ),
+              ],
+            ),
+            const SizedBox(height: 14),
+          ],
           Container(
             width: double.infinity,
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
@@ -135,6 +167,7 @@ class VariantCard extends StatelessWidget {
             ],
           ),
         ],
+      ),
       ),
     );
   }
