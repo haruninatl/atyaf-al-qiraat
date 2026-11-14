@@ -130,19 +130,44 @@ void main() {
     expect(find.text('Variant Detail'), findsOneWidget);
     expect(find.text('Variant and Qur’anic context'), findsOneWidget);
     expect(find.text('Reading forms'), findsOneWidget);
-    expect(find.text('Transmission context'), findsOneWidget);
-    expect(find.text('Meaning Insights'), findsOneWidget);
-    expect(find.text('Related Rules'), findsOneWidget);
-    expect(find.text('References and scholarly evidence'), findsOneWidget);
-    expect(find.textContaining('المبسوط في القراءات العشر'), findsOneWidget);
-    expect(
-      find.text('No documented Meaning Insight is available for this Variant in the current dataset. This Variant may still be explored through its reading forms, transmission context, and scholarly references.'),
-      findsOneWidget,
+
+    final detailScroll = find.byType(Scrollable).last;
+    await tester.scrollUntilVisible(
+      find.text('Transmission context'),
+      350,
+      scrollable: detailScroll,
     );
+    expect(find.text('Transmission context'), findsOneWidget);
     expect(
       find.textContaining('No attribution is inferred from the reading forms'),
       findsOneWidget,
     );
+
+    await tester.scrollUntilVisible(
+      find.text('Meaning Insights'),
+      350,
+      scrollable: detailScroll,
+    );
+    expect(find.text('Meaning Insights'), findsOneWidget);
+    expect(
+      find.text('No documented Meaning Insight is available for this Variant in the current dataset. This Variant may still be explored through its reading forms, transmission context, and scholarly references.'),
+      findsOneWidget,
+    );
+
+    await tester.scrollUntilVisible(
+      find.text('Related Rules'),
+      350,
+      scrollable: detailScroll,
+    );
+    expect(find.text('Related Rules'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('References and scholarly evidence'),
+      350,
+      scrollable: detailScroll,
+    );
+    expect(find.text('References and scholarly evidence'), findsOneWidget);
+    expect(find.textContaining('المبسوط في القراءات العشر'), findsOneWidget);
   });
 
   testWidgets('builds the populated Explorer as a scrollable gallery', (tester) async {
