@@ -1,0 +1,819 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../../core/theme/app_colors.dart';
+import '../data/variant_detail_repository.dart';
+
+class VariantDetailScreen extends ConsumerWidget {
+  const VariantDetailScreen({super.key, required this.variantId});
+
+  final String variantId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final detail = ref.watch(variantDetailProvider(variantId));
+    return Scaffold(
+      appBar: AppBar(title: const Text('Variant Detail')),
+      body: SafeArea(
+        child: detail.when(
+          loading: () => const Center(child: CircularProgressIndicator()),
+          error: (error, stackTrace) => _DetailError(
+            onRetry: () => ref.invalidate(variantDetailProvider(variantId)),
+          ),
+          data: (variant) => _DetailContent(detail: variant),
+        ),
+      ),
+    );
+  }
+}
+
+class _DetailContent extends StatelessWidget {
+  const _DetailContent({required this.detail});
+
+  final VariantDetail detail;
+
+  @override
+  Widget build(BuildContext context) {
+    final description = detail.descriptionEn?.trim().isNotEmpty == true
+        ? detail.descriptionEn
+        : detail.descriptionAr;
+
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 820),
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(18, 16, 18, 36),
+          children: [
+            if (detail.isDevelopmentPreview) ...[
+              _DevelopmentNotice(),
+              const SizedBox(height: 16),
+            ],
+            _IdentitySection(detail: detail, description: description),
+            const SizedBox(height: 18),
+            _ReadingFormsSection(readings: detail.readings),
+            const SizedBox(height: 18),
+            _TransmissionSection(readings: detail.readings),
+            const SizedBox(height: 18),
+            _MeaningInsightsSection(insights: detail.insights),
+            const SizedBox(height: 18),
+            _RulesSection(rules: detail.rules),
+            const SizedBox(height: 18),
+            _EvidenceSection(
+              claims: detail.claims,
+              previewCitation: detail.previewSourceCitation,
+              previewUrl: detail.previewSourceUrl,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _DevelopmentNotice extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: AtyafColors.accentSoft,
+          borderRadius: BorderRadius.circular(14),
+          border: Border.all(color: AtyafColors.dividerSubtle),
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Icon(Icons.science_outlined,
+                color: AtyafColors.textMuted, size: 19),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                'Development preview — this example is source-traceable but is not part of an approved production dataset.',
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: AtyafColors.textSecondary,
+                      height: 1.5,
+                    ),
+              ),
+            ),
+          ],
+        ),
+      );
+}
+
+class _IdentitySection extends StatelessWidget {
+  const _IdentitySection({required this.detail, required this.description});
+
+  final VariantDetail detail;
+  final String? description;
+
+  @override
+  Widget build(BuildContext context) => _DetailSection(
+        title: 'Variant and Qur’anic context',
+        subtitle: 'Surah ${detail.surahNumber} · Ayah ${detail.ayahNumber}',
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (detail.ayahTextAr.isNotEmpty)
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(
+                    horizontal: 18, vertical: 20),
+                decoration: BoxDecoration(
+                  color: AtyafColors.backgroundSecondary,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Directionality(
+                  textDirection: TextDirection.rtl,
+                  child: Text(
+                    detail.ayahTextAr,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                          fontSize: 27,
+                          height: 1.9,
+                          color: AtyafColors.textPrimary,
+                        ),
+                  ),
+                ),
+              )
+            else
+              const _SectionEmpty(
+                message: 'Ayah text is not available in the current dataset.',
+              ),
+            if (description?.trim().isNotEmpty == true) ...[
+              const SizedBox(height: 14),
+              Text(
+                description!,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                      color: AtyafColors.textSecondary,
+                      height: 1.6,
+                    ),
+              ),
+            ],
+            const SizedBox(height: 14),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                detail.variantCode,
+                style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                      color: AtyafColors.textMuted,
+                      fontWeight: FontWeight.w600,
+                    ),
+              ),
+            ),
+          ],
+        ),
+      );
+}
+
+class _ReadingFormsSection extends StatelessWidget {
+  const _ReadingFormsSection({required this.readings});
+
+  final List<VariantReadingDetail> readings;
+
+  @override
+  Widget build(BuildContext context) => _DetailSection(
+        title: 'Reading forms',
+        subtitle: 'Attested forms associated with this Variant',
+        child: readings.isEmpty
+            ? const _SectionEmpty(
+                message:
+                    'No reading forms are recorded for this Variant in the current dataset.',
+              )
+            : Column(
+                children: [
+                  for (var index = 0; index < readings.length; index++) ...[
+                    if (index > 0) const SizedBox(height: 12),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 17),
+                      decoration: BoxDecoration(
+                        color: AtyafColors.backgroundSecondary,
+                        borderRadius: BorderRadius.circular(15),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Directionality(
+                            textDirection: TextDirection.rtl,
+                            child: Text(
+                              readings[index].textAr,
+                              textAlign: TextAlign.center,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .titleLarge
+                                  ?.copyWith(
+                                    fontSize: 25,
+                                    height: 1.9,
+                                    color: AtyafColors.textPrimary,
+                                  ),
+                            ),
+                          ),
+                          if (readings[index].description?.trim().isNotEmpty ==
+                              true) ...[
+                            const SizedBox(height: 8),
+                            Text(
+                              readings[index].description!,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.copyWith(
+                                    color: AtyafColors.textSecondary,
+                                    height: 1.5,
+                                  ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+      );
+}
+
+class _TransmissionSection extends StatelessWidget {
+  const _TransmissionSection({required this.readings});
+
+  final List<VariantReadingDetail> readings;
+
+  @override
+  Widget build(BuildContext context) {
+    final associations = readings
+        .expand((reading) => reading.transmissions)
+        .toList();
+
+    return _DetailSection(
+      title: 'Transmission context',
+      subtitle: 'Recorded Qāriʾ → Riwayah → Tariq associations',
+      child: associations.isEmpty
+          ? const _SectionEmpty(
+              message:
+                  'No transmission associations are recorded for this Variant in the current dataset. No attribution is inferred from the reading forms.',
+            )
+          : Column(
+              children: [
+                for (final reading in readings)
+                  if (reading.transmissions.isNotEmpty) ...[
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        reading.textAr,
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                              color: AtyafColors.textSecondary,
+                            ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    for (final association in reading.transmissions)
+                      Container(
+                        width: double.infinity,
+                        margin: const EdgeInsets.only(bottom: 10),
+                        padding: const EdgeInsets.all(13),
+                        decoration: BoxDecoration(
+                          color: AtyafColors.backgroundSecondary,
+                          borderRadius: BorderRadius.circular(13),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            _HierarchyLine(
+                              label: 'Qāriʾ',
+                              arabic: association.qariNameAr,
+                              english: association.qariNameEn,
+                            ),
+                            const _HierarchyConnector(),
+                            _HierarchyLine(
+                              label: 'Riwayah',
+                              arabic: association.riwayahNameAr,
+                              english: association.riwayahNameEn,
+                            ),
+                            const _HierarchyConnector(),
+                            _HierarchyLine(
+                              label: 'Tariq',
+                              arabic: association.tariqNameAr,
+                              english: association.tariqNameEn,
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+              ],
+            ),
+    );
+  }
+}
+
+class _HierarchyLine extends StatelessWidget {
+  const _HierarchyLine({
+    required this.label,
+    required this.arabic,
+    this.english,
+  });
+
+  final String label;
+  final String arabic;
+  final String? english;
+
+  @override
+  Widget build(BuildContext context) => Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          SizedBox(
+            width: 72,
+            child: Text(
+              label,
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: AtyafColors.textMuted,
+                  ),
+            ),
+          ),
+          Expanded(
+            child: Text(
+              [
+                arabic,
+                if (english?.trim().isNotEmpty == true) english!,
+              ].join(' · '),
+              textDirection: TextDirection.rtl,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    color: AtyafColors.textPrimary,
+                  ),
+            ),
+          ),
+        ],
+      );
+}
+
+class _HierarchyConnector extends StatelessWidget {
+  const _HierarchyConnector();
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(left: 22, top: 3, bottom: 3),
+        child: Container(
+          width: 1,
+          height: 9,
+          color: AtyafColors.dividerStrong,
+        ),
+      );
+}
+
+class _MeaningInsightsSection extends StatelessWidget {
+  const _MeaningInsightsSection({required this.insights});
+
+  final List<MeaningInsightDetail> insights;
+
+  @override
+  Widget build(BuildContext context) => _DetailSection(
+        title: 'Meaning Insights',
+        subtitle: 'Documented linguistic and interpretive understanding',
+        child: insights.isEmpty
+            ? const _SectionEmpty(
+                message:
+                    'No documented meaning insight is available in this dataset.',
+              )
+            : Column(
+                children: [
+                  for (final insight in insights)
+                    Container(
+                      width: double.infinity,
+                      margin: const EdgeInsets.only(bottom: 12),
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: AtyafColors.meaningSoft,
+                        borderRadius: BorderRadius.circular(14),
+                        border: Border.all(color: AtyafColors.dividerSubtle),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 6,
+                            children: [
+                              _MetadataPill(label: insight.type),
+                              _MetadataPill(
+                                  label: insight.interpretationStatus),
+                            ],
+                          ),
+                          if (insight.explanationAr?.trim().isNotEmpty ==
+                              true) ...[
+                            const SizedBox(height: 12),
+                            Directionality(
+                              textDirection: TextDirection.rtl,
+                              child: Text(
+                                insight.explanationAr!,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .bodyLarge
+                                    ?.copyWith(
+                                      height: 1.8,
+                                      color: AtyafColors.textPrimary,
+                                    ),
+                              ),
+                            ),
+                          ],
+                          if (insight.explanationEn?.trim().isNotEmpty ==
+                              true) ...[
+                            const SizedBox(height: 8),
+                            Text(
+                              insight.explanationEn!,
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .bodyMedium
+                                  ?.copyWith(
+                                    height: 1.6,
+                                    color: AtyafColors.textSecondary,
+                                  ),
+                            ),
+                          ],
+                          if (insight.explanationAr == null &&
+                              insight.explanationEn == null)
+                            const _SectionEmpty(
+                              message:
+                                  'No explanation text is available for this insight in the current dataset.',
+                            ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+      );
+}
+
+class _RulesSection extends StatelessWidget {
+  const _RulesSection({required this.rules});
+
+  final List<RuleDetail> rules;
+
+  @override
+  Widget build(BuildContext context) => _DetailSection(
+        title: 'Related Rules',
+        subtitle: 'Rules linked to this Variant in the dataset',
+        child: rules.isEmpty
+            ? const _SectionEmpty(
+                message:
+                    'No related Rule is recorded for this Variant in the current dataset.',
+              )
+            : Column(
+                children: [
+                  for (final rule in rules)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(
+                        rule.nameAr,
+                        textDirection: TextDirection.rtl,
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                      subtitle: [
+                        if (rule.nameEn?.trim().isNotEmpty == true)
+                          rule.nameEn!,
+                        if (rule.descriptionEn?.trim().isNotEmpty == true)
+                          rule.descriptionEn!,
+                        if (rule.descriptionAr?.trim().isNotEmpty == true)
+                          rule.descriptionAr!,
+                      ].isEmpty
+                          ? null
+                          : Text([
+                              if (rule.nameEn?.trim().isNotEmpty == true)
+                                rule.nameEn!,
+                              if (rule.descriptionEn?.trim().isNotEmpty == true)
+                                rule.descriptionEn!,
+                              if (rule.descriptionAr?.trim().isNotEmpty == true)
+                                rule.descriptionAr!,
+                            ].join('\n')),
+                    ),
+                ],
+              ),
+      );
+}
+
+class _EvidenceSection extends StatelessWidget {
+  const _EvidenceSection({
+    required this.claims,
+    this.previewCitation,
+    this.previewUrl,
+  });
+
+  final List<ScholarlyClaimDetail> claims;
+  final String? previewCitation;
+  final String? previewUrl;
+
+  @override
+  Widget build(BuildContext context) => _DetailSection(
+        title: 'References and scholarly evidence',
+        subtitle: 'Sources remain attached to the claims they support',
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (previewCitation?.trim().isNotEmpty == true) ...[
+              Text(
+                'Source for this development example',
+                style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: AtyafColors.textSecondary,
+                    ),
+              ),
+              const SizedBox(height: 8),
+              Directionality(
+                textDirection: TextDirection.rtl,
+                child: Text(
+                  previewCitation!,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        height: 1.8,
+                        color: AtyafColors.textPrimary,
+                      ),
+                ),
+              ),
+              if (previewUrl?.trim().isNotEmpty == true) ...[
+                const SizedBox(height: 6),
+                SelectableText(
+                  previewUrl!,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: AtyafColors.accentPrimary,
+                      ),
+                ),
+              ],
+              const SizedBox(height: 16),
+            ],
+            if (claims.isEmpty)
+              const _SectionEmpty(
+                message:
+                    'No scholarly claims with linked references are recorded for this Variant in the current dataset.',
+              )
+            else
+              for (final claim in claims)
+                Container(
+                  width: double.infinity,
+                  margin: const EdgeInsets.only(bottom: 12),
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: AtyafColors.backgroundSecondary,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 6,
+                        children: [
+                          _MetadataPill(label: claim.subjectLabel),
+                          _MetadataPill(label: claim.claimType),
+                          _MetadataPill(
+                              label: 'Verification: ${claim.verificationStatus}'),
+                        ],
+                      ),
+                      if (claim.textAr?.trim().isNotEmpty == true) ...[
+                        const SizedBox(height: 10),
+                        Directionality(
+                          textDirection: TextDirection.rtl,
+                          child: Text(
+                            claim.textAr!,
+                            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                  height: 1.8,
+                                  color: AtyafColors.textPrimary,
+                                ),
+                          ),
+                        ),
+                      ],
+                      if (claim.textEn?.trim().isNotEmpty == true) ...[
+                        const SizedBox(height: 8),
+                        Text(
+                          claim.textEn!,
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                height: 1.5,
+                                color: AtyafColors.textSecondary,
+                              ),
+                        ),
+                      ],
+                      const SizedBox(height: 12),
+                      if (claim.references.isEmpty)
+                        const _SectionEmpty(
+                          message:
+                              'No reference is linked to this claim in the current dataset.',
+                        )
+                      else
+                        for (final reference in claim.references)
+                          _ReferenceTile(reference: reference),
+                    ],
+                  ),
+                ),
+          ],
+        ),
+      );
+}
+
+class _ReferenceTile extends StatelessWidget {
+  const _ReferenceTile({required this.reference});
+
+  final ScholarlyReferenceDetail reference;
+
+  @override
+  Widget build(BuildContext context) {
+    final title = reference.titleAr?.trim().isNotEmpty == true
+        ? reference.titleAr!
+        : reference.titleEn ?? 'Untitled reference';
+    final author = reference.authorAr?.trim().isNotEmpty == true
+        ? reference.authorAr
+        : reference.authorEn;
+
+    return ExpansionTile(
+      tilePadding: EdgeInsets.zero,
+      childrenPadding: const EdgeInsets.only(bottom: 10),
+      title: Text(
+        title,
+        textDirection: reference.titleAr?.trim().isNotEmpty == true
+            ? TextDirection.rtl
+            : TextDirection.ltr,
+        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
+      ),
+      subtitle: author == null ? null : Text(author),
+      children: [
+        _ReferenceMetadata(reference: reference),
+      ],
+    );
+  }
+}
+
+class _ReferenceMetadata extends StatelessWidget {
+  const _ReferenceMetadata({required this.reference});
+
+  final ScholarlyReferenceDetail reference;
+
+  @override
+  Widget build(BuildContext context) {
+    final details = <String>[
+      if (reference.edition?.isNotEmpty == true) 'Edition: ${reference.edition}',
+      if (reference.publisher?.isNotEmpty == true)
+        'Publisher: ${reference.publisher}',
+      if (reference.publicationYear?.isNotEmpty == true)
+        'Year: ${reference.publicationYear}',
+      if (reference.volume?.isNotEmpty == true) 'Volume: ${reference.volume}',
+      if (reference.page?.isNotEmpty == true) 'Page: ${reference.page}',
+      if (reference.sourceLocator?.isNotEmpty == true)
+        'Source locator: ${reference.sourceLocator}',
+      if (reference.citationDetail?.isNotEmpty == true)
+        'Citation: ${reference.citationDetail}',
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final detail in details)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 5),
+            child: Text(
+              detail,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: AtyafColors.textSecondary,
+                  ),
+            ),
+          ),
+        if (reference.quotationAr?.trim().isNotEmpty == true) ...[
+          const SizedBox(height: 8),
+          const Text('Original quotation'),
+          const SizedBox(height: 5),
+          Directionality(
+            textDirection: TextDirection.rtl,
+            child: Text(
+              reference.quotationAr!,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    height: 1.8,
+                    color: AtyafColors.textPrimary,
+                  ),
+            ),
+          ),
+        ],
+        if (reference.quotationEn?.trim().isNotEmpty == true) ...[
+          const SizedBox(height: 8),
+          const Text('Translation / note'),
+          Text(reference.quotationEn!),
+        ],
+        if (details.isEmpty &&
+            reference.quotationAr == null &&
+            reference.quotationEn == null)
+          const _SectionEmpty(
+            message:
+                'Additional bibliographic details are not available in the current dataset.',
+          ),
+      ],
+    );
+  }
+}
+
+class _DetailSection extends StatelessWidget {
+  const _DetailSection({
+    required this.title,
+    required this.child,
+    this.subtitle,
+  });
+
+  final String title;
+  final String? subtitle;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(17),
+        decoration: BoxDecoration(
+          color: AtyafColors.backgroundElevated,
+          borderRadius: BorderRadius.circular(19),
+          border: Border.all(color: AtyafColors.dividerSubtle),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.w700,
+                    color: AtyafColors.textPrimary,
+                  ),
+            ),
+            if (subtitle != null) ...[
+              const SizedBox(height: 4),
+              Text(
+                subtitle!,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: AtyafColors.textMuted,
+                    ),
+              ),
+            ],
+            const SizedBox(height: 15),
+            child,
+          ],
+        ),
+      );
+}
+
+class _SectionEmpty extends StatelessWidget {
+  const _SectionEmpty({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 5),
+        child: Text(
+          message,
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: AtyafColors.textMuted,
+                height: 1.55,
+              ),
+        ),
+      );
+}
+
+class _MetadataPill extends StatelessWidget {
+  const _MetadataPill({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+        decoration: BoxDecoration(
+          color: AtyafColors.backgroundElevated,
+          borderRadius: BorderRadius.circular(30),
+        ),
+        child: Text(
+          label,
+          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                color: AtyafColors.textSecondary,
+              ),
+        ),
+      );
+}
+
+class _DetailError extends StatelessWidget {
+  const _DetailError({required this.onRetry});
+
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) => Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.error_outline_rounded,
+                  color: AtyafColors.error, size: 32),
+              const SizedBox(height: 12),
+              Text(
+                'This Variant could not be loaded from the current dataset.',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: 12),
+              FilledButton.tonal(
+                onPressed: onRetry,
+                child: const Text('Retry'),
+              ),
+            ],
+          ),
+        ),
+      );
+}
