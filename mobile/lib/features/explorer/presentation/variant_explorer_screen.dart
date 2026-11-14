@@ -5,6 +5,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/atyaf_empty_state.dart';
 import '../data/variant_explorer_repository.dart';
 import 'variant_card.dart';
+import 'variant_entry_preview_sheet.dart';
 
 class VariantExplorerScreen extends ConsumerStatefulWidget {
   const VariantExplorerScreen({super.key});
@@ -108,70 +109,94 @@ class _VariantExplorerScreenState
       return searchable.contains(normalizedQuery);
     }).toList();
 
-    return ListView(
+    return ListView.builder(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 30),
-      children: [
-        TextField(
-          controller: _searchController,
-          onChanged: (value) => setState(() => _query = value),
-          decoration: InputDecoration(
-            hintText: 'Search locations, reading forms, or descriptions',
-            prefixIcon: const Icon(Icons.search_rounded),
-            suffixIcon: _query.isEmpty
-                ? null
-                : IconButton(
-                    tooltip: 'Clear search',
-                    onPressed: () {
-                      _searchController.clear();
-                      setState(() => _query = '');
-                    },
-                    icon: const Icon(Icons.close_rounded),
-                  ),
-          ),
-        ),
-        const SizedBox(height: 14),
-        Wrap(
-          spacing: 10,
-          runSpacing: 8,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            if (surahNumbers.length > 1)
-              _SurahFilter(
-                surahNumbers: surahNumbers,
-                selectedSurah: _selectedSurah,
-                onChanged: (value) => setState(() => _selectedSurah = value),
-              ),
-            if (hasAnyInsights)
-              FilterChip(
-                label: const Text('Documented Meaning Insights'),
-                selected: _meaningOnly,
-                onSelected: (value) => setState(() => _meaningOnly = value),
-              ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        if (filteredItems.isNotEmpty)
-          Text(
-            '${filteredItems.length} ${filteredItems.length == 1 ? 'Variant' : 'Variants'}',
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  color: AtyafColors.textMuted,
-                  fontWeight: FontWeight.w600,
+      itemCount: filteredItems.isEmpty ? 2 : filteredItems.length + 1,
+      itemBuilder: (context, index) {
+        if (index == 0) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TextField(
+                controller: _searchController,
+                onChanged: (value) => setState(() => _query = value),
+                decoration: InputDecoration(
+                  hintText: 'Search locations, reading forms, or descriptions',
+                  prefixIcon: const Icon(Icons.search_rounded),
+                  suffixIcon: _query.isEmpty
+                      ? null
+                      : IconButton(
+                          tooltip: 'Clear search',
+                          onPressed: () {
+                            _searchController.clear();
+                            setState(() => _query = '');
+                          },
+                          icon: const Icon(Icons.close_rounded),
+                        ),
                 ),
-          ),
-        if (filteredItems.isEmpty)
-          _NoMatchingVariants(
+              ),
+              const SizedBox(height: 14),
+              Wrap(
+                spacing: 10,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  if (surahNumbers.length > 1)
+                    _SurahFilter(
+                      surahNumbers: surahNumbers,
+                      selectedSurah: _selectedSurah,
+                      onChanged: (value) =>
+                          setState(() => _selectedSurah = value),
+                    ),
+                  if (hasAnyInsights)
+                    FilterChip(
+                      label: const Text('Documented Meaning Insights'),
+                      selected: _meaningOnly,
+                      onSelected: (value) =>
+                          setState(() => _meaningOnly = value),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              if (filteredItems.isNotEmpty)
+                Text(
+                  '${filteredItems.length} ${filteredItems.length == 1 ? 'Variant' : 'Variants'}',
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                        color: AtyafColors.textMuted,
+                        fontWeight: FontWeight.w600,
+                      ),
+                ),
+              const SizedBox(height: 8),
+            ],
+          );
+        }
+
+        if (filteredItems.isEmpty) {
+          return _NoMatchingVariants(
             onClear: _clearFilters,
             hasActiveFilters: _selectedSurah != null || _meaningOnly,
-          )
-        else ...[
-          const SizedBox(height: 8),
-          for (final item in filteredItems)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: VariantCard(item: item),
+          );
+        }
+
+        final item = filteredItems[index - 1];
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 14),
+          child: VariantCard(
+            item: item,
+            onTap: () => showModalBottomSheet<void>(
+              context: context,
+              isScrollControlled: true,
+              backgroundColor: Theme.of(context).colorScheme.surface,
+              shape: const RoundedRectangleBorder(
+                borderRadius: BorderRadius.vertical(
+                  top: Radius.circular(24),
+                ),
+              ),
+              builder: (_) => VariantEntryPreviewSheet(item: item),
             ),
-        ],
-      ],
+          ),
+        );
+      },
     );
   }
 
