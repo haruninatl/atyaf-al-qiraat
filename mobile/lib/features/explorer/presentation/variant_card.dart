@@ -174,6 +174,7 @@ class VariantCard extends StatelessWidget {
           ),
         ],
       ),
+        ),
       ),
     );
   }
