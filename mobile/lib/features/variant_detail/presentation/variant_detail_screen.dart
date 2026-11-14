@@ -379,7 +379,7 @@ class _MeaningInsightsSection extends StatelessWidget {
                       margin: const EdgeInsets.only(bottom: 12),
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: AtyafColors.meaningSoft,
+                        color: AtyafColors.meaningSurface,
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(color: AtyafColors.dividerSubtle),
                       ),
