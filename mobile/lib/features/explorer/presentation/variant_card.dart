@@ -164,6 +164,12 @@ class VariantCard extends StatelessWidget {
                       fontWeight: FontWeight.w600,
                     ),
               ),
+              const SizedBox(width: 4),
+              const Icon(
+                Icons.chevron_right_rounded,
+                size: 18,
+                color: AtyafColors.textMuted,
+              ),
             ],
           ),
         ],
