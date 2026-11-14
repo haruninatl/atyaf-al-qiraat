@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../data/database/app_database.dart';
 import '../../explorer/data/variant_explorer_repository.dart';
+import 'development_variant_detail_preview.dart';
 
 final variantDetailRepositoryProvider = Provider<VariantDetailRepository>((ref) {
   return VariantDetailRepository(ref.watch(appDatabaseProvider));
@@ -16,7 +17,7 @@ final variantDetailProvider =
 
   final explorerItems = await ref.watch(variantExplorerItemsProvider.future);
   for (final item in explorerItems) {
-    if (item.id == variantId) return VariantDetail.fromExplorerItem(item);
+    if (item.id == variantId) return buildDevelopmentVariantDetailPreview(item);
   }
   throw StateError('Variant $variantId is not available in the current dataset.');
 });
