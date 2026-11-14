@@ -1,7 +1,9 @@
 import 'package:drift/drift.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../data/database/app_database.dart';
+import 'development_variant_preview.dart';
 
 final appDatabaseProvider = Provider<AppDatabase>((ref) {
   final database = AppDatabase();
@@ -17,8 +19,12 @@ final variantExplorerRepositoryProvider =
 });
 
 final variantExplorerItemsProvider =
-    FutureProvider<List<VariantExplorerItem>>((ref) {
-  return ref.watch(variantExplorerRepositoryProvider).loadItems();
+    FutureProvider<List<VariantExplorerItem>>((ref) async {
+  final items = await ref.watch(variantExplorerRepositoryProvider).loadItems();
+  if (items.isNotEmpty || !kDebugMode) return items;
+
+  // Keep preview records out of the production database and release builds.
+  return developmentVariantPreviewItems;
 });
 
 class VariantExplorerItem {
@@ -31,6 +37,9 @@ class VariantExplorerItem {
     required this.hasMeaningInsights,
     this.descriptionAr,
     this.descriptionEn,
+    this.isDevelopmentPreview = false,
+    this.sourceCitation,
+    this.sourceUrl,
   });
 
   final String id;
@@ -41,6 +50,9 @@ class VariantExplorerItem {
   final bool hasMeaningInsights;
   final String? descriptionAr;
   final String? descriptionEn;
+  final bool isDevelopmentPreview;
+  final String? sourceCitation;
+  final String? sourceUrl;
 }
 
 class VariantExplorerRepository {
