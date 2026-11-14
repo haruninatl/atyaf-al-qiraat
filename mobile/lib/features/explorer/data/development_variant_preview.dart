@@ -37,4 +37,23 @@ const developmentVariantPreviewItems = <VariantExplorerItem>[
     sourceUrl:
         'https://ar.wikisource.org/wiki/النشر_في_القراءات_العشر/الجزء_الأول',
   ),
+  VariantExplorerItem(
+    id: 'preview-al-baqarah-2-259-nunshiru',
+    variantCode: 'PREVIEW-003',
+    surahNumber: 2,
+    ayahNumber: 259,
+    readingForms: [
+      'كَيْفَ نُنْشِرُهَا',
+      'كَيْفَ نُنْشِزُهَا',
+    ],
+    hasMeaningInsights: true,
+    descriptionAr:
+        'اختلاف في حرف الراء والزاي، يتصل بأصلين لغويين متقاربين وتوجيهين في تصوير إحياء العظام.',
+    descriptionEn:
+        'A rāʾ/zāy variation connected to two related lexical roots and complementary descriptions of the bones being restored to life.',
+    isDevelopmentPreview: true,
+    sourceCitation:
+        'محمد بن جرير الطبري، جامع البيان عن تأويل آي القرآن، تفسير سورة البقرة، الآية ٢٥٩.',
+    sourceUrl: 'https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya259.html',
+  ),
 ];
