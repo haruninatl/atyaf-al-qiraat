@@ -332,6 +332,12 @@ class MeaningInsightDetail {
   final String interpretationStatus;
   final String? explanationAr;
   final String? explanationEn;
+
+  bool get isAiGenerated {
+    final normalized = '${type.toLowerCase()} ${interpretationStatus.toLowerCase()}';
+    return normalized.contains('ai_generated') ||
+        normalized.contains('ai-generated');
+  }
 }
 
 class RuleDetail {
