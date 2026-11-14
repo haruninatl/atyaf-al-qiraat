@@ -21,9 +21,15 @@ final variantExplorerRepositoryProvider =
 final variantExplorerItemsProvider =
     FutureProvider<List<VariantExplorerItem>>((ref) async {
   final items = await ref.watch(variantExplorerRepositoryProvider).loadItems();
-  if (items.isNotEmpty || !kDebugMode) return items;
+  if (items.isNotEmpty) return items;
 
-  // Keep preview records out of the production database and release builds.
+  // Review builds can opt into the source-traceable preview independently
+  // of Flutter's build mode. The preview remains separate from the database.
+  const previewEnabled = bool.fromEnvironment(
+    'ATYAF_DEVELOPMENT_PREVIEW',
+    defaultValue: kDebugMode,
+  );
+  if (!previewEnabled) return items;
   return developmentVariantPreviewItems;
 });
 
