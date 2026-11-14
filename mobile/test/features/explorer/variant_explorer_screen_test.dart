@@ -136,7 +136,7 @@ void main() {
     expect(find.text('References and scholarly evidence'), findsOneWidget);
     expect(find.textContaining('المبسوط في القراءات العشر'), findsOneWidget);
     expect(
-      find.text('No documented meaning insight is available in this dataset.'),
+      find.text('No documented Meaning Insight is available for this Variant in the current dataset. This Variant may still be explored through its reading forms, transmission context, and scholarly references.'),
       findsOneWidget,
     );
     expect(
