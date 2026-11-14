@@ -155,7 +155,14 @@ void main() {
     expect(find.text('V-001'), findsOneWidget);
     expect(find.text('V-015'), findsNothing);
 
-    await tester.drag(find.byType(ListView), const Offset(0, -5000));
+    await tester.scrollUntilVisible(
+      find.text('V-015'),
+      500,
+      scrollable: find.descendant(
+        of: find.byType(ListView),
+        matching: find.byType(Scrollable),
+      ),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('V-015'), findsOneWidget);
