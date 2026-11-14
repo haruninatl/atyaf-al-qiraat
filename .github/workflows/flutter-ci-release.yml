@@ -102,7 +102,7 @@ jobs:
       - name: Build signed release APK
         if: ${{ steps.signing.outputs.available == 'true' }}
         working-directory: mobile
-        run: flutter build apk --release --build-number=${{ github.run_number }}
+        run: flutter build apk --release --build-number=${{ github.run_number }} --dart-define=ATYAF_DEVELOPMENT_PREVIEW=true
 
       - name: Publish APK as a GitHub Release
         if: ${{ steps.signing.outputs.available == 'true' }}
