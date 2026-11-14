@@ -56,9 +56,9 @@ class VariantExplorerRepository {
       ),
     ])
           ..orderBy([
-            (_) => OrderingTerm.asc(_database.ayahs.surahNumber),
-            (_) => OrderingTerm.asc(_database.ayahs.ayahNumber),
-            (_) => OrderingTerm.asc(_database.variants.variantCode),
+            OrderingTerm.asc(_database.ayahs.surahNumber),
+            OrderingTerm.asc(_database.ayahs.ayahNumber),
+            OrderingTerm.asc(_database.variants.variantCode),
           ]))
         .get();
 
