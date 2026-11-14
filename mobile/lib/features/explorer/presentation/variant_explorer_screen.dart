@@ -160,6 +160,7 @@ class _VariantExplorerScreenState
         if (filteredItems.isEmpty)
           _NoMatchingVariants(
             onClear: _clearFilters,
+            hasActiveFilters: _selectedSurah != null || _meaningOnly,
           )
         else ...[
           const SizedBox(height: 8),
@@ -333,19 +334,26 @@ class _VariantListItem extends StatelessWidget {
 }
 
 class _NoMatchingVariants extends StatelessWidget {
-  const _NoMatchingVariants({required this.onClear});
+  const _NoMatchingVariants({
+    required this.onClear,
+    required this.hasActiveFilters,
+  });
 
   final VoidCallback onClear;
+  final bool hasActiveFilters;
 
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.only(top: 28),
         child: Column(
           children: [
-            const AtyafEmptyState(
-              title: 'No matching records found.',
-              message:
-                  'Try a different spelling, Qur’anic location, or search term.',
+            AtyafEmptyState(
+              title: hasActiveFilters
+                  ? 'No Variants match these filters.'
+                  : 'No matching records found.',
+              message: hasActiveFilters
+                  ? 'Clear one or more filters to broaden the results.'
+                  : 'Try a different spelling, Qur’anic location, or search term.',
             ),
             const SizedBox(height: 12),
             TextButton(
