@@ -379,7 +379,9 @@ class _MeaningInsightsSection extends StatelessWidget {
                       margin: const EdgeInsets.only(bottom: 12),
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: AtyafColors.meaningSurface,
+                        color: insight.isAiGenerated
+                            ? AtyafColors.aiGeneratedSurface
+                            : AtyafColors.meaningSurface,
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(color: AtyafColors.dividerSubtle),
                       ),
@@ -393,6 +395,9 @@ class _MeaningInsightsSection extends StatelessWidget {
                               _MetadataPill(label: insight.type),
                               _MetadataPill(
                                   label: insight.interpretationStatus),
+                              if (insight.isAiGenerated)
+                                const _MetadataPill(
+                                    label: 'AI-generated explanation'),
                             ],
                           ),
                           if (insight.explanationAr?.trim().isNotEmpty ==
