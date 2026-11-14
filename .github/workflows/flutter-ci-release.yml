@@ -52,12 +52,12 @@ jobs:
         run: flutter test
 
       - name: Build debug APK for device testing
-        if: ${{ hashFiles('mobile/pubspec.yaml') != '' }}
+        if: ${{ hashFiles('mobile/pubspec.yaml') != '' && github.event_name != 'pull_request' }}
         working-directory: mobile
         run: flutter build apk --debug --build-number=${{ github.run_number }}
 
       - name: Upload debug APK
-        if: ${{ hashFiles('mobile/pubspec.yaml') != '' }}
+        if: ${{ hashFiles('mobile/pubspec.yaml') != '' && github.event_name != 'pull_request' }}
         uses: actions/upload-artifact@v4
         with:
           name: atyaf-debug-apk-${{ github.run_number }}
