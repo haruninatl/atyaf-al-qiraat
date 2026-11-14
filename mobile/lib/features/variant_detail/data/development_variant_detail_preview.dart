@@ -6,6 +6,9 @@ import 'variant_detail_repository.dart';
 /// These records exist only in memory for UI review. They are not part of an
 /// approved production dataset and are never written to the scholarly database.
 VariantDetail buildDevelopmentVariantDetailPreview(VariantExplorerItem item) {
+  if (item.id == 'preview-al-baqarah-2-259-nunshiru') {
+    return _buildAlBaqarahNunshiruPreview(item);
+  }
   if (item.id == 'preview-al-fatihah-1-6-sirat') {
     return _buildAlFatihahSiratPreview(item);
   }
@@ -239,6 +242,106 @@ VariantDetail _buildAlFatihahSiratPreview(VariantExplorerItem item) {
     insights: [linguisticInsight],
     rules: const [],
     claims: [attributionClaim, linguisticClaim],
+    isDevelopmentPreview: true,
+    previewSourceCitation: item.sourceCitation,
+    previewSourceUrl: item.sourceUrl,
+  );
+}
+
+
+VariantDetail _buildAlBaqarahNunshiruPreview(VariantExplorerItem item) {
+  const tabari = ScholarlyReferenceDetail(
+    id: 'preview-reference-tabari-baqarah-259',
+    titleAr: 'جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ',
+    titleEn: 'Jami‘ al-Bayan ‘an Ta’wil Ay al-Qur’an',
+    authorAr: 'مُحَمَّدُ بْنُ جَرِيرٍ الطَّبَرِيُّ',
+    citationDetail:
+        'تفسير سورة البقرة، الآية ٢٥٩، القول في تأويل قوله: {وانظر إلى العظام كيف ننشزها}',
+    sourceLocator:
+        'https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya259.html',
+    quotationAr:
+        'فمعنى قوله {وانظر إلى العظام كيف ننشزها} في قراءة من قرأ ذلك بالزاي: كيف نرفعها من أماكنها من الأرض فنردها إلى أماكنها من الجسم.\n'
+        'وقرأ ذلك آخرون: «وانظر إلى العظام كيف ننشرها» ... بمعنى: وانظر إلى العظام كيف نحييها ثم نكسوها لحما.',
+    quotationEn:
+        'Al-Tabari explains the zāy reading as raising the bones from their places in the earth and returning them to their places in the body. He explains the rāʾ reading as bringing the bones to life and then clothing them with flesh.',
+  );
+
+  const zayClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-baqarah-259-zay',
+    claimType: 'reading_attribution',
+    subjectId: 'preview-reading-nunshizu',
+    subjectLabel: 'Reading form',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'ذكر الطبري أن قراءة «نُنْشِزُهَا» بالزاي هي قراءة عامة قراء الكوفيين.',
+    textEn:
+        'Al-Tabari records the zāy form, نُنْشِزُهَا, as the reading of the generality of the Kufan readers.',
+    references: [tabari],
+  );
+
+  const raClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-baqarah-259-ra',
+    claimType: 'reading_attribution',
+    subjectId: 'preview-reading-nunshiru',
+    subjectLabel: 'Reading form',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'ذكر الطبري أن قراءة «نُنْشِرُهَا» بالراء هي قراءة عامة قراء أهل المدينة.',
+    textEn:
+        'Al-Tabari records the rāʾ form, نُنْشِرُهَا, as the reading of the generality of the Medinan readers.',
+    references: [tabari],
+  );
+
+  const meaningClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-baqarah-259-tafsir',
+    claimType: 'tafsir_discussion',
+    subjectId: 'preview-insight-baqarah-259-tafsir',
+    subjectLabel: 'Meaning Insight',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'يفسر الطبري قراءة الزاي برفع العظام وردِّها إلى مواضعها في الجسم، وقراءة الراء بإحيائها ثم كسوتها لحما.',
+    textEn:
+        'Al-Tabari explains the zāy reading through raising and reassembling the bones, and the rāʾ reading through reviving them and then clothing them with flesh.',
+    references: [tabari],
+  );
+
+  const insight = MeaningInsightDetail(
+    id: 'preview-insight-baqarah-259-tafsir',
+    type: 'tafsir_implication',
+    interpretationStatus: 'unreviewed',
+    explanationAr:
+        'في توجيه الطبري، تُبرز قراءة «نُنْشِزُهَا» معنى رفع العظام وردِّ بعضها إلى مواضعه وتركيبها، وتُبرز قراءة «نُنْشِرُهَا» معنى إحيائها ثم كسوتها لحما. وهما وصفان متكاملان لمشهد الإحياء، لا معنيان متناقضان. وهذا تلخيص تعليمي منسوب إلى شرح الطبري، وحالته غير مراجعة.',
+    explanationEn:
+        'In al-Tabari’s explanation, نُنْشِزُهَا highlights raising the bones and reassembling them in their bodily places, while نُنْشِرُهَا highlights bringing them to life and then clothing them with flesh. These are complementary descriptions of the revival, not contradictory meanings. This is an educational summary of al-Tabari’s discussion and remains unreviewed.',
+    claims: [meaningClaim],
+  );
+
+  return VariantDetail(
+    id: item.id,
+    variantCode: item.variantCode,
+    surahNumber: item.surahNumber,
+    ayahNumber: item.ayahNumber,
+    ayahTextAr:
+        'وَانْظُرْ إِلَى الْعِظَامِ كَيْفَ نُنْشِزُهَا ثُمَّ نَكْسُوهَا لَحْمًا',
+    descriptionAr: item.descriptionAr,
+    descriptionEn: item.descriptionEn,
+    readings: const [
+      VariantReadingDetail(
+        id: 'preview-reading-nunshiru',
+        textAr: 'كَيْفَ نُنْشِرُهَا',
+        description: 'Rāʾ form: from الإِنْشَار, bringing the dead to life.',
+        transmissions: [],
+      ),
+      VariantReadingDetail(
+        id: 'preview-reading-nunshizu',
+        textAr: 'كَيْفَ نُنْشِزُهَا',
+        description: 'Zāy form: from النَّشْز, raising and reassembling.',
+        transmissions: [],
+      ),
+    ],
+    insights: [insight],
+    rules: const [],
+    claims: [zayClaim, raClaim, meaningClaim],
     isDevelopmentPreview: true,
     previewSourceCitation: item.sourceCitation,
     previewSourceUrl: item.sourceUrl,
