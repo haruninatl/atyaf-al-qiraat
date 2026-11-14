@@ -1,0 +1,106 @@
+import 'package:drift/native.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:atyafalqiraat/data/database/app_database.dart';
+import 'package:atyafalqiraat/features/variant_detail/data/variant_detail_repository.dart';
+
+void main() {
+  late AppDatabase database;
+  late VariantDetailRepository repository;
+
+  setUp(() {
+    database = AppDatabase.forTesting(NativeDatabase.memory());
+    repository = VariantDetailRepository(database);
+  });
+
+  tearDown(() async {
+    await database.close();
+  });
+
+  test('loads Variant context, readings, transmission, insights, rules and claim references',
+      () async {
+    await database.customStatement(
+      "INSERT INTO ayahs (id, surah_number, ayah_number, arabic_text, created_at) "
+      "VALUES ('ayah-1', 1, 4, 'مَالِكِ يَوْمِ الدِّينِ', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO variants (id, ayah_id, variant_code, description_en, created_at, updated_at) "
+      "VALUES ('variant-1', 'ayah-1', 'V-001', 'A recorded reading difference.', '2026-11-14', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO variant_readings (id, variant_id, reading_text_ar, created_at) "
+      "VALUES ('reading-1', 'variant-1', 'مَالِكِ', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO qaris (id, name_ar, name_en, canonical_order, created_at) "
+      "VALUES ('qari-1', 'نَافِع', 'Nafiʿ', 1, '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO riwayat (id, qari_id, name_ar, name_en, created_at) "
+      "VALUES ('riwayah-1', 'qari-1', 'وَرْش', 'Warsh', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO turuq (id, riwayah_id, name_ar, name_en, created_at) "
+      "VALUES ('tariq-1', 'riwayah-1', 'طَرِيقُ الْأَزْرَقِ', 'Tariq al-Azraq', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO transmission_associations (id, variant_reading_id, tariq_id, created_at) "
+      "VALUES ('association-1', 'reading-1', 'tariq-1', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO meaning_insights (id, variant_id, insight_type, explanation_en, interpretation_status, created_at, updated_at) "
+      "VALUES ('insight-1', 'variant-1', 'linguistic_observation', 'A recorded linguistic observation.', 'unreviewed', '2026-11-14', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO rules (id, name_ar, name_en, created_at) "
+      "VALUES ('rule-1', 'إِمَالَة', 'Imālah', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO variant_rules (variant_id, rule_id) VALUES ('variant-1', 'rule-1')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims (id, claim_type, variant_reading_id, claim_text_en, verification_status, created_at) "
+      "VALUES ('claim-reading', 'reading_attribution', 'reading-1', 'Reading-form claim.', 'unreviewed', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims (id, claim_type, meaning_insight_id, claim_text_en, verification_status, created_at) "
+      "VALUES ('claim-insight', 'linguistic_analysis', 'insight-1', 'Insight claim.', 'unreviewed', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO \"references\" (id, title_ar, author_ar, page, created_at) "
+      "VALUES ('ref-1', 'الْمَبْسُوط', 'ابْنُ مِهْرَان', '٨٢', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO claim_references (claim_id, reference_id, quotation_ar) "
+      "VALUES ('claim-reading', 'ref-1', 'قرأ ...')",
+    );
+
+    final detail = await repository.load('variant-1');
+
+    expect(detail, isNotNull);
+    expect(detail!.variantCode, 'V-001');
+    expect(detail.surahNumber, 1);
+    expect(detail.ayahNumber, 4);
+    expect(detail.ayahTextAr, 'مَالِكِ يَوْمِ الدِّينِ');
+    expect(detail.readings.single.textAr, 'مَالِكِ');
+    expect(detail.readings.single.transmissions.single.qariNameAr, 'نَافِع');
+    expect(detail.readings.single.transmissions.single.riwayahNameAr, 'وَرْش');
+    expect(detail.readings.single.transmissions.single.tariqNameAr, 'طَرِيقُ الْأَزْرَقِ');
+    expect(detail.insights.single.type, 'linguistic_observation');
+    expect(detail.insights.single.interpretationStatus, 'unreviewed');
+    expect(detail.rules.single.nameAr, 'إِمَالَة');
+    expect(detail.claims, hasLength(2));
+
+    final readingClaim = detail.claims.singleWhere((claim) => claim.id == 'claim-reading');
+    expect(readingClaim.references.single.titleAr, 'الْمَبْسُوط');
+    expect(readingClaim.references.single.authorAr, 'ابْنُ مِهْرَان');
+    expect(readingClaim.references.single.page, '٨٢');
+    expect(readingClaim.references.single.quotationAr, 'قرأ ...');
+
+    final insightClaim = detail.claims.singleWhere((claim) => claim.id == 'claim-insight');
+    expect(insightClaim.references, isEmpty);
+  });
+
+  test('returns null when a Variant is not in the local database', () async {
+    expect(await repository.load('missing-variant'), isNull);
+  });
+}
