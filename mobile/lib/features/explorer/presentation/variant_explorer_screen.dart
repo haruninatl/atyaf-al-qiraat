@@ -166,19 +166,7 @@ class _VariantExplorerScreenState
           for (final item in filteredItems)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
-              child: _VariantListItem(
-                item: item,
-                onTap: () {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text(
-                        'Variant Detail is the next study screen.',
-                      ),
-                      behavior: SnackBarBehavior.floating,
-                    ),
-                  );
-                },
-              ),
+              child: _VariantListItem(item: item),
             ),
         ],
       ],
@@ -234,10 +222,9 @@ class _SurahFilter extends StatelessWidget {
 }
 
 class _VariantListItem extends StatelessWidget {
-  const _VariantListItem({required this.item, required this.onTap});
+  const _VariantListItem({required this.item});
 
   final VariantExplorerItem item;
-  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -245,103 +232,101 @@ class _VariantListItem extends StatelessWidget {
         ? item.descriptionEn
         : item.descriptionAr;
 
-    return Material(
-      color: AtyafColors.backgroundElevated,
-      borderRadius: BorderRadius.circular(18),
-      child: InkWell(
-        onTap: onTap,
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.fromLTRB(18, 18, 18, 17),
+      decoration: BoxDecoration(
+        color: AtyafColors.backgroundElevated,
         borderRadius: BorderRadius.circular(18),
-        child: Container(
-          width: double.infinity,
-          padding: const EdgeInsets.fromLTRB(17, 16, 17, 15),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: AtyafColors.dividerSubtle),
+        border: Border.all(color: AtyafColors.dividerSubtle),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            'Reading forms',
+            style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                  color: AtyafColors.textMuted,
+                  fontWeight: FontWeight.w600,
+                ),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Icon(
-                    Icons.menu_book_outlined,
-                    size: 17,
-                    color: AtyafColors.textMuted,
-                  ),
-                  const SizedBox(width: 7),
-                  Text(
-                    'Surah ${item.surahNumber} · Ayah ${item.ayahNumber}',
-                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                          color: AtyafColors.textSecondary,
-                          fontWeight: FontWeight.w600,
-                        ),
-                  ),
-                  const Spacer(),
-                  const Icon(
-                    Icons.chevron_right_rounded,
-                    color: AtyafColors.textMuted,
-                  ),
-                ],
-              ),
-              if (item.readingForms.isNotEmpty) ...[
-                const SizedBox(height: 13),
-                Wrap(
-                  spacing: 18,
-                  runSpacing: 8,
-                  children: [
-                    for (final form in item.readingForms)
-                      Directionality(
-                        textDirection: TextDirection.rtl,
-                        child: Text(
-                          form,
-                          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                                fontSize: 25,
-                                height: 1.8,
-                                color: AtyafColors.textPrimary,
-                              ),
-                        ),
-                      ),
-                  ],
-                ),
-              ] else ...[
-                const SizedBox(height: 9),
-                Text(
-                  'Reading forms are not available in this dataset.',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AtyafColors.textMuted,
-                      ),
-                ),
-              ],
-              if (description?.trim().isNotEmpty == true) ...[
-                const SizedBox(height: 8),
-                Text(
-                  description!,
-                  style: Theme.of(context).textTheme.bodyMedium,
-                ),
-              ],
-              if (item.hasMeaningInsights) ...[
-                const SizedBox(height: 11),
-                Row(
-                  children: [
-                    const Icon(
-                      Icons.lightbulb_outline_rounded,
-                      size: 16,
-                      color: AtyafColors.meaningPrimary,
-                    ),
-                    const SizedBox(width: 6),
-                    Text(
-                      'Documented Meaning Insights',
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                            color: AtyafColors.meaningPrimary,
-                            fontWeight: FontWeight.w600,
+          if (item.readingForms.isNotEmpty) ...[
+            const SizedBox(height: 9),
+            Wrap(
+              spacing: 22,
+              runSpacing: 10,
+              children: [
+                for (final form in item.readingForms)
+                  Directionality(
+                    textDirection: TextDirection.rtl,
+                    child: Text(
+                      form,
+                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                            fontSize: 27,
+                            height: 1.9,
+                            color: AtyafColors.textPrimary,
                           ),
                     ),
-                  ],
-                ),
+                  ),
               ],
+            ),
+          ] else ...[
+            const SizedBox(height: 7),
+            Text(
+              'Reading forms are not available in this dataset.',
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: AtyafColors.textMuted,
+                  ),
+            ),
+          ],
+          const SizedBox(height: 14),
+          Row(
+            children: [
+              Icon(
+                Icons.menu_book_outlined,
+                size: 16,
+                color: AtyafColors.textMuted,
+              ),
+              const SizedBox(width: 7),
+              Expanded(
+                child: Text(
+                  'Surah ${item.surahNumber} · Ayah ${item.ayahNumber}',
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                        color: AtyafColors.textSecondary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                ),
+              ),
             ],
           ),
-        ),
+          if (description?.trim().isNotEmpty == true) ...[
+            const SizedBox(height: 9),
+            Text(
+              description!,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ],
+          if (item.hasMeaningInsights) ...[
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                const Icon(
+                  Icons.lightbulb_outline_rounded,
+                  size: 16,
+                  color: AtyafColors.meaningPrimary,
+                ),
+                const SizedBox(width: 6),
+                Text(
+                  'Documented Meaning Insights',
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: AtyafColors.meaningPrimary,
+                        fontWeight: FontWeight.w600,
+                      ),
+                ),
+              ],
+            ),
+          ],
+        ],
       ),
     );
   }
