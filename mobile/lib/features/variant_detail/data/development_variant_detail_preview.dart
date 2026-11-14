@@ -6,6 +6,9 @@ import 'variant_detail_repository.dart';
 /// These records exist only in memory for UI review. They are not part of an
 /// approved production dataset and are never written to the scholarly database.
 VariantDetail buildDevelopmentVariantDetailPreview(VariantExplorerItem item) {
+  if (item.id == 'preview-al-fatihah-1-6-sirat') {
+    return _buildAlFatihahSiratPreview(item);
+  }
   if (item.id != 'preview-al-fatihah-1-4-malik') {
     return VariantDetail.fromExplorerItem(item);
   }
@@ -134,6 +137,108 @@ VariantDetail buildDevelopmentVariantDetailPreview(VariantExplorerItem item) {
     insights: [meaningInsight],
     rules: const [],
     claims: [readingClaim, transmissionClaim, meaningClaim],
+    isDevelopmentPreview: true,
+    previewSourceCitation: item.sourceCitation,
+    previewSourceUrl: item.sourceUrl,
+  );
+}
+
+
+VariantDetail _buildAlFatihahSiratPreview(VariantExplorerItem item) {
+  const attributionReference = ScholarlyReferenceDetail(
+    id: 'preview-reference-nashr-sirat-attribution',
+    titleAr: 'النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ',
+    titleEn: 'Al-Nashr fi al-Qira’at al-‘Ashr',
+    authorAr: 'مُحَمَّدُ بْنُ مُحَمَّدِ ابْنُ الْجَزَرِيِّ',
+    volume: '١',
+    citationDetail: 'ذكر اختلافهم في سورة أم القرآن',
+    sourceLocator:
+        'https://ar.wikisource.org/wiki/النشر_في_القراءات_العشر/الجزء_الأول',
+    quotationAr:
+        'واختلفوا في: الصراط، وصراط. فرواه رويس حيث وقع وكيف أتى بالسين.',
+    quotationEn:
+        'Ibn al-Jazari records Ruways with the sīn realization wherever the word occurs.',
+  );
+
+  const linguisticReference = ScholarlyReferenceDetail(
+    id: 'preview-reference-nashr-sirat-linguistic',
+    titleAr: 'النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ',
+    titleEn: 'Al-Nashr fi al-Qira’at al-‘Ashr',
+    authorAr: 'مُحَمَّدُ بْنُ مُحَمَّدِ ابْنُ الْجَزَرِيِّ',
+    volume: '١',
+    citationDetail: 'مقدمة المؤلف: تقسيم وجوه اختلاف القراءات',
+    sourceLocator:
+        'https://ar.wikisource.org/wiki/النشر_في_القراءات_العشر/الجزء_الأول',
+    quotationAr:
+        'فأما الأول فكالاختلاف في (الصراط، وعليهم، ويؤده، والقدس، ويحسب) ونحو ذلك مما يطلق عليه أنه لغات فقط.',
+    quotationEn:
+        'Ibn al-Jazari places differences such as الصراط among variations described as linguistic forms.',
+  );
+
+  const attributionClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-ruways-sirat',
+    claimType: 'reading_attribution',
+    subjectId: 'preview-reading-sirat',
+    subjectLabel: 'Reading form',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'واختلفوا في: الصراط، وصراط. فرواه رويس حيث وقع وكيف أتى بالسين.',
+    textEn:
+        'Ibn al-Jazari records Ruways with the sīn realization wherever the word occurs.',
+    references: [attributionReference],
+  );
+
+  const linguisticClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-sirat-linguistic',
+    claimType: 'linguistic_analysis',
+    subjectId: 'preview-insight-sirat-linguistic',
+    subjectLabel: 'Meaning Insight',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'يُصَنِّفُ ابْنُ الْجَزَرِيِّ اخْتِلَافَ «الصِّرَاطِ» وَ«السِّرَاطِ» ضِمْنَ الِاخْتِلَافِ الَّذِي يَرْجِعُ إِلَى اللُّغَاتِ.',
+    textEn:
+        'Ibn al-Jazari classifies the ṣād/sīn variation in الصراط as linguistic variation.',
+    references: [linguisticReference],
+  );
+
+  const linguisticInsight = MeaningInsightDetail(
+    id: 'preview-insight-sirat-linguistic',
+    type: 'linguistic_observation',
+    interpretationStatus: 'unreviewed',
+    explanationAr:
+        'يُصَنِّفُ ابْنُ الْجَزَرِيِّ اخْتِلَافَ «الصِّرَاطِ» وَ«السِّرَاطِ» ضِمْنَ الِاخْتِلَافِ الَّذِي يَرْجِعُ إِلَى اللُّغَاتِ. وَالْفَرْقُ هُنَا صَوْتِيٌّ فِي أَدَاءِ الْحَرْفِ، وَلَا يَثْبُتُ مِنْ هَذَا النَّقْلِ مَعْنًى تَفْسِيرِيٌّ مُسْتَقِلٌّ.',
+    explanationEn:
+        'Ibn al-Jazari places the variation in الصراط among differences attributable to linguistic forms. Here the contrast is phonetic (ṣād versus sīn); this source does not establish a distinct semantic or tafsīr implication.',
+    claims: [linguisticClaim],
+  );
+
+  return VariantDetail(
+    id: item.id,
+    variantCode: item.variantCode,
+    surahNumber: item.surahNumber,
+    ayahNumber: item.ayahNumber,
+    ayahTextAr: 'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ',
+    descriptionAr: item.descriptionAr,
+    descriptionEn: item.descriptionEn,
+    readings: const [
+      VariantReadingDetail(
+        id: 'preview-reading-sirat-sad',
+        textAr: 'الصِّرَاطَ الْمُسْتَقِيمَ',
+        description:
+            'Ṣād realization; shown as a phonetic reading comparison.',
+        transmissions: [],
+      ),
+      VariantReadingDetail(
+        id: 'preview-reading-sirat',
+        textAr: 'السِّرَاطَ الْمُسْتَقِيمَ',
+        description:
+            'Sīn realization; this comparison does not assert a different Uthmani rasm.',
+        transmissions: [],
+      ),
+    ],
+    insights: [linguisticInsight],
+    rules: const [],
+    claims: [attributionClaim, linguisticClaim],
     isDevelopmentPreview: true,
     previewSourceCitation: item.sourceCitation,
     previewSourceUrl: item.sourceUrl,
