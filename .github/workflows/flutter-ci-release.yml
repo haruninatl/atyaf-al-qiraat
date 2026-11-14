@@ -52,7 +52,7 @@ jobs:
         run: flutter test
 
       - name: Build debug APK for device testing
-        if: ${{ hashFiles('mobile/pubspec.yaml') != '' && github.event_name != 'pull_request' }}
+        if: ${{ hashFiles('mobile/pubspec.yaml') != '' }}
         working-directory: mobile
         run: flutter build apk --debug --build-number=${{ github.run_number }}
 
