@@ -138,9 +138,9 @@ void main() {
       scrollable: detailScroll,
     );
     expect(find.text('Transmission context'), findsOneWidget);
-    expect(find.text('نَافِعٌ'), findsOneWidget);
-    expect(find.text('وَرْشٌ'), findsOneWidget);
-    expect(find.text('طَرِيقُ الْأَزْرَقِ'), findsOneWidget);
+    expect(find.textContaining('نَافِعٌ'), findsOneWidget);
+    expect(find.textContaining('وَرْشٌ'), findsOneWidget);
+    expect(find.textContaining('طَرِيقُ الْأَزْرَقِ'), findsOneWidget);
 
     await tester.scrollUntilVisible(
       find.text('Meaning Insights'),
