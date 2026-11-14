@@ -138,10 +138,9 @@ void main() {
       scrollable: detailScroll,
     );
     expect(find.text('Transmission context'), findsOneWidget);
-    expect(
-      find.textContaining('No attribution is inferred from the reading forms'),
-      findsOneWidget,
-    );
+    expect(find.text('نَافِعٌ'), findsOneWidget);
+    expect(find.text('وَرْشٌ'), findsOneWidget);
+    expect(find.text('طَرِيقُ الْأَزْرَقِ'), findsOneWidget);
 
     await tester.scrollUntilVisible(
       find.text('Meaning Insights'),
@@ -149,10 +148,9 @@ void main() {
       scrollable: detailScroll,
     );
     expect(find.text('Meaning Insights'), findsOneWidget);
-    expect(
-      find.text('No documented Meaning Insight is available for this Variant in the current dataset. This Variant may still be explored through its reading forms, transmission context, and scholarly references.'),
-      findsOneWidget,
-    );
+    expect(find.text('tafsir_implication'), findsOneWidget);
+    expect(find.textContaining('يشرح الطبري الفرق بين الْمُلْكِ والْمِلْكِ'), findsOneWidget);
+    expect(find.textContaining('Al-Tabari distinguishes sovereignty and dominion'), findsOneWidget);
 
     await tester.scrollUntilVisible(
       find.text('Related Rules'),
@@ -168,6 +166,10 @@ void main() {
     );
     expect(find.text('References and scholarly evidence'), findsOneWidget);
     expect(find.textContaining('المبسوط في القراءات العشر'), findsOneWidget);
+    expect(find.text('النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ'), findsOneWidget);
+    expect(find.text('جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ'), findsOneWidget);
+    expect(find.textContaining('transmission_route'), findsOneWidget);
+    expect(find.textContaining('tafsir_discussion'), findsOneWidget);
   });
 
   testWidgets('builds the populated Explorer as a scrollable gallery', (tester) async {
