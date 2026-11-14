@@ -57,6 +57,7 @@ jobs:
         run: flutter build apk --debug --build-number=${{ github.run_number }}
 
       - name: Upload debug APK
+      continue-on-error: true
         if: ${{ hashFiles('mobile/pubspec.yaml') != '' && github.event_name != 'pull_request' }}
         uses: actions/upload-artifact@v4
         with:
