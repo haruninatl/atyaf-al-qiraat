@@ -273,7 +273,7 @@ void main() {
     );
     expect(find.textContaining('reading_attribution'), findsNWidgets(2));
     expect(find.textContaining('tafsir_discussion'), findsOneWidget);
-    expect(find.textContaining('جامع البيان عن تأويل آي القرآن'), findsNWidgets(3));
+    expect(find.text('جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ'), findsNWidgets(3));
   });
 
   testWidgets('builds the populated Explorer as a scrollable gallery', (tester) async {
