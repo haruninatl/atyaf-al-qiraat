@@ -52,7 +52,7 @@ void main() {
     expect(find.text('Surah 1 · Ayah 4'), findsOneWidget);
     expect(find.text('مَالِكِ'), findsOneWidget);
     expect(find.text('مَلِكِ'), findsOneWidget);
-    expect(find.text('Documented Meaning Insights'), findsOneWidget);
+    expect(find.text('Documented Meaning Insights'), findsNWidgets(2));
     expect(find.text('A documented reading difference.'), findsOneWidget);
   });
 
