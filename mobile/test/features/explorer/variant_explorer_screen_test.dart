@@ -111,6 +111,9 @@ void main() {
       ProviderScope(
         overrides: [
           variantExplorerItemsProvider.overrideWith((ref) async => [item]),
+          variantDetailProvider.overrideWith(
+            (ref, variantId) async => VariantDetail.fromExplorerItem(item),
+          ),
         ],
         child: const MaterialApp(home: VariantExplorerScreen()),
       ),
