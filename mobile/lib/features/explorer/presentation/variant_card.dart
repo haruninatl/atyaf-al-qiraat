@@ -80,7 +80,7 @@ class VariantCard extends StatelessWidget {
                       vertical: 5,
                     ),
                     decoration: BoxDecoration(
-                      color: AtyafColors.backgroundSurface,
+                      color: AtyafColors.backgroundSecondary,
                       borderRadius: BorderRadius.circular(13),
                       border: Border.all(color: AtyafColors.dividerSubtle),
                     ),
