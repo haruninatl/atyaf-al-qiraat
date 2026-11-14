@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:atyafalqiraat/features/explorer/data/variant_explorer_repository.dart';
 import 'package:atyafalqiraat/features/explorer/data/development_variant_preview.dart';
 import 'package:atyafalqiraat/features/variant_detail/data/variant_detail_repository.dart';
+import 'package:atyafalqiraat/features/variant_detail/data/development_variant_detail_preview.dart';
 import 'package:atyafalqiraat/features/explorer/presentation/variant_explorer_screen.dart';
 
 void main() {
@@ -112,7 +113,7 @@ void main() {
         overrides: [
           variantExplorerItemsProvider.overrideWith((ref) async => [item]),
           variantDetailProvider.overrideWith(
-            (ref, variantId) async => VariantDetail.fromExplorerItem(item),
+            (ref, variantId) async => buildDevelopmentVariantDetailPreview(item),
           ),
         ],
         child: const MaterialApp(home: VariantExplorerScreen()),
