@@ -122,6 +122,15 @@ class VariantEntryPreviewSheet extends StatelessWidget {
                       color: AtyafColors.textSecondary,
                     ),
               ),
+              if (item.sourceUrl != null) ...[
+                const SizedBox(height: 8),
+                SelectableText(
+                  item.sourceUrl!,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: AtyafColors.accentPrimary,
+                      ),
+                ),
+              ],
             ],
             const SizedBox(height: 20),
             Text(
