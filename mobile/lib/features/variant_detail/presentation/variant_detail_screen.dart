@@ -369,7 +369,7 @@ class _MeaningInsightsSection extends StatelessWidget {
         child: insights.isEmpty
             ? const _SectionEmpty(
                 message:
-                    'No documented meaning insight is available in this dataset.',
+                    'No documented Meaning Insight is available for this Variant in the current dataset. This Variant may still be explored through its reading forms, transmission context, and scholarly references.',
               )
             : Column(
                 children: [
