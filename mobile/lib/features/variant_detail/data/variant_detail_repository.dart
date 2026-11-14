@@ -28,7 +28,7 @@ class VariantDetailRepository {
 
   Future<VariantDetail?> load(String variantId) async {
     final variantRows = await _database.customSelect(
-      'SELECT v.id, v.variant_code, v.description_ar, v.description_en, '
+      'SELECT v.id, v.ayah_id, v.variant_code, v.description_ar, v.description_en, '
       'a.surah_number, a.ayah_number, a.arabic_text '
       'FROM variants v INNER JOIN ayahs a ON a.id = v.ayah_id '
       'WHERE v.id = ?',
@@ -128,14 +128,8 @@ class VariantDetailRepository {
     ];
     final claimVariables = <Variable>[
       Variable.withString(variantId),
-      Variable.withString(variant.read<int>('surah_number').toString()),
+      Variable.withString(variant.read<String>('ayah_id')),
     ];
-    // ayah_id is the actual foreign-key subject, so retrieve it separately.
-    final ayahRows = await _database.customSelect(
-      'SELECT ayah_id FROM variants WHERE id = ?',
-      variables: [Variable.withString(variantId)],
-    ).get();
-    claimVariables[1] = Variable.withString(ayahRows.first.read<String>('ayah_id'));
     claimVariables.addAll(readingIds.map(Variable.withString));
     claimVariables.addAll(insightIds.map(Variable.withString));
     claimVariables.addAll(ruleIds.map(Variable.withString));
