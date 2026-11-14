@@ -49,9 +49,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
+    expect(find.text('Reading forms'), findsOneWidget);
     expect(find.text('Surah 1 · Ayah 4'), findsOneWidget);
     expect(find.text('مَالِكِ'), findsOneWidget);
     expect(find.text('مَلِكِ'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('Reading forms')).dy,
+      lessThan(tester.getTopLeft(find.text('Surah 1 · Ayah 4')).dy),
+    );
     expect(find.text('Documented Meaning Insights'), findsNWidgets(2));
     expect(find.text('A documented reading difference.'), findsOneWidget);
   });
