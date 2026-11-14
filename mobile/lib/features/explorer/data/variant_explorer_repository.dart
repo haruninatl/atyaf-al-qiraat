@@ -56,9 +56,9 @@ class VariantExplorerRepository {
       ),
     ])
           ..orderBy([
-            OrderingTerm.asc(_database.ayahs.surahNumber),
-            OrderingTerm.asc(_database.ayahs.ayahNumber),
-            OrderingTerm.asc(_database.variants.variantCode),
+            (_) => OrderingTerm.asc(_database.ayahs.surahNumber),
+            (_) => OrderingTerm.asc(_database.ayahs.ayahNumber),
+            (_) => OrderingTerm.asc(_database.variants.variantCode),
           ]))
         .get();
 
@@ -74,8 +74,8 @@ class VariantExplorerRepository {
     final readings = await (_database.select(_database.variantReadings)
           ..where((reading) => reading.variantId.isIn(variantIds))
           ..orderBy([
-            OrderingTerm.asc(_database.variantReadings.createdAt),
-            OrderingTerm.asc(_database.variantReadings.id),
+            (reading) => OrderingTerm.asc(reading.createdAt),
+            (reading) => OrderingTerm.asc(reading.id),
           ]))
         .get();
 
