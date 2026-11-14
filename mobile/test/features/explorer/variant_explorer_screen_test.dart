@@ -231,6 +231,51 @@ void main() {
     expect(find.textContaining('النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ'), findsNWidgets(2));
   });
 
+
+  testWidgets('shows complementary lexical and tafsir implications', (tester) async {
+    final item = developmentVariantPreviewItems.firstWhere(
+      (item) => item.id == 'preview-al-baqarah-2-259-nunshiru',
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          variantExplorerItemsProvider.overrideWith((ref) async => [item]),
+          variantDetailProvider.overrideWith(
+            (ref, variantId) async => buildDevelopmentVariantDetailPreview(item),
+          ),
+        ],
+        child: const MaterialApp(home: VariantExplorerScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('PREVIEW-003'), findsOneWidget);
+    await tester.tap(find.text('كَيْفَ نُنْشِرُهَا'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('وَانْظُرْ إِلَى الْعِظَامِ'), findsOneWidget);
+    expect(find.text('كَيْفَ نُنْشِرُهَا'), findsOneWidget);
+    expect(find.text('كَيْفَ نُنْشِزُهَا'), findsOneWidget);
+
+    final detailScroll = find.byType(Scrollable).last;
+    await tester.scrollUntilVisible(
+      find.text('Meaning Insights'),
+      350,
+      scrollable: detailScroll,
+    );
+    expect(find.text('tafsir_implication'), findsOneWidget);
+    expect(find.textContaining('These are complementary descriptions'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('References and scholarly evidence'),
+      350,
+      scrollable: detailScroll,
+    );
+    expect(find.textContaining('reading_attribution'), findsNWidgets(2));
+    expect(find.textContaining('tafsir_discussion'), findsOneWidget);
+    expect(find.textContaining('جامع البيان عن تأويل آي القرآن'), findsNWidgets(3));
+  });
+
   testWidgets('builds the populated Explorer as a scrollable gallery', (tester) async {
     final items = List<VariantExplorerItem>.generate(
       15,
