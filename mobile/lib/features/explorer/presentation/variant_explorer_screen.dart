@@ -5,7 +5,7 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/atyaf_empty_state.dart';
 import '../data/variant_explorer_repository.dart';
 import 'variant_card.dart';
-import 'variant_entry_preview_sheet.dart';
+import '../../variant_detail/presentation/variant_detail_screen.dart';
 
 class VariantExplorerScreen extends ConsumerStatefulWidget {
   const VariantExplorerScreen({super.key});
@@ -183,16 +183,10 @@ class _VariantExplorerScreenState
           padding: const EdgeInsets.only(bottom: 14),
           child: VariantCard(
             item: item,
-            onTap: () => showModalBottomSheet<void>(
-              context: context,
-              isScrollControlled: true,
-              backgroundColor: Theme.of(context).colorScheme.surface,
-              shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.vertical(
-                  top: Radius.circular(24),
-                ),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => VariantDetailScreen(variantId: item.id),
               ),
-              builder: (_) => VariantEntryPreviewSheet(item: item),
             ),
           ),
         );
