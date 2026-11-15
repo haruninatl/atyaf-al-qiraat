@@ -914,7 +914,7 @@ VariantDetail _buildAlBaqarahMiskinPreview(VariantExplorerItem item) {
         id: 'preview-reading-baqarah-184-tanwin',
         textAr: 'فِدْيَةٌ طَعَامُ مَسَاكِينَ',
         description:
-            'Tanwin and nominative ṭaʿām with the plural noun: the two Medinan readers and Ibn ‘Amir are recorded with the plural; this combined form displays the plural morphology.',
+            'Tanwin and nominative ṭaʿām with the plural noun. Ibn al-Jazari records the grammatical construction and noun number separately; this displayed form combines those features without adding a new transmitter attribution.',
         transmissions: [],
       ),
       VariantReadingDetail(
