@@ -280,6 +280,51 @@ void main() {
     expect(find.text('جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ'), findsNWidgets(3));
   });
 
+  testWidgets('distinguishes the two Al-Baqarah 2:222 forms without overstating attribution', (tester) async {
+    final item = developmentVariantPreviewItems.firstWhere(
+      (item) => item.id == 'preview-al-baqarah-2-222-yathurna',
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          variantExplorerItemsProvider.overrideWith((ref) async => [item]),
+          variantDetailProvider.overrideWith(
+            (ref, variantId) async => buildDevelopmentVariantDetailPreview(item),
+          ),
+        ],
+        child: const MaterialApp(home: VariantExplorerScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('PREVIEW-004'), findsOneWidget);
+    await tester.tap(find.text('حَتَّىٰ يَطْهُرْنَ'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('حَتَّىٰ يَطْهُرْنَ'), findsOneWidget);
+    expect(find.text('حَتَّىٰ يَطَّهَّرْنَ'), findsOneWidget);
+    expect(find.textContaining('وَلَا تَقْرَبُوهُنَّ'), findsOneWidget);
+
+    final detailScroll = find.byType(Scrollable).last;
+    await tester.scrollUntilVisible(
+      find.text('Meaning Insights'),
+      350,
+      scrollable: detailScroll,
+    );
+    expect(find.text('tafsir_implication'), findsOneWidget);
+    expect(find.textContaining('That preference is al-Tabari’s exegetical judgment'), findsOneWidget);
+    expect(find.textContaining('linguistic_analysis'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('References and scholarly evidence'),
+      350,
+      scrollable: detailScroll,
+    );
+    expect(find.textContaining('reading_attribution'), findsNWidgets(2));
+    expect(find.textContaining('tafsir_discussion'), findsOneWidget);
+    expect(find.textContaining('Jami‘ al-Bayan'), findsWidgets);
+  });
+
   testWidgets('builds the populated Explorer as a scrollable gallery', (tester) async {
     final items = List<VariantExplorerItem>.generate(
       15,
