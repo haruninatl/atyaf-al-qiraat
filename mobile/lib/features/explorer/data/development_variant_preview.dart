@@ -56,4 +56,23 @@ const developmentVariantPreviewItems = <VariantExplorerItem>[
         'محمد بن جرير الطبري، جامع البيان عن تأويل آي القرآن، تفسير سورة البقرة، الآية ٢٥٩.',
     sourceUrl: 'https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya259.html',
   ),
+  VariantExplorerItem(
+    id: 'preview-al-baqarah-2-222-yathurna',
+    variantCode: 'PREVIEW-004',
+    surahNumber: 2,
+    ayahNumber: 222,
+    readingForms: [
+      'حَتَّىٰ يَطْهُرْنَ',
+      'حَتَّىٰ يَطَّهَّرْنَ',
+    ],
+    hasMeaningInsights: true,
+    descriptionAr:
+        'اختلاف في تخفيف الفعل وتشديده، مع توجيه الطبري لكل قراءة وبيانه للإدغام في الصيغة المشددة.',
+    descriptionEn:
+        'A light versus intensified verbal form. Al-Tabari discusses the distinct explanations and the assimilation underlying the intensified form.',
+    isDevelopmentPreview: true,
+    sourceCitation:
+        'محمد بن جرير الطبري، جامع البيان عن تأويل آي القرآن، تفسير سورة البقرة، الآية ٢٢٢.',
+    sourceUrl: 'https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya222.html',
+  ),
 ];
