@@ -90,7 +90,7 @@ class _VariantExplorerScreenState
         .toList()
       ..sort();
     final hasAnyInsights = allItems.any((item) => item.hasMeaningInsights);
-    final normalizedQuery = _query.trim().toLowerCase();
+    final normalizedQuery = normalizeArabicForSearch(_query.trim());
 
     final filteredItems = allItems.where((item) {
       if (_selectedSurah != null && item.surahNumber != _selectedSurah) {
@@ -105,8 +105,8 @@ class _VariantExplorerScreenState
         item.descriptionEn ?? '',
         '${item.surahNumber}:${item.ayahNumber}',
         ...item.readingForms,
-      ].join(' ').toLowerCase();
-      return searchable.contains(normalizedQuery);
+      ].join(' ');
+      return normalizeArabicForSearch(searchable).contains(normalizedQuery);
     }).toList();
 
     return ListView.builder(
@@ -307,3 +307,9 @@ class _ExplorerError extends StatelessWidget {
         ),
       );
 }
+
+/// Removes common Arabic vowel and recitation marks for matching only.
+/// Stored and displayed source text is never modified.
+String normalizeArabicForSearch(String value) => value
+    .toLowerCase()
+    .replaceAll(RegExp(r'[\u064B-\u0652\u0670]'), '');
