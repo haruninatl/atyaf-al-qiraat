@@ -6,6 +6,9 @@ import 'variant_detail_repository.dart';
 /// These records exist only in memory for UI review. They are not part of an
 /// approved production dataset and are never written to the scholarly database.
 VariantDetail buildDevelopmentVariantDetailPreview(VariantExplorerItem item) {
+  if (item.id == 'preview-al-baqarah-2-222-yathurna') {
+    return _buildAlBaqarahYathurnaPreview(item);
+  }
   if (item.id == 'preview-al-baqarah-2-259-nunshiru') {
     return _buildAlBaqarahNunshiruPreview(item);
   }
@@ -342,6 +345,125 @@ VariantDetail _buildAlBaqarahNunshiruPreview(VariantExplorerItem item) {
     insights: [insight],
     rules: const [],
     claims: [zayClaim, raClaim, meaningClaim],
+    isDevelopmentPreview: true,
+    previewSourceCitation: item.sourceCitation,
+    previewSourceUrl: item.sourceUrl,
+  );
+}
+
+
+VariantDetail _buildAlBaqarahYathurnaPreview(VariantExplorerItem item) {
+  const tabari = ScholarlyReferenceDetail(
+    id: 'preview-reference-tabari-baqarah-222',
+    titleAr: 'جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ',
+    titleEn: 'Jami‘ al-Bayan ‘an Ta’wil Ay al-Qur’an',
+    authorAr: 'مُحَمَّدُ بْنُ جَرِيرٍ الطَّبَرِيُّ',
+    citationDetail:
+        'تفسير سورة البقرة، الآية ٢٢٢، القول في تأويل قوله: {ولا تقربوهن حتى يطهرن}',
+    sourceLocator:
+        'https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya222.html',
+    quotationAr:
+        'وأما الذين قرءوه بتشديد "الهاء" وفتحها، فإنهم عنوا به: حتى يغتسلن بالماء. وشددوا "الطاء" لأنهم قالوا: معنى الكلمة: حتى يتطهَّرْنَ، أدغمت "التاء" في "الطاء" لتقارب مخرجيهما.',
+    quotationEn:
+        'Al-Tabari explains the intensified form as “until they wash,” deriving it from يَتَطَهَّرْنَ with assimilation of the tāʾ into the ṭāʾ.',
+  );
+
+  const lightReadingClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-baqarah-222-light',
+    claimType: 'reading_attribution',
+    subjectId: 'preview-reading-yathurna',
+    subjectLabel: 'Reading form',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'ذكر الطبري أن بعض القراء قرؤوا «حَتَّى يَطْهُرْنَ» بتخفيف الهاء وضمها.',
+    textEn:
+        'Al-Tabari records a group of readers with the light form يَطْهُرْنَ, with a ḍamma on the hāʾ and no gemination.',
+    references: [tabari],
+  );
+
+  const intensifiedReadingClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-baqarah-222-intensified',
+    claimType: 'reading_attribution',
+    subjectId: 'preview-reading-yattahharna',
+    subjectLabel: 'Reading form',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'وذكر الطبري أن آخرين قرؤوا بتشديد الطاء والهاء وفتحها، ووجَّهها بمعنى الاغتسال.',
+    textEn:
+        'Al-Tabari records another group with the intensified form and explains it as washing with water. This source passage does not name individual readers.',
+    references: [tabari],
+  );
+
+  const morphologyClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-baqarah-222-morphology',
+    claimType: 'linguistic_analysis',
+    subjectId: 'preview-insight-baqarah-222',
+    subjectLabel: 'Meaning Insight',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'يذكر الطبري أن أصل القراءة المشددة «يَتَطَهَّرْنَ»، ثم أُدغمت التاء في الطاء لتقارب المخرجين.',
+    textEn:
+        'Al-Tabari explains the intensified form as deriving from يَتَطَهَّرْنَ, with the tāʾ assimilated into the ṭāʾ because of their proximity of articulation.',
+    references: [tabari],
+  );
+
+  const tafsirClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-baqarah-222-tafsir',
+    claimType: 'tafsir_discussion',
+    subjectId: 'preview-insight-baqarah-222',
+    subjectLabel: 'Meaning Insight',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'وجَّه الطبري القراءة المخففة بانقطاع دم الحيض، ووجَّه القراءة المشددة بالاغتسال بالماء، ثم صرَّح باختياره القراءة المشددة في تفسيره.',
+    textEn:
+        'Al-Tabari explains the light reading in relation to the cessation of menstrual bleeding and the intensified reading in relation to washing. He then explicitly states his preference for the intensified reading in his own exegesis.',
+    references: [tabari],
+  );
+
+  const insight = MeaningInsightDetail(
+    id: 'preview-insight-baqarah-222',
+    type: 'tafsir_implication',
+    interpretationStatus: 'unreviewed',
+    explanationAr:
+        'يعرض الطبري توجيهين للقراءتين: فالمخففة «يَطْهُرْنَ» وجَّهها بانقطاع دم الحيض، والمشددة «يَطَّهَّرْنَ» وجَّهها بالاغتسال بالماء. ثم رجَّح الطبري القراءة المشددة في اختياره التفسيري. وهذا ترجيح الطبري نفسه، لا إجماعٌ منقول، ولا ينبغي الخلط بينه وبين حقيقة ثبوت القراءتين أو تحويله إلى حكم فقهي مستقل.',
+    explanationEn:
+        'Al-Tabari presents two explanations: he relates the light form يَطْهُرْنَ to the cessation of menstrual bleeding, and the intensified form يَطَّهَّرْنَ to washing with water. He then explicitly prefers the intensified reading in his own tafsir. That preference is al-Tabari’s exegetical judgment, not a reported consensus; it must also be kept distinct from the transmission status of the readings and from an independent legal ruling.',
+    claims: [morphologyClaim, tafsirClaim],
+  );
+
+  return VariantDetail(
+    id: item.id,
+    variantCode: item.variantCode,
+    surahNumber: item.surahNumber,
+    ayahNumber: item.ayahNumber,
+    ayahTextAr:
+        'وَلَا تَقْرَبُوهُنَّ حَتَّىٰ يَطْهُرْنَ فَإِذَا تَطَهَّرْنَ فَأْتُوهُنَّ',
+    descriptionAr: item.descriptionAr,
+    descriptionEn: item.descriptionEn,
+    readings: const [
+      VariantReadingDetail(
+        id: 'preview-reading-yathurna',
+        textAr: 'حَتَّىٰ يَطْهُرْنَ',
+        description:
+            'The light form: ṭāʾ sākinah and hāʾ with ḍamma, as described by al-Tabari.',
+        transmissions: [],
+      ),
+      VariantReadingDetail(
+        id: 'preview-reading-yattahharna',
+        textAr: 'حَتَّىٰ يَطَّهَّرْنَ',
+        description:
+            'The intensified form, explained by al-Tabari from يَتَطَهَّرْنَ with assimilation.',
+        transmissions: [],
+      ),
+    ],
+    insights: [insight],
+    rules: const [],
+    claims: [
+      lightReadingClaim,
+      intensifiedReadingClaim,
+      morphologyClaim,
+      tafsirClaim,
+    ],
     isDevelopmentPreview: true,
     previewSourceCitation: item.sourceCitation,
     previewSourceUrl: item.sourceUrl,
