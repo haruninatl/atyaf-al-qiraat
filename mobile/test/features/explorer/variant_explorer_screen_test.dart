@@ -125,6 +125,38 @@ void main() {
     expect(find.text('Surah 2 · Ayah 3'), findsNothing);
   });
 
+  testWidgets('matches unvocalized Arabic without changing displayed source text', (tester) async {
+    await pumpExplorer(
+      tester,
+      items: const [
+        VariantExplorerItem(
+          id: 'variant-1',
+          variantCode: 'V-001',
+          surahNumber: 1,
+          ayahNumber: 4,
+          readingForms: ['مَالِكِ', 'مَلِكِ'],
+          hasMeaningInsights: false,
+        ),
+        VariantExplorerItem(
+          id: 'variant-2',
+          variantCode: 'V-002',
+          surahNumber: 2,
+          ayahNumber: 3,
+          readingForms: ['يَعْلَمُونَ'],
+          hasMeaningInsights: false,
+        ),
+      ],
+    );
+
+    await tester.enterText(find.byType(TextField), 'مالك');
+    await tester.pumpAndSettle();
+
+    expect(find.text('Surah 1 · Ayah 4'), findsOneWidget);
+    expect(find.text('Surah 2 · Ayah 3'), findsNothing);
+    expect(find.text('مَالِكِ'), findsOneWidget);
+    expect(find.text('مَلِكِ'), findsOneWidget);
+  });
+
   testWidgets('opens a populated Variant Detail and navigates its shared sections', (tester) async {
     final item = developmentVariantPreviewItems.firstWhere(
       (item) => item.id == 'preview-al-fatihah-1-4-malik',
