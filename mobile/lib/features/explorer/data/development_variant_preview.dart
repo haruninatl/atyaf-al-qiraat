@@ -75,4 +75,23 @@ const developmentVariantPreviewItems = <VariantExplorerItem>[
         'محمد بن جرير الطبري، جامع البيان عن تأويل آي القرآن، تفسير سورة البقرة، الآية ٢٢٢.',
     sourceUrl: 'https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya222.html',
   ),
+  VariantExplorerItem(
+    id: 'preview-al-imran-3-146-qatala',
+    variantCode: 'PREVIEW-005',
+    surahNumber: 3,
+    ayahNumber: 146,
+    readingForms: [
+      'قَاتَلَ مَعَهُ رِبِّيُّونَ كَثِيرٌ',
+      'قُتِلَ مَعَهُ رِبِّيُّونَ كَثِيرٌ',
+    ],
+    hasMeaningInsights: true,
+    descriptionAr:
+        'اختلاف بين الفعل المبني للفاعل والفعل المبني للمفعول، وله توجيهان في سياق ثبات أتباع الأنبياء.',
+    descriptionEn:
+        'An active/passive verbal contrast. Al-Tabari records two grammatical and contextual explanations concerning the steadfastness of a prophet’s followers.',
+    isDevelopmentPreview: true,
+    sourceCitation:
+        'محمد بن جرير الطبري، جامع البيان عن تأويل آي القرآن، تفسير سورة آل عمران، الآية ١٤٦، ج٧، ص ٢٦٤ وما بعدها.',
+    sourceUrl: 'https://quran.ksu.edu.sa/tafseer/tabary/sura3-aya146.html',
+  ),
 ];
