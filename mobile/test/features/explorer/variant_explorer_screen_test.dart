@@ -328,6 +328,53 @@ void main() {
     );
   });
 
+  testWidgets('preserves both Al-Imran 3:146 reading explanations and Tabari preference', (tester) async {
+    final item = developmentVariantPreviewItems.firstWhere(
+      (item) => item.id == 'preview-al-imran-3-146-qatala',
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          variantExplorerItemsProvider.overrideWith((ref) async => [item]),
+          variantDetailProvider.overrideWith(
+            (ref, variantId) async => buildDevelopmentVariantDetailPreview(item),
+          ),
+        ],
+        child: const MaterialApp(home: VariantExplorerScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('PREVIEW-005'), findsOneWidget);
+    await tester.tap(find.text('قَاتَلَ مَعَهُ رِبِّيُّونَ كَثِيرٌ'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('وَكَأَيِّنْ مِنْ نَبِيٍّ'), findsOneWidget);
+    expect(find.text('قَاتَلَ مَعَهُ رِبِّيُّونَ كَثِيرٌ'), findsOneWidget);
+    expect(find.text('قُتِلَ مَعَهُ رِبِّيُّونَ كَثِيرٌ'), findsOneWidget);
+
+    final detailScroll = find.byType(Scrollable).last;
+    await tester.scrollUntilVisible(
+      find.text('Meaning Insights'),
+      350,
+      scrollable: detailScroll,
+    );
+    expect(find.text('tafsir_implication'), findsOneWidget);
+    expect(
+      find.textContaining('This is his exegetical preference, not a reported consensus'),
+      findsOneWidget,
+    );
+
+    await tester.scrollUntilVisible(
+      find.text('References and scholarly evidence'),
+      350,
+      scrollable: detailScroll,
+    );
+    expect(find.textContaining('reading_attribution'), findsNWidgets(2));
+    expect(find.textContaining('tafsir_discussion'), findsOneWidget);
+    expect(find.text('جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ'), findsWidgets);
+  });
+
   testWidgets('builds the populated Explorer as a scrollable gallery', (tester) async {
     final items = List<VariantExplorerItem>.generate(
       15,
