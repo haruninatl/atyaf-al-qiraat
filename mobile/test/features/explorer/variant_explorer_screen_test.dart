@@ -157,6 +157,61 @@ void main() {
     expect(find.text('مَلِكِ'), findsOneWidget);
   });
 
+  testWidgets('search includes transmission, Rule, and reference metadata', (tester) async {
+    await pumpExplorer(
+      tester,
+      items: const [
+        VariantExplorerItem(
+          id: 'transmission-variant',
+          variantCode: 'V-TRANSMISSION',
+          surahNumber: 1,
+          ayahNumber: 4,
+          readingForms: ['مَالِكِ'],
+          hasMeaningInsights: false,
+          searchableMetadata: ['نافع', 'ورش', 'الأزرق'],
+        ),
+        VariantExplorerItem(
+          id: 'rule-variant',
+          variantCode: 'V-RULE',
+          surahNumber: 2,
+          ayahNumber: 10,
+          readingForms: ['يَعْلَمُونَ'],
+          hasMeaningInsights: false,
+          searchableMetadata: ['الإدغام الكبير', 'idgham-kabir'],
+        ),
+        VariantExplorerItem(
+          id: 'reference-variant',
+          variantCode: 'V-REFERENCE',
+          surahNumber: 3,
+          ayahNumber: 20,
+          readingForms: ['قِرَاءَةٌ'],
+          hasMeaningInsights: false,
+          searchableMetadata: ['النشر في القراءات العشر', 'ابن الجزري'],
+        ),
+      ],
+    );
+
+    final searchField = find.byType(TextField);
+
+    await tester.enterText(searchField, 'ورش');
+    await tester.pumpAndSettle();
+    expect(find.text('V-TRANSMISSION'), findsOneWidget);
+    expect(find.text('V-RULE'), findsNothing);
+    expect(find.text('V-REFERENCE'), findsNothing);
+
+    await tester.enterText(searchField, 'الإدغام الكبير');
+    await tester.pumpAndSettle();
+    expect(find.text('V-RULE'), findsOneWidget);
+    expect(find.text('V-TRANSMISSION'), findsNothing);
+    expect(find.text('V-REFERENCE'), findsNothing);
+
+    await tester.enterText(searchField, 'ابن الجزري');
+    await tester.pumpAndSettle();
+    expect(find.text('V-REFERENCE'), findsOneWidget);
+    expect(find.text('V-TRANSMISSION'), findsNothing);
+    expect(find.text('V-RULE'), findsNothing);
+  });
+
   testWidgets('opens a populated Variant Detail and navigates its shared sections', (tester) async {
     final item = developmentVariantPreviewItems.firstWhere(
       (item) => item.id == 'preview-al-fatihah-1-4-malik',
