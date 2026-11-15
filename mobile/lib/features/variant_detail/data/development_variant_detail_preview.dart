@@ -6,6 +6,9 @@ import 'variant_detail_repository.dart';
 /// These records exist only in memory for UI review. They are not part of an
 /// approved production dataset and are never written to the scholarly database.
 VariantDetail buildDevelopmentVariantDetailPreview(VariantExplorerItem item) {
+  if (item.id == 'preview-al-baqarah-2-184-miskin') {
+    return _buildAlBaqarahMiskinPreview(item);
+  }
   if (item.id == 'preview-al-baqarah-2-285-kutub') {
     return _buildAlBaqarahKutubPreview(item);
   }
@@ -794,3 +797,140 @@ VariantDetail _buildAlBaqarahKutubPreview(VariantExplorerItem item) {
     previewSourceUrl: item.sourceUrl,
   );
 }
+
+VariantDetail _buildAlBaqarahMiskinPreview(VariantExplorerItem item) {
+  const nashr = ScholarlyReferenceDetail(
+    id: 'preview-reference-nashr-baqarah-184',
+    titleAr: 'النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ',
+    titleEn: 'Al-Nashr fi al-Qira’at al-‘Ashr',
+    authorAr: 'مُحَمَّدُ بْنُ مُحَمَّدِ ابْنُ الْجَزَرِيِّ',
+    volume: '٢',
+    citationDetail: 'فرش سورة البقرة، الآية ١٨٤',
+    sourceLocator:
+        'https://ar.wikisource.org/wiki/النشر_في_القراءات_العشر/الجزء_الثاني',
+    quotationAr:
+        'واختلفوا في (فدية طعام) فقرأ المدنيان وابن ذكوان (فدية) بغير تنوين (طعام) بالخفض وقرأ الباقون بالتنوين والرفع.\\n'
+        'واختلفوا في (مساكين) فقرأ المدنيان وابن عامر على الجمع وقرأ الباقون (مسكين) على الإفراد.',
+    quotationEn:
+        'Ibn al-Jazari records the genitive, construct form without tanwin for the two Medinan readers and Ibn Dhakwan; the remaining readers have tanwin and nominative “food.” For the noun number, the two Medinan readers and Ibn ‘Amir read the plural, while the remaining readers read the singular.',
+  );
+
+  const tabari = ScholarlyReferenceDetail(
+    id: 'preview-reference-tabari-baqarah-184',
+    titleAr: 'جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ',
+    titleEn: 'Jami‘ al-Bayan ‘an Ta’wil Ay al-Qur’an',
+    authorAr: 'مُحَمَّدُ بْنُ جَرِيرٍ الطَّبَرِيُّ',
+    citationDetail: 'تفسير سورة البقرة، الآية ١٨٤',
+    sourceLocator:
+        'https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya184.html',
+    quotationAr:
+        'فقرأه بعضهم بتوحيد المسكين، بمعنى: ... طعام مسكين واحد لكل يوم أفطره.\\n'
+        'وقرأه آخرون بجمع المساكين: ... فدية طعام مساكين عن الشهر إذا أفطر الشهر كله.',
+    quotationEn:
+        'Al-Tabari explains the singular as one needy person for each day missed, and the plural as food for needy people for the month when the entire month is missed.',
+  );
+
+  const idafaClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-baqarah-184-idafa',
+    claimType: 'reading_attribution',
+    subjectId: 'preview-reading-baqarah-184-idafa',
+    subjectLabel: 'Reading form',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'نص ابن الجزري على أن المدنيين وابن ذكوان قرؤوا «فِدْيَةُ طَعَامِ» بغير تنوين في فدية، وبخفض طعام على الإضافة.',
+    textEn:
+        'Ibn al-Jazari attributes the construct form فِدْيَةُ طَعَامِ—without tanwin on fidya and with the genitive form of ṭaʿām—to the two Medinan readers and Ibn Dhakwan.',
+    references: [nashr],
+  );
+
+  const tanwinClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-baqarah-184-tanwin',
+    claimType: 'reading_attribution',
+    subjectId: 'preview-reading-baqarah-184-tanwin',
+    subjectLabel: 'Reading form',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'ذكر ابن الجزري أن باقي القراء يقرؤون «فِدْيَةٌ طَعَامُ» بالتنوين والرفع.',
+    textEn:
+        'Ibn al-Jazari records the remaining readers with tanwin on فِدْيَةٌ and the nominative طَعَامُ.',
+    references: [nashr],
+  );
+
+  const numberClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-baqarah-184-number',
+    claimType: 'reading_attribution',
+    subjectId: 'preview-reading-baqarah-184-number',
+    subjectLabel: 'Reading form',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'قرأ المدنيان وابن عامر «مَسَاكِينَ» بالجمع، وقرأ الباقون «مِسْكِينٍ» بالإفراد، كما نقل ابن الجزري.',
+    textEn:
+        'Ibn al-Jazari attributes the plural مَسَاكِينَ to the two Medinan readers and Ibn ‘Amir, and the singular مِسْكِينٍ to the remaining readers.',
+    references: [nashr],
+  );
+
+  const tafsirClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-baqarah-184-tafsir',
+    claimType: 'tafsir_discussion',
+    subjectId: 'preview-insight-baqarah-184',
+    subjectLabel: 'Meaning Insight',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'فسر الطبري الإفراد بإطعام مسكين عن كل يوم، والجمع بإطعام المساكين عن الشهر كله، ثم صرح بأن الإفراد أعجب إليه لأنه يبين حكم اليوم الواحد.',
+    textEn:
+        'Al-Tabari explains the singular as feeding one needy person for each day missed, and the plural as feeding needy people for the whole month when it is all missed. He explicitly prefers the singular because it makes the rule for one missed day clear.',
+    references: [tabari],
+  );
+
+  const insight = MeaningInsightDetail(
+    id: 'preview-insight-baqarah-184',
+    type: 'tafsir_implication',
+    interpretationStatus: 'unreviewed',
+    explanationAr:
+        'يفسر الطبري قراءة «مِسْكِينٍ» بالإفراد على أن الفدية طعام مسكين واحد عن كل يوم يُفطره، ويفسر «مَسَاكِينَ» بالجمع في سياق من أفطر الشهر كله. ثم يصرح بأن قراءة الإفراد أعجب إليه؛ لأنها تبين حكم اليوم الواحد، ومنه يُعرف حكم مجموع الأيام. هذا توجيه الطبري التفسيري للعدد، وليس تقريرًا بأن صيغة الجمع تنشئ حكمًا فقهيًا مختلفًا أو أنها تنفي القراءة الأخرى. كما أن اختلاف إضافة «فدية» إلى «طعام» والتنوين والرفع مسألة نحوية يشرحها الطبري على حدة.',
+    explanationEn:
+        'Al-Tabari explains the singular مِسْكِينٍ as one needy person for each day missed, and the plural مَسَاكِينَ in the context of someone who misses the entire month. He then states that the singular is preferable to him because explaining the case of one day allows the reader to understand the total. This is al-Tabari’s exegetical explanation of grammatical number; it should not be turned into a claim that the plural establishes a different legal ruling or negates the other reading. He separately discusses the grammatical contrast between the construct form فِدْيَةُ طَعَامِ and the tanwin/nominative form فِدْيَةٌ طَعَامُ.',
+    claims: [tafsirClaim],
+  );
+
+  return VariantDetail(
+    id: item.id,
+    variantCode: item.variantCode,
+    surahNumber: item.surahNumber,
+    ayahNumber: item.ayahNumber,
+    ayahTextAr:
+        'وَعَلَى الَّذِينَ يُطِيقُونَهُ فِدْيَةٌ طَعَامُ مِسْكِينٍ فَمَنْ تَطَوَّعَ خَيْرًا فَهُوَ خَيْرٌ لَهُ',
+    descriptionAr: item.descriptionAr,
+    descriptionEn: item.descriptionEn,
+    readings: const [
+      VariantReadingDetail(
+        id: 'preview-reading-baqarah-184-idafa',
+        textAr: 'فِدْيَةُ طَعَامِ مَسَاكِينَ',
+        description:
+            'Construct form (iḍāfah) with the plural noun: the two Medinan readers and Ibn Dhakwan.',
+        transmissions: [],
+      ),
+      VariantReadingDetail(
+        id: 'preview-reading-baqarah-184-tanwin',
+        textAr: 'فِدْيَةٌ طَعَامُ مَسَاكِينَ',
+        description:
+            'Tanwin and nominative ṭaʿām with the plural noun: the two Medinan readers and Ibn ‘Amir are recorded with the plural; this combined form displays the plural morphology.',
+        transmissions: [],
+      ),
+      VariantReadingDetail(
+        id: 'preview-reading-baqarah-184-number',
+        textAr: 'فِدْيَةٌ طَعَامُ مِسْكِينٍ',
+        description:
+            'Tanwin and nominative ṭaʿām with the singular noun: the remaining readers.',
+        transmissions: [],
+      ),
+    ],
+    insights: [insight],
+    rules: const [],
+    claims: [idafaClaim, tanwinClaim, numberClaim, tafsirClaim],
+    isDevelopmentPreview: true,
+    previewSourceCitation: item.sourceCitation,
+    previewSourceUrl: item.sourceUrl,
+  );
+}
+
