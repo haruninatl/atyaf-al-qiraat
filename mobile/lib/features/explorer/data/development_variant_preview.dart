@@ -16,6 +16,12 @@ const developmentVariantPreviewItems = <VariantExplorerItem>[
     sourceCitation:
         'أحمد بن الحسين بن مِهْران، المبسوط في القراءات العشر، تحقيق سبيع حمزة حاكيمي، مجمع اللغة العربية بدمشق، ١٩٨١م، ص ٨٢.',
     sourceUrl: 'https://www.islamarchive.cc/ketab_content/4114/p-82',
+    searchableMetadata: [
+      'نَافِع', 'نافع', 'Nafi', 'وَرْش', 'ورش', 'Warsh',
+      'الْأَزْرَق', 'الأزرق', 'al-Azraq',
+      'الطَّبَرِي', 'الطبري', 'محمد بن جرير الطبري',
+      'جَامِعُ الْبَيَان', 'جامع البيان',
+    ],
   ),
   VariantExplorerItem(
     id: 'preview-al-fatihah-1-6-sirat',
