@@ -6,7 +6,10 @@ import 'variant_detail_repository.dart';
 /// These records exist only in memory for UI review. They are not part of an
 /// approved production dataset and are never written to the scholarly database.
 VariantDetail buildDevelopmentVariantDetailPreview(VariantExplorerItem item) {
-  if (item.id == 'preview-al-baqarah-2-125-ittakhidhu') {\n    return _buildAlBaqarahIttakhidhuPreview(item);\n  }\n  if (item.id == 'preview-al-baqarah-2-222-yathurna') {
+  if (item.id == 'preview-al-baqarah-2-125-ittakhidhu') {
+    return _buildAlBaqarahIttakhidhuPreview(item);
+  }
+  if (item.id == 'preview-al-baqarah-2-222-yathurna') {
     return _buildAlBaqarahYathurnaPreview(item);
   }
   if (item.id == 'preview-al-baqarah-2-259-nunshiru') {
@@ -266,7 +269,8 @@ VariantDetail _buildAlBaqarahNunshiruPreview(VariantExplorerItem item) {
     sourceLocator:
         'https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya259.html',
     quotationAr:
-        'فمعنى قوله {وانظر إلى العظام كيف ننشزها} في قراءة من قرأ ذلك بالزاي: كيف نرفعها من أماكنها من الأرض فنردها إلى أماكنها من الجسم.\n'
+        'فمعنى قوله {وانظر إلى العظام كيف ننشزها} في قراءة من قرأ ذلك بالزاي: كيف نرفعها من أماكنها من الأرض فنردها إلى أماكنها من الجسم.
+'
         'وقرأ ذلك آخرون: «وانظر إلى العظام كيف ننشرها» ... بمعنى: وانظر إلى العظام كيف نحييها ثم نكسوها لحما.',
     quotationEn:
         'Al-Tabari explains the zāy reading as raising the bones from their places in the earth and returning them to their places in the body. He explains the rāʾ reading as bringing the bones to life and then clothing them with flesh.',
@@ -486,7 +490,8 @@ VariantDetail _buildAlImranQatalaPreview(VariantExplorerItem item) {
     sourceLocator:
         'https://quran.ksu.edu.sa/tafseer/tabary/sura3-aya146.html',
     quotationAr:
-        'فقرأ ذلك جماعة من قرأة الحجاز والبصرة: (قُتِلَ)، بضم القاف.\n'
+        'فقرأ ذلك جماعة من قرأة الحجاز والبصرة: (قُتِلَ)، بضم القاف.
+'
         'وقرأه جماعة أخر بفتح "القاف" و"بالألف"، وهي قراءة جماعة من قرأة الحجاز والكوفة.',
     quotationEn:
         'Al-Tabari records the passive form قُتِلَ among a group of the readers of the Hijaz and Basra, and the active form قَاتَلَ among another group of the Hijaz and Kufa.',
@@ -588,7 +593,8 @@ VariantDetail _buildAlBaqarahIttakhidhuPreview(VariantExplorerItem item) {
     sourceLocator:
         'https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya125.html',
     quotationAr:
-        'فقرأه بعضهم: «واتخذوا من مقام إبراهيم مصلى» بكسر الخاء، على وجه الأمر باتخاذه مصلى.\n'
+        'فقرأه بعضهم: «واتخذوا من مقام إبراهيم مصلى» بكسر الخاء، على وجه الأمر باتخاذه مصلى.
+'
         'وقرأه بعض قرأة أهل المدينة والشام: (واتخذوا) بفتح الخاء على وجه الخبر.',
     quotationEn:
         'Al-Tabari records the kasrah form as an imperative, and the fatḥah form as an indicative statement read by some readers of Madinah and Syria.',
