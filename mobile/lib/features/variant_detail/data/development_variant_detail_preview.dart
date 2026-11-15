@@ -12,6 +12,9 @@ VariantDetail buildDevelopmentVariantDetailPreview(VariantExplorerItem item) {
   if (item.id == 'preview-al-baqarah-2-259-nunshiru') {
     return _buildAlBaqarahNunshiruPreview(item);
   }
+  if (item.id == 'preview-al-imran-3-146-qatala') {
+    return _buildAlImranQatalaPreview(item);
+  }
   if (item.id == 'preview-al-fatihah-1-6-sirat') {
     return _buildAlFatihahSiratPreview(item);
   }
@@ -464,6 +467,109 @@ VariantDetail _buildAlBaqarahYathurnaPreview(VariantExplorerItem item) {
       morphologyClaim,
       tafsirClaim,
     ],
+    isDevelopmentPreview: true,
+    previewSourceCitation: item.sourceCitation,
+    previewSourceUrl: item.sourceUrl,
+  );
+}
+
+VariantDetail _buildAlImranQatalaPreview(VariantExplorerItem item) {
+  const tabari = ScholarlyReferenceDetail(
+    id: 'preview-reference-tabari-al-imran-146',
+    titleAr: 'جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ',
+    titleEn: 'Jami‘ al-Bayan ‘an Ta’wil Ay al-Qur’an',
+    authorAr: 'مُحَمَّدُ بْنُ جَرِيرٍ الطَّبَرِيُّ',
+    volume: '٧',
+    page: '٢٦٤–٢٦٨',
+    citationDetail:
+        'تفسير سورة آل عمران، الآية ١٤٦، القول في تأويل قوله: {قَاتَلَ مَعَهُ رِبِّيُّونَ كَثِيرٌ}',
+    sourceLocator:
+        'https://quran.ksu.edu.sa/tafseer/tabary/sura3-aya146.html',
+    quotationAr:
+        'فقرأ ذلك جماعة من قرأة الحجاز والبصرة: (قُتِلَ)، بضم القاف.\n'
+        'وقرأه جماعة أخر بفتح "القاف" و"بالألف"، وهي قراءة جماعة من قرأة الحجاز والكوفة.',
+    quotationEn:
+        'Al-Tabari records the passive form قُتِلَ among a group of the readers of the Hijaz and Basra, and the active form قَاتَلَ among another group of the Hijaz and Kufa.',
+  );
+
+  const activeReadingClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-al-imran-146-active',
+    claimType: 'reading_attribution',
+    subjectId: 'preview-reading-al-imran-qatala',
+    subjectLabel: 'Reading form',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'ذكر الطبري أن قراءة «قَاتَلَ» بالألف هي قراءة جماعة من قراء الحجاز والكوفة.',
+    textEn:
+        'Al-Tabari attributes the active form قَاتَلَ to a group of readers of the Hijaz and Kufa. The cited passage does not name individual readers.',
+    references: [tabari],
+  );
+
+  const passiveReadingClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-al-imran-146-passive',
+    claimType: 'reading_attribution',
+    subjectId: 'preview-reading-al-imran-qutila',
+    subjectLabel: 'Reading form',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'ذكر الطبري أن قراءة «قُتِلَ» بضم القاف هي قراءة جماعة من قراء الحجاز والبصرة.',
+    textEn:
+        'Al-Tabari attributes the passive form قُتِلَ to a group of readers of the Hijaz and Basra. The cited passage does not name individual readers.',
+    references: [tabari],
+  );
+
+  const tafsirClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-al-imran-146-tafsir',
+    claimType: 'tafsir_discussion',
+    subjectId: 'preview-insight-al-imran-146',
+    subjectLabel: 'Meaning Insight',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'عرض الطبري توجيه قراءة «قَاتَلَ» وتوجيه قراءة «قُتِلَ»، ثم صرَّح بأن قراءة «قُتِلَ» أولى بالصواب عنده.',
+    textEn:
+        'Al-Tabari presents the explanations for both forms and explicitly states that, in his judgment, the passive reading قُتِلَ is preferable.',
+    references: [tabari],
+  );
+
+  const insight = MeaningInsightDetail(
+    id: 'preview-insight-al-imran-146',
+    type: 'tafsir_implication',
+    interpretationStatus: 'unreviewed',
+    explanationAr:
+        'في توجيه قراءة «قَاتَلَ»، يكون المعنى أن النبي قاتل ومعه جماعات كثيرة من أتباعه؛ فيتجه نفي الوهن والضعف إلى من شاركوا في القتال. وأما قراءة «قُتِلَ»، فيوجّهها الطبري بأن النبي وبعض الربيين قُتلوا، وبقي آخرون لم يقتلوا فلم يهنوا ولم يضعفوا. ثم يختار الطبري قراءة «قُتِلَ» في تفسيره، رابطًا الآية بسياق أُحُد. وهذا ترجيح الطبري التفسيري، لا إجماع منقول، ولا يلغي ثبوت القراءة الأخرى.',
+    explanationEn:
+        'Al-Tabari explains the active form قَاتَلَ as describing a prophet who fought with many followers; the following statement that they did not lose heart then concerns those who took part and remained steadfast. For the passive form قُتِلَ, he explains that the prophet and some of the followers were killed, while those who remained did not lose heart or weaken. Al-Tabari prefers the passive reading in his own explanation and relates it to the context of Uhud. This is his exegetical preference, not a reported consensus, and it does not negate the other reading.',
+    claims: [tafsirClaim],
+  );
+
+  return VariantDetail(
+    id: item.id,
+    variantCode: item.variantCode,
+    surahNumber: item.surahNumber,
+    ayahNumber: item.ayahNumber,
+    ayahTextAr:
+        'وَكَأَيِّنْ مِنْ نَبِيٍّ قَاتَلَ مَعَهُ رِبِّيُّونَ كَثِيرٌ فَمَا وَهَنُوا لِمَا أَصَابَهُمْ فِي سَبِيلِ اللَّهِ وَمَا ضَعُفُوا وَمَا اسْتَكَانُوا وَاللَّهُ يُحِبُّ الصَّابِرِينَ',
+    descriptionAr: item.descriptionAr,
+    descriptionEn: item.descriptionEn,
+    readings: const [
+      VariantReadingDetail(
+        id: 'preview-reading-al-imran-qatala',
+        textAr: 'قَاتَلَ مَعَهُ رِبِّيُّونَ كَثِيرٌ',
+        description:
+            'Active form: the prophet fought alongside many devoted followers.',
+        transmissions: [],
+      ),
+      VariantReadingDetail(
+        id: 'preview-reading-al-imran-qutila',
+        textAr: 'قُتِلَ مَعَهُ رِبِّيُّونَ كَثِيرٌ',
+        description:
+            'Passive form: the prophet was killed, with many followers alongside him.',
+        transmissions: [],
+      ),
+    ],
+    insights: [insight],
+    rules: const [],
+    claims: [activeReadingClaim, passiveReadingClaim, tafsirClaim],
     isDevelopmentPreview: true,
     previewSourceCitation: item.sourceCitation,
     previewSourceUrl: item.sourceUrl,
