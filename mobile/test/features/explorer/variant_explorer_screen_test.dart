@@ -83,6 +83,7 @@ void main() {
 
     expect(find.text('V-001'), findsOneWidget);
     expect(find.text('Reading forms'), findsOneWidget);
+    expect(find.text('سورة الفاتحة'), findsOneWidget);
     expect(find.text('Surah 1 · Ayah 4'), findsOneWidget);
     expect(find.text('مَالِكِ'), findsOneWidget);
     expect(find.text('مَلِكِ'), findsOneWidget);
