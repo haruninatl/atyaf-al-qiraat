@@ -94,4 +94,24 @@ const developmentVariantPreviewItems = <VariantExplorerItem>[
         'محمد بن جرير الطبري، جامع البيان عن تأويل آي القرآن، تفسير سورة آل عمران، الآية ١٤٦، ج٧، ص ٢٦٤ وما بعدها.',
     sourceUrl: 'https://quran.ksu.edu.sa/tafseer/tabary/sura3-aya146.html',
   ),
+
+  VariantExplorerItem(
+    id: 'preview-al-baqarah-2-125-ittakhidhu',
+    variantCode: 'PREVIEW-006',
+    surahNumber: 2,
+    ayahNumber: 125,
+    readingForms: [
+      'وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى',
+      'وَاتَّخَذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى',
+    ],
+    hasMeaningInsights: true,
+    descriptionAr:
+        'اختلاف بين صيغة الأمر وصيغة الخبر، مع اختلاف توجيه العطف في قراءة الخبر.',
+    descriptionEn:
+        'An imperative versus indicative form, with different syntactic explanations for how the indicative reading connects to its context.',
+    isDevelopmentPreview: true,
+    sourceCitation:
+        'محمد بن جرير الطبري، جامع البيان عن تأويل آي القرآن، تفسير سورة البقرة، الآية ١٢٥.',
+    sourceUrl: 'https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya125.html',
+  ),
 ];
