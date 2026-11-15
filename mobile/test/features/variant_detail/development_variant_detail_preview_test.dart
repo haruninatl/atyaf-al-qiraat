@@ -47,6 +47,10 @@ void main() {
         'أَوْ لَامَسْتُمُ النِّسَاءَ',
         'أَوْ لَمَسْتُمُ النِّسَاءَ',
       ],
+      'preview-al-baqarah-2-9-yakhdaun': [
+        'وَمَا يَخْدَعُونَ إِلَّا أَنْفُسَهُمْ',
+        'وَمَا يُخَادِعُونَ إِلَّا أَنْفُسَهُمْ',
+      ],
       'preview-an-nisa-4-94-fatabayyanu': [
         'فَتَبَيَّنُوا',
         'فَتَثَبَّتُوا',
@@ -166,6 +170,27 @@ void main() {
           contains('tafsir_discussion'));
       expect(detail.readings.map((reading) => reading.textAr),
           containsAll(['فَتَبَيَّنُوا', 'فَتَثَبَّتُوا']));
+
+    test('Al-Baqarah 2:9 distinguishes al-Tabari’s preference from canonical attribution', () {
+      final item = developmentVariantPreviewItems.firstWhere(
+        (candidate) => candidate.id == 'preview-al-baqarah-2-9-yakhdaun',
+      );
+      final detail = buildDevelopmentVariantDetailPreview(item);
+
+      expect(detail.insights.single.type, 'tafsir_implication');
+      expect(detail.insights.single.interpretationStatus, 'unreviewed');
+      expect(detail.insights.single.explanationEn,
+          contains('Al-Tabari prefers'));
+      expect(detail.insights.single.explanationEn,
+          contains('not a consensus'));
+      expect(detail.claims.map((claim) => claim.claimType),
+          contains('reading_attribution'));
+      expect(detail.claims.map((claim) => claim.claimType),
+          contains('tafsir_discussion'));
+      expect(detail.readings.map((reading) => reading.textAr), containsAll([
+        'وَمَا يَخْدَعُونَ إِلَّا أَنْفُسَهُمْ',
+        'وَمَا يُخَادِعُونَ إِلَّا أَنْفُسَهُمْ',
+      ]));
     });
 
   });
