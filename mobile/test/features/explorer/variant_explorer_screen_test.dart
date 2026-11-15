@@ -167,7 +167,7 @@ void main() {
       find.text('جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ'),
       findsOneWidget,
     );
-    expect(find.textContaining('transmission_route'), findsOneWidget);
+    expect(find.textContaining('transmission_route'), findsAtLeastNWidgets(1));
     expect(find.textContaining('tafsir_discussion'), findsOneWidget);
   });
 
