@@ -193,4 +193,22 @@ const developmentVariantPreviewItems = <VariantExplorerItem>[
     sourceUrl:
         'https://gcp.islamweb.net/ar/library/content/70/233/سورة-النساء',
   ),
+
+  VariantExplorerItem(
+    id: 'preview-an-nisa-4-43-lamastum',
+    variantCode: 'PREVIEW-011',
+    surahNumber: 4,
+    ayahNumber: 43,
+    readingForms: ['أَوْ لَامَسْتُمُ النِّسَاءَ', 'أَوْ لَمَسْتُمُ النِّسَاءَ'],
+    hasMeaningInsights: true,
+    descriptionAr:
+        'اختلاف بإثبات الألف وحذفها في صيغة الفعل، وقد عدّ الطبري القراءتين متقاربتَي المعنى.',
+    descriptionEn:
+        'A Form III / Form I morphological contrast. Al-Tabari explicitly describes the two readings as close in meaning; the separate exegetical debate over al-lams is not settled by the form alone.',
+    isDevelopmentPreview: true,
+    sourceCitation:
+        'محمد بن محمد ابن الجزري، النشر في القراءات العشر، ج٢، ص٢٥٠؛ محمد بن جرير الطبري، جامع البيان، تفسير النساء، الآية ٤٣.',
+    sourceUrl:
+        'https://www.jamharah.net/showthread.php?t=27555',
+  ),
 ];
