@@ -8,17 +8,6 @@ import '../../../core/widgets/atyaf_section_heading.dart';
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
-  void _announceFutureScreen(BuildContext context, String name) {
-    ScaffoldMessenger.of(context)
-      ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text('$name is scheduled for a later implementation stage.'),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -37,7 +26,7 @@ class HomeScreen extends StatelessWidget {
                       const _Introduction(),
                       const SizedBox(height: 26),
                       _SearchEntry(
-                        onTap: () => _announceFutureScreen(context, 'Search'),
+                        onTap: () => Navigator.of(context).pushNamed('/variants'),
                       ),
                       const SizedBox(height: 14),
                       AtyafPrimaryButton(
