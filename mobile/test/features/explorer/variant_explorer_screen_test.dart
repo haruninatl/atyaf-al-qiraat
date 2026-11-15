@@ -230,7 +230,9 @@ void main() {
       scrollable: detailScroll,
     );
     expect(find.textContaining('reading_attribution'), findsOneWidget);
-    expect(find.textContaining('النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ'), findsNWidgets(2));
+    // The linguistic claim's source is rendered under Meaning Insights; only the
+    // separate reading-attribution source is repeated in this evidence section.
+    expect(find.textContaining('النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ'), findsOneWidget);
   });
 
 
