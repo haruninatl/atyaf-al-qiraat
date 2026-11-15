@@ -470,7 +470,6 @@ void main() {
     expect(find.text('V-015'), findsOneWidget);
   });
 
-}
 
   testWidgets('preserves plural and singular readings and the tafsir range for Al-Baqarah 2:285', (tester) async {
     final item = developmentVariantPreviewItems.firstWhere(
@@ -521,3 +520,4 @@ void main() {
     expect(find.text('النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ'), findsOneWidget);
     expect(find.text('جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ'), findsWidgets);
   });
+}
