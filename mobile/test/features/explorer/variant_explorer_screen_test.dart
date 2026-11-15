@@ -572,4 +572,58 @@ void main() {
     expect(find.text('جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ'), findsOneWidget);
   });
 
+
+  testWidgets('records the morphological forms in Al-Baqarah 2:132 without inventing a semantic distinction', (tester) async {
+    final item = developmentVariantPreviewItems.firstWhere(
+      (item) => item.id == 'preview-al-baqarah-2-132-awsa',
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          variantExplorerItemsProvider.overrideWith((ref) async => [item]),
+          variantDetailProvider.overrideWith(
+            (ref, variantId) async => buildDevelopmentVariantDetailPreview(item),
+          ),
+        ],
+        child: const MaterialApp(home: VariantExplorerScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('PREVIEW-009'), findsOneWidget);
+    await tester.tap(find.text('وَأَوْصَىٰ بِهَا إِبْرَاهِيمُ بَنِيهِ'));
+    await tester.pumpAndSettle();
+
+    final detail = buildDevelopmentVariantDetailPreview(item);
+    expect(detail.readings.map((reading) => reading.textAr), containsAll([
+      'وَأَوْصَىٰ',
+      'وَوَصَّىٰ',
+    ]));
+    expect(find.textContaining('وَأَوْصَىٰ'), findsWidgets);
+    expect(find.textContaining('وَوَصَّىٰ'), findsWidgets);
+
+    final detailScroll = find.byType(Scrollable).last;
+    await tester.scrollUntilVisible(
+      find.text('Meaning Insights'),
+      350,
+      scrollable: detailScroll,
+    );
+    expect(find.text('linguistic_observation'), findsOneWidget);
+    expect(
+      find.textContaining('not asserting a separate semantic implication'),
+      findsOneWidget,
+    );
+
+    await tester.scrollUntilVisible(
+      find.text('References and scholarly evidence'),
+      350,
+      scrollable: detailScroll,
+    );
+    expect(find.textContaining('reading_attribution'), findsNWidgets(2));
+    expect(find.textContaining('linguistic_analysis'), findsOneWidget);
+    expect(find.text('النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ'), findsNWidgets(2));
+    expect(find.text('مَعَالِمُ التَّنْزِيلِ'), findsOneWidget);
+  });
+
+
 }
