@@ -490,8 +490,7 @@ VariantDetail _buildAlImranQatalaPreview(VariantExplorerItem item) {
     sourceLocator:
         'https://quran.ksu.edu.sa/tafseer/tabary/sura3-aya146.html',
     quotationAr:
-        'فقرأ ذلك جماعة من قرأة الحجاز والبصرة: (قُتِلَ)، بضم القاف.
-'
+        'فقرأ ذلك جماعة من قرأة الحجاز والبصرة: (قُتِلَ)، بضم القاف.\\n'
         'وقرأه جماعة أخر بفتح "القاف" و"بالألف"، وهي قراءة جماعة من قرأة الحجاز والكوفة.',
     quotationEn:
         'Al-Tabari records the passive form قُتِلَ among a group of the readers of the Hijaz and Basra, and the active form قَاتَلَ among another group of the Hijaz and Kufa.',
