@@ -114,4 +114,22 @@ const developmentVariantPreviewItems = <VariantExplorerItem>[
         'محمد بن جرير الطبري، جامع البيان عن تأويل آي القرآن، تفسير سورة البقرة، الآية ١٢٥.',
     sourceUrl: 'https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya125.html',
   ),
+
+  VariantExplorerItem(
+    id: 'preview-al-baqarah-2-285-kutub',
+    variantCode: 'PREVIEW-007',
+    surahNumber: 2,
+    ayahNumber: 285,
+    readingForms: ['وَكُتُبِهِ وَرُسُلِهِ', 'وَكِتَابِهِ وَرُسُلِهِ'],
+    hasMeaningInsights: true,
+    descriptionAr:
+        'اختلاف بين الجمع والإفراد في لفظ الكتاب، مع توجيهين في المراد من الإفراد.',
+    descriptionEn:
+        'A plural versus singular form of “Book,” with more than one explanation recorded for the singular.',
+    isDevelopmentPreview: true,
+    sourceCitation:
+        'محمد بن محمد ابن الجزري، النشر في القراءات العشر، ج٢، ص ٢٣٧؛ محمد بن جرير الطبري، جامع البيان، تفسير البقرة، الآية ٢٨٥.',
+    sourceUrl: 'https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya285.html',
+  ),
+
 ];
