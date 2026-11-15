@@ -689,7 +689,7 @@ VariantDetail _buildAlBaqarahKutubPreview(VariantExplorerItem item) {
     page: '٢٣٧',
     citationDetail: 'فرش سورة البقرة، الآية ٢٨٥',
     sourceLocator:
-        'https://archive-1446.islamqa.info/ar/answers/606026/قراءة-كتابه-في-خواتيم-البقرة-هل-يختلف-بها-المعنى',
+        'https://ar.wikisource.org/wiki/النشر_في_القراءات_العشر/الجزء_الثاني',
     quotationAr:
         'قرأ حمزة والكسائي وخلف: «وَكِتَابِهِ» على التوحيد، وقرأ الباقون على الجمع.',
     quotationEn:
