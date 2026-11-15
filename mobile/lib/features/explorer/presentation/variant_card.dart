@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../data/quran/surah_names.dart';
 import '../data/variant_explorer_repository.dart';
 
 /// Presents the attested reading forms as the focal point of a Variant card.
@@ -132,13 +133,29 @@ class VariantCard extends StatelessWidget {
           Row(
             children: [
               Expanded(
-                child: Text(
-                  'Surah ${item.surahNumber} · Ayah ${item.ayahNumber}',
-                  textDirection: TextDirection.ltr,
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: AtyafColors.textMuted,
-                        fontWeight: FontWeight.w500,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Directionality(
+                      textDirection: TextDirection.rtl,
+                      child: Text(
+                        'سورة ${arabicSurahNameForNumber(item.surahNumber) ?? item.surahNumber}',
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                              color: AtyafColors.textSecondary,
+                              fontWeight: FontWeight.w600,
+                            ),
                       ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Surah ${item.surahNumber} · Ayah ${item.ayahNumber}',
+                      textDirection: TextDirection.ltr,
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            color: AtyafColors.textMuted,
+                            fontWeight: FontWeight.w500,
+                          ),
+                    ),
+                  ],
                 ),
               ),
               if (item.hasMeaningInsights) ...[
