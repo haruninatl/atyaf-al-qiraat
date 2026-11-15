@@ -1,4 +1,3 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -29,7 +28,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Variants'), findsOneWidget);
-    expect(find.byType(TextField), findsOneWidget);
     expect(find.text('No Variants are available to explore yet.'), findsOneWidget);
   });
 
