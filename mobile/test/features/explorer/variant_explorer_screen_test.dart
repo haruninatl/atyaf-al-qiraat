@@ -13,7 +13,7 @@ Future<void> pumpExplorer(
   required List<VariantExplorerItem> items,
   Future<VariantDetail> Function(String variantId)? detailLoader,
 }) async {
-  final overrides = <Override>[
+  final overrides = [
     variantExplorerItemsProvider.overrideWith((ref) async => items),
     if (detailLoader != null)
       variantDetailProvider.overrideWith(
