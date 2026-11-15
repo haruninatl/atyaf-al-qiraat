@@ -559,7 +559,7 @@ void main() {
     );
     expect(find.text('tafsir_implication'), findsOneWidget);
     expect(find.textContaining('Al-Tabari explains the singular'), findsNWidgets(2));
-    expect(find.textContaining('does not establish a different legal ruling'), findsOneWidget);
+    expect(find.textContaining('it should not be turned into a claim'), findsOneWidget);
 
     await tester.scrollUntilVisible(
       find.text('References and scholarly evidence'),
