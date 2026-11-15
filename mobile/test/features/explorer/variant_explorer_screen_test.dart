@@ -206,6 +206,9 @@ void main() {
       scrollable: detailScroll,
     );
     expect(find.text('linguistic_observation'), findsOneWidget);
+    // The linguistic claim is attached to the Meaning Insight and is rendered
+    // with its supporting evidence there, not repeated in the references list.
+    expect(find.textContaining('linguistic_analysis'), findsOneWidget);
     expect(
       find.textContaining('this source does not establish a distinct semantic'),
       findsOneWidget,
@@ -227,7 +230,6 @@ void main() {
       scrollable: detailScroll,
     );
     expect(find.textContaining('reading_attribution'), findsOneWidget);
-    expect(find.textContaining('linguistic_analysis'), findsOneWidget);
     expect(find.textContaining('النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ'), findsNWidgets(2));
   });
 
