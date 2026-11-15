@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../data/quran/surah_names.dart';
 import '../../../core/widgets/atyaf_empty_state.dart';
 import '../data/variant_explorer_repository.dart';
 import 'variant_card.dart';
@@ -104,6 +105,8 @@ class _VariantExplorerScreenState
         item.descriptionAr ?? '',
         item.descriptionEn ?? '',
         '${item.surahNumber}:${item.ayahNumber}',
+        'سورة ${arabicSurahNameForNumber(item.surahNumber) ?? ''}',
+        arabicSurahNameForNumber(item.surahNumber) ?? '',
         ...item.readingForms,
         ...item.searchableMetadata,
       ].join(' ');
