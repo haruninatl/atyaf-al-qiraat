@@ -1,4 +1,7 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import 'package:atyafalqiraat/features/explorer/data/variant_explorer_repository.dart';
 
 import 'package:atyafalqiraat/app.dart';
 
@@ -9,6 +12,24 @@ void main() {
     expect(find.text('Variant'), findsOneWidget);
     expect(find.text('Meaning'), findsOneWidget);
     expect(find.text('Understanding'), findsOneWidget);
+  });
+
+  testWidgets('Home search opens the searchable Variant Explorer', (tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          variantExplorerItemsProvider.overrideWith((ref) async => const []),
+        ],
+        child: const AtyafApp(),
+      ),
+    );
+
+    await tester.tap(find.text('Search locations, reading forms, and sources'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Variants'), findsOneWidget);
+    expect(find.byType(TextField), findsOneWidget);
+    expect(find.text('No Variants are available to explore yet.'), findsOneWidget);
   });
 
   testWidgets('Home does not invent scholarly examples or verification', (tester) async {
