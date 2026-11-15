@@ -382,6 +382,55 @@ void main() {
     expect(find.text('جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ'), findsWidgets);
   });
 
+
+  testWidgets('distinguishes the imperative and indicative readings in Al-Baqarah 2:125', (tester) async {
+    final item = developmentVariantPreviewItems.firstWhere(
+      (item) => item.id == 'preview-al-baqarah-2-125-ittakhidhu',
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          variantExplorerItemsProvider.overrideWith((ref) async => [item]),
+          variantDetailProvider.overrideWith(
+            (ref, variantId) async => buildDevelopmentVariantDetailPreview(item),
+          ),
+        ],
+        child: const MaterialApp(home: VariantExplorerScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('PREVIEW-006'), findsOneWidget);
+    await tester.tap(find.text('وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى'));
+    await tester.pumpAndSettle();
+
+    final detail = buildDevelopmentVariantDetailPreview(item);
+    expect(detail.readings.map((reading) => reading.textAr), containsAll([
+      'وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى',
+      'وَاتَّخَذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى',
+    ]));
+    expect(find.textContaining('وَاتَّخِذُوا'), findsWidgets);
+
+    final detailScroll = find.byType(Scrollable).last;
+    await tester.scrollUntilVisible(
+      find.text('Meaning Insights'),
+      350,
+      scrollable: detailScroll,
+    );
+    expect(find.text('tafsir_implication'), findsOneWidget);
+    expect(find.textContaining('command versus report'), findsOneWidget);
+    expect(find.textContaining('not a denial of the other reading'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('References and scholarly evidence'),
+      350,
+      scrollable: detailScroll,
+    );
+    expect(find.textContaining('reading_attribution'), findsNWidgets(2));
+    expect(find.textContaining('tafsir_discussion'), findsOneWidget);
+    expect(find.text('جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ'), findsWidgets);
+  });
+
   testWidgets('builds the populated Explorer as a scrollable gallery', (tester) async {
     final items = List<VariantExplorerItem>.generate(
       15,
