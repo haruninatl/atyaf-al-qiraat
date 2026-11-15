@@ -6,6 +6,9 @@ import 'variant_detail_repository.dart';
 /// These records exist only in memory for UI review. They are not part of an
 /// approved production dataset and are never written to the scholarly database.
 VariantDetail buildDevelopmentVariantDetailPreview(VariantExplorerItem item) {
+  if (item.id == 'preview-al-baqarah-2-285-kutub') {
+    return _buildAlBaqarahKutubPreview(item);
+  }
   if (item.id == 'preview-al-baqarah-2-125-ittakhidhu') {
     return _buildAlBaqarahIttakhidhuPreview(item);
   }
@@ -197,8 +200,7 @@ VariantDetail _buildAlFatihahSiratPreview(VariantExplorerItem item) {
         'واختلفوا في: الصراط، وصراط. فرواه رويس حيث وقع وكيف أتى بالسين.',
     textEn:
         'Ibn al-Jazari records Ruways with the sīn realization wherever the word occurs.',
-    references: [attributionReference],
-  );
+    references: [attributionReference],  );
 
   const linguisticClaim = ScholarlyClaimDetail(
     id: 'preview-claim-sirat-linguistic',
@@ -397,8 +399,7 @@ VariantDetail _buildAlBaqarahYathurnaPreview(VariantExplorerItem item) {
         'وذكر الطبري أن آخرين قرؤوا بتشديد الطاء والهاء وفتحها، ووجَّهها بمعنى الاغتسال.',
     textEn:
         'Al-Tabari records another group with the intensified form and explains it as washing with water. This source passage does not name individual readers.',
-    references: [tabari],
-  );
+    references: [tabari],  );
 
   const morphologyClaim = ScholarlyClaimDetail(
     id: 'preview-claim-baqarah-222-morphology',
@@ -597,8 +598,7 @@ VariantDetail _buildAlBaqarahIttakhidhuPreview(VariantExplorerItem item) {
         'Al-Tabari records the kasrah form as an imperative, and the fatḥah form as an indicative statement read by some readers of Madinah and Syria.',
   );
 
-  const imperativeClaim = ScholarlyClaimDetail(
-    id: 'preview-claim-baqarah-125-imperative',
+  const imperativeClaim = ScholarlyClaimDetail(    id: 'preview-claim-baqarah-125-imperative',
     claimType: 'reading_attribution',
     subjectId: 'preview-reading-baqarah-125-imperative',
     subjectLabel: 'Reading form',
@@ -673,6 +673,122 @@ VariantDetail _buildAlBaqarahIttakhidhuPreview(VariantExplorerItem item) {
     insights: [insight],
     rules: const [],
     claims: [imperativeClaim, indicativeClaim, tafsirClaim],
+    isDevelopmentPreview: true,
+    previewSourceCitation: item.sourceCitation,
+    previewSourceUrl: item.sourceUrl,
+  );
+}
+
+VariantDetail _buildAlBaqarahKutubPreview(VariantExplorerItem item) {
+  const nashr = ScholarlyReferenceDetail(
+    id: 'preview-reference-nashr-baqarah-285',
+    titleAr: 'النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ',
+    titleEn: 'Al-Nashr fi al-Qira’at al-‘Ashr',
+    authorAr: 'مُحَمَّدُ بْنُ مُحَمَّدِ ابْنُ الْجَزَرِيِّ',
+    volume: '٢',
+    page: '٢٣٧',
+    citationDetail: 'فرش سورة البقرة، الآية ٢٨٥',
+    sourceLocator:
+        'https://archive-1446.islamqa.info/ar/answers/606026/قراءة-كتابه-في-خواتيم-البقرة-هل-يختلف-بها-المعنى',
+    quotationAr:
+        'قرأ حمزة والكسائي وخلف: «وَكِتَابِهِ» على التوحيد، وقرأ الباقون على الجمع.',
+    quotationEn:
+        'Ibn al-Jazari attributes the singular وَكِتَابِهِ to Hamzah, al-Kisa’i, and Khalaf; the remaining readers have the plural وَكُتُبِهِ.',
+  );
+
+  const tabari = ScholarlyReferenceDetail(
+    id: 'preview-reference-tabari-baqarah-285',
+    titleAr: 'جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ',
+    titleEn: 'Jami‘ al-Bayan ‘an Ta’wil Ay al-Qur’an',
+    authorAr: 'مُحَمَّدُ بْنُ جَرِيرٍ الطَّبَرِيُّ',
+    citationDetail:
+        'تفسير سورة البقرة، الآية ٢٨٥، القول في تأويل قوله: «وكتبه»',
+    sourceLocator:
+        'https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya285.html',
+    quotationAr:
+        'وقرأ ذلك عامة قرأة المدينة وبعض قرأة أهل العراق «وَكُتُبِهِ» على وجه جمع الكتاب.\n'
+        'وقرأ ذلك جماعة من قرأة أهل الكوفة «وَكِتَابِهِ»، بمعنى ... وبالقرآن الذي أنزله على نبيه محمد صلى الله عليه وسلم.\n'
+        'وقد روي عن ابن عباس أنه كان يقرأ ذلك «وَكِتَابِهِ»، ويقول: الكتاب أكثر من الكتب.',
+    quotationEn:
+        'Al-Tabari records the plural as referring to all the revealed Books. He explains the singular as referring to the Qur’an, while also preserving Ibn ‘Abbas’s explanation of the singular as a generic collective.',
+  );
+
+  const pluralClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-baqarah-285-plural',
+    claimType: 'reading_attribution',
+    subjectId: 'preview-reading-baqarah-285-plural',
+    subjectLabel: 'Reading form',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'نسب ابن الجزري قراءة «وَكُتُبِهِ» بالجمع إلى باقي القراء بعد استثناء حمزة والكسائي وخلف.',
+    textEn:
+        'Ibn al-Jazari attributes the plural وَكُتُبِهِ to the remaining canonical readers, after naming the three readers of the singular form.',
+    references: [nashr],
+  );
+
+  const singularClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-baqarah-285-singular',
+    claimType: 'reading_attribution',
+    subjectId: 'preview-reading-baqarah-285-singular',
+    subjectLabel: 'Reading form',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'قرأ حمزة والكسائي وخلف «وَكِتَابِهِ» بالإفراد، كما نقل ابن الجزري.',
+    textEn:
+        'Ibn al-Jazari names Hamzah, al-Kisa’i, and Khalaf as reading the singular وَكِتَابِهِ.',
+    references: [nashr],
+  );
+
+  const tafsirClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-baqarah-285-tafsir',
+    claimType: 'tafsir_discussion',
+    subjectId: 'preview-insight-baqarah-285',
+    subjectLabel: 'Meaning Insight',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'ذكر الطبري أن الجمع يتناول جميع الكتب المنزلة، وفسر الإفراد بالقرآن في توجيه، ثم نقل عن ابن عباس حمل المفرد على اسم الجنس، وصرح باختياره الجمع لمناسبة ما قبله وما بعده.',
+    textEn:
+        'Al-Tabari explains the plural as encompassing all revealed Books. He explains the singular as the Qur’an in one interpretation, but also preserves Ibn ‘Abbas’s generic-singular explanation. Al-Tabari states his own preference for the plural because it matches the surrounding plural forms.',
+    references: [tabari],
+  );
+
+  const insight = MeaningInsightDetail(
+    id: 'preview-insight-baqarah-285',
+    type: 'tafsir_implication',
+    interpretationStatus: 'unreviewed',
+    explanationAr:
+        'تُبرز قراءة الجمع «وَكُتُبِهِ» الإيمان بجميع الكتب التي أنزلها الله على رسله. وأما قراءة الإفراد «وَكِتَابِهِ»، فقد وجَّهها الطبري بالقرآن في تفسير، ونقل عن ابن عباس توجيهها على إرادة جنس الكتاب، فيشمل المعنى الكتب كلها. ثم فضّل الطبري لفظ الجمع لمناسبة «مَلَائِكَتِهِ» قبله و«رُسُلِهِ» بعده. فليس من الدقة حصر معنى الإفراد في القرآن وحده دون ذكر توجيه اسم الجنس، كما أن ترجيح الطبري لا يغيّر ثبوت القراءة الأخرى.',
+    explanationEn:
+        'The plural وَكُتُبِهِ naturally expresses belief in all the Books revealed to God’s messengers. Al-Tabari explains the singular وَكِتَابِهِ as the Qur’an in one interpretation, but he also preserves Ibn ‘Abbas’s explanation that the singular can function generically and encompass the class of revealed Books. Al-Tabari prefers the plural because it matches the surrounding plural forms “His angels” and “His messengers.” The singular should therefore not be reduced to only one interpretation, and al-Tabari’s preference does not negate the canonical status of either reading.',
+    claims: [tafsirClaim],
+  );
+
+  return VariantDetail(
+    id: item.id,
+    variantCode: item.variantCode,
+    surahNumber: item.surahNumber,
+    ayahNumber: item.ayahNumber,
+    ayahTextAr:
+        'كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِنْ رُسُلِهِ',
+    descriptionAr: item.descriptionAr,
+    descriptionEn: item.descriptionEn,
+    readings: const [
+      VariantReadingDetail(
+        id: 'preview-reading-baqarah-285-plural',
+        textAr: 'وَكُتُبِهِ',
+        description: 'Plural form: His Books.',
+        transmissions: [],
+      ),
+      VariantReadingDetail(
+        id: 'preview-reading-baqarah-285-singular',
+        textAr: 'وَكِتَابِهِ',
+        description: 'Singular form: His Book.',
+        transmissions: [],
+      ),
+    ],
+    insights: [insight],
+    rules: const [],
+    claims: [pluralClaim, singularClaim, tafsirClaim],
     isDevelopmentPreview: true,
     previewSourceCitation: item.sourceCitation,
     previewSourceUrl: item.sourceUrl,
