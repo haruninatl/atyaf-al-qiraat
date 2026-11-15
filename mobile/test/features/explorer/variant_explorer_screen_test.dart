@@ -558,7 +558,7 @@ void main() {
       scrollable: detailScroll,
     );
     expect(find.text('tafsir_implication'), findsOneWidget);
-    expect(find.textContaining('Al-Tabari explains the singular'), findsOneWidget);
+    expect(find.textContaining('Al-Tabari explains the singular'), findsNWidgets(2));
     expect(find.textContaining('does not establish a different legal ruling'), findsOneWidget);
 
     await tester.scrollUntilVisible(
