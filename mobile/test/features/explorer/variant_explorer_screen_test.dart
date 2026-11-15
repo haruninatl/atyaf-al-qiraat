@@ -198,7 +198,6 @@ void main() {
     expect(find.text('اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ'), findsOneWidget);
     expect(find.text('الصِّرَاطَ الْمُسْتَقِيمَ'), findsOneWidget);
     expect(find.text('السِّرَاطَ الْمُسْتَقِيمَ'), findsOneWidget);
-
     final detailScroll = find.byType(Scrollable).last;
     await tester.scrollUntilVisible(
       find.text('Meaning Insights'),
@@ -397,8 +396,7 @@ void main() {
         ],
         child: const MaterialApp(home: VariantExplorerScreen()),
       ),
-    );
-    await tester.pumpAndSettle();
+    );    await tester.pumpAndSettle();
 
     expect(find.text('PREVIEW-006'), findsOneWidget);
     await tester.tap(find.text('وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى'));
@@ -473,3 +471,53 @@ void main() {
   });
 
 }
+
+  testWidgets('preserves plural and singular readings and the tafsir range for Al-Baqarah 2:285', (tester) async {
+    final item = developmentVariantPreviewItems.firstWhere(
+      (item) => item.id == 'preview-al-baqarah-2-285-kutub',
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          variantExplorerItemsProvider.overrideWith((ref) async => [item]),
+          variantDetailProvider.overrideWith(
+            (ref, variantId) async => buildDevelopmentVariantDetailPreview(item),
+          ),
+        ],
+        child: const MaterialApp(home: VariantExplorerScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('PREVIEW-007'), findsOneWidget);
+    await tester.tap(find.text('وَكُتُبِهِ وَرُسُلِهِ'));
+    await tester.pumpAndSettle();
+
+    final detail = buildDevelopmentVariantDetailPreview(item);
+    expect(detail.readings.map((reading) => reading.textAr), containsAll([
+      'وَكُتُبِهِ',
+      'وَكِتَابِهِ',
+    ]));
+    expect(find.textContaining('وَكُتُبِهِ'), findsWidgets);
+    expect(find.textContaining('وَكِتَابِهِ'), findsWidgets);
+
+    final detailScroll = find.byType(Scrollable).last;
+    await tester.scrollUntilVisible(
+      find.text('Meaning Insights'),
+      350,
+      scrollable: detailScroll,
+    );
+    expect(find.text('tafsir_implication'), findsOneWidget);
+    expect(find.textContaining('generic-singular explanation'), findsOneWidget);
+    expect(find.textContaining('Al-Tabari prefers the plural'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('References and scholarly evidence'),
+      350,
+      scrollable: detailScroll,
+    );
+    expect(find.textContaining('reading_attribution'), findsNWidgets(2));
+    expect(find.textContaining('tafsir_discussion'), findsOneWidget);
+    expect(find.text('النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ'), findsOneWidget);
+    expect(find.text('جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ'), findsWidgets);
+  });
