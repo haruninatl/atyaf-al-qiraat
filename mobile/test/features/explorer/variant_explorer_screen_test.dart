@@ -212,6 +212,44 @@ void main() {
     expect(find.text('V-RULE'), findsNothing);
   });
 
+  testWidgets('validates all five approved Arabic and location search terms', (tester) async {
+    final target = VariantExplorerItem(
+      id: 'variant-fatihah-1-4',
+      variantCode: 'V-FATIHAH-1-4',
+      surahNumber: 1,
+      ayahNumber: 4,
+      readingForms: const ['مَالِكِ', 'مَلِكِ'],
+      hasMeaningInsights: true,
+      sourceCitation: 'محمد بن جرير الطبري، جامع البيان',
+      searchableMetadata: const [
+        'نَافِع', 'Nafi', 'الطَّبَرِي', 'محمد بن جرير الطبري',
+        'جامع البيان',
+      ],
+    );
+    final unrelated = const VariantExplorerItem(
+      id: 'variant-baqarah',
+      variantCode: 'V-OTHER',
+      surahNumber: 2,
+      ayahNumber: 3,
+      readingForms: ['يَعْلَمُونَ'],
+      hasMeaningInsights: false,
+    );
+
+    await pumpExplorer(tester, items: [target, unrelated]);
+    final search = find.byType(TextField);
+
+    for (final query in ['الفاتحة', 'نافع', 'الطبري', '1:4', 'مالك']) {
+      await tester.enterText(search, query);
+      await tester.pumpAndSettle();
+      expect(find.text('V-FATIHAH-1-4'), findsOneWidget, reason: 'query: $query');
+      expect(find.text('V-OTHER'), findsNothing, reason: 'query: $query');
+    }
+
+    // Matching is derived; the original vocalized reading remains displayed.
+    expect(find.text('مَالِكِ'), findsOneWidget);
+    expect(find.text('مَلِكِ'), findsOneWidget);
+  });
+
   testWidgets('opens a populated Variant Detail and navigates its shared sections', (tester) async {
     final item = developmentVariantPreviewItems.firstWhere(
       (item) => item.id == 'preview-al-fatihah-1-4-malik',
