@@ -350,8 +350,15 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.textContaining('وَكَأَيِّنْ مِنْ نَبِيٍّ'), findsOneWidget);
+    final detail = buildDevelopmentVariantDetailPreview(item);
+    expect(
+      detail.readings.map((reading) => reading.textAr),
+      containsAll([
+        'قَاتَلَ مَعَهُ رِبِّيُّونَ كَثِيرٌ',
+        'قُتِلَ مَعَهُ رِبِّيُّونَ كَثِيرٌ',
+      ]),
+    );
     expect(find.textContaining('قَاتَلَ'), findsWidgets);
-    expect(find.textContaining('قُتِلَ'), findsWidgets);
 
     final detailScroll = find.byType(Scrollable).last;
     await tester.scrollUntilVisible(
