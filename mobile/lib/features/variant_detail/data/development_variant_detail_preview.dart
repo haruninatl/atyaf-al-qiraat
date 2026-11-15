@@ -6,6 +6,9 @@ import 'variant_detail_repository.dart';
 /// These records exist only in memory for UI review. They are not part of an
 /// approved production dataset and are never written to the scholarly database.
 VariantDetail buildDevelopmentVariantDetailPreview(VariantExplorerItem item) {
+  if (item.id == 'preview-an-nisa-4-43-lamastum') {
+    return _buildAnNisaLamastumPreview(item);
+  }
   if (item.id == 'preview-an-nisa-4-94-fatabayyanu') {
     return _buildAnNisaFatabayyanuPreview(item);
   }
@@ -1163,6 +1166,120 @@ VariantDetail _buildAnNisaFatabayyanuPreview(VariantExplorerItem item) {
     insights: [insight],
     rules: const [],
     claims: [tabayyunClaim, tathabbutClaim, tafsirClaim],
+    isDevelopmentPreview: true,
+    previewSourceCitation: item.sourceCitation,
+    previewSourceUrl: item.sourceUrl,
+  );
+}
+
+
+VariantDetail _buildAnNisaLamastumPreview(VariantExplorerItem item) {
+  const nashr = ScholarlyReferenceDetail(
+    id: 'preview-reference-nashr-an-nisa-43',
+    titleAr: 'النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ',
+    titleEn: 'Al-Nashr fi al-Qira’at al-‘Ashr',
+    authorAr: 'مُحَمَّدُ بْنُ مُحَمَّدِ ابْنُ الْجَزَرِيِّ',
+    volume: '٢',
+    page: '٢٥٠',
+    citationDetail: 'اختلاف لامستم في النساء ٤٣ والمائدة ٦',
+    sourceLocator: 'https://www.jamharah.net/showthread.php?t=27555',
+    quotationAr:
+        'وَاخْتَلَفُوا فِي: لَامَسْتُمُ هُنَا وَالْمَائِدَةِ فَقَرَأَ حَمْزَةُ وَالْكِسَائِيُّ وَخَلَفٌ بِغَيْرِ أَلِفٍ فِيهِمَا، وَقَرَأَ الْبَاقُونَ فِيهِمَا بِالْأَلِفِ.',
+    quotationEn:
+        'In al-Nashr (2/250), Ibn al-Jazari records Hamzah, al-Kisa’i, and Khalaf without the alif at both locations; the remaining readers have the alif.',
+  );
+
+  const tabari = ScholarlyReferenceDetail(
+    id: 'preview-reference-tabari-an-nisa-43',
+    titleAr: 'جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ',
+    titleEn: 'Jami‘ al-Bayan ‘an Ta’wil Ay al-Qur’an',
+    authorAr: 'مُحَمَّدُ بْنُ جَرِيرٍ الطَّبَرِيُّ',
+    citationDetail: 'تفسير سورة النساء، الآية ٤٣',
+    sourceLocator: 'https://quran.ksu.edu.sa/tafseer/tabary/sura4-aya43.html',
+    quotationAr:
+        'وَهُمَا قِرَاءَتَانِ مُتَقَارِبَتَا الْمَعْنَى، لِأَنَّهُ لَا يَكُونُ الرَّجُلُ لَامِسًا امْرَأَتَهُ إِلَّا وَهِيَ لَامِسَتْهُ، فَاللَّمْسُ فِي ذَلِكَ يَدُلُّ عَلَى مَعْنَى اللِّمَاسِ، وَاللِّمَاسُ عَلَى مَعْنَى اللَّمْسِ مِنْ كُلِّ وَاحِدٍ مِنْهُمَا صَاحِبَهُ، فَبِأَيِّ الْقِرَاءَتَيْنِ قَرَأَ ذَلِكَ الْقَارِئُ فَمُصِيبٌ لِاتِّفَاقِ مَعْنَيَيْهِمَا.',
+    quotationEn:
+        'Al-Tabari describes the two readings as close in meaning: each spouse is both touching and being touched by the other, so he considers the two expressions concordant in meaning.',
+  );
+
+  const longFormClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-an-nisa-43-lamastum',
+    claimType: 'reading_attribution',
+    subjectId: 'preview-reading-an-nisa-43-lamastum',
+    subjectLabel: 'Reading form',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'قرأ حمزة والكسائي وخلف «لَمَسْتُمُ» بغير ألف، وقرأ الباقون «لَامَسْتُمُ» بالألف، كما نقل ابن الجزري.',
+    textEn:
+        'Ibn al-Jazari records Hamzah, al-Kisa’i, and Khalaf with لَمَسْتُمُ without an alif; the remaining readers have لَامَسْتُمُ with the alif.',
+    references: [nashr],
+  );
+
+  const shortFormClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-an-nisa-43-lamastum-short',
+    claimType: 'reading_attribution',
+    subjectId: 'preview-reading-an-nisa-43-lamastum-short',
+    subjectLabel: 'Reading form',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'قرأ حمزة والكسائي وخلف «لَمَسْتُمُ» بحذف الألف، كما نص ابن الجزري في النشر.',
+    textEn:
+        'The short form لَمَسْتُمُ is attributed to Hamzah, al-Kisa’i, and Khalaf in Ibn al-Jazari’s al-Nashr.',
+    references: [nashr],
+  );
+
+  const tafsirClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-an-nisa-43-convergence',
+    claimType: 'tafsir_discussion',
+    subjectId: 'preview-insight-an-nisa-43',
+    subjectLabel: 'Meaning Insight',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'صرّح الطبري بأن القراءتين متقاربتا المعنى، ووجّه ذلك بأن كلًّا من الزوجين لامس صاحبه.',
+    textEn:
+        'Al-Tabari explicitly describes the two readings as close in meaning and explains their convergence through the reciprocal nature of touching between spouses.',
+    references: [tabari],
+  );
+
+  const insight = MeaningInsightDetail(
+    id: 'preview-insight-an-nisa-43',
+    type: 'linguistic_observation',
+    interpretationStatus: 'unreviewed',
+    explanationAr:
+        'يختلف اللفظان في الصيغة الصرفية: «لَامَسْتُمُ» على صيغة فَاعَلَ، و«لَمَسْتُمُ» على صيغة فَعَلَ. وقد نص الطبري على أن القراءتين متقاربتا المعنى، وعلّل ذلك بأن الرجل لا يكون لامسًا امرأته إلا وهي لامسته. وينبغي فصل هذا التوجيه المتعلق بتقارب القراءتين عن الخلاف التفسيري الأوسع في المراد بالملامسة في الآية؛ فلا تُستنبط من حذف الألف وحده نتيجة فقهية أو حسم لذلك الخلاف.',
+    explanationEn:
+        'The forms differ morphologically: لَامَسْتُمُ follows Form III (فَاعَلَ), while لَمَسْتُمُ follows Form I (فَعَلَ). Al-Tabari explicitly calls the readings close in meaning, reasoning that a man does not touch his wife without her also touching him. This observation about the convergence of the readings must be kept distinct from the wider tafsir debate over what al-lams refers to in the verse. The presence or absence of the alif alone should not be presented as settling that debate or establishing a legal ruling.',
+    claims: [tafsirClaim],
+  );
+
+  return VariantDetail(
+    id: item.id,
+    variantCode: item.variantCode,
+    surahNumber: item.surahNumber,
+    ayahNumber: item.ayahNumber,
+    ayahTextAr:
+        'وَإِنْ كُنْتُمْ مَرْضَىٰ أَوْ عَلَىٰ سَفَرٍ أَوْ جَاءَ أَحَدٌ مِنْكُمْ مِنَ الْغَائِطِ أَوْ لَامَسْتُمُ النِّسَاءَ فَلَمْ تَجِدُوا مَاءً فَتَيَمَّمُوا صَعِيدًا طَيِّبًا',
+    descriptionAr: item.descriptionAr,
+    descriptionEn: item.descriptionEn,
+    readings: const [
+      VariantReadingDetail(
+        id: 'preview-reading-an-nisa-43-lamastum',
+        textAr: 'أَوْ لَامَسْتُمُ النِّسَاءَ',
+        description:
+            'Form III (فَاعَلَ): the alif after the lām is present.',
+        transmissions: [],
+      ),
+      VariantReadingDetail(
+        id: 'preview-reading-an-nisa-43-lamastum-short',
+        textAr: 'أَوْ لَمَسْتُمُ النِّسَاءَ',
+        description:
+            'Form I (فَعَلَ): the alif after the lām is omitted.',
+        transmissions: [],
+      ),
+    ],
+    insights: [insight],
+    rules: const [],
+    claims: [longFormClaim, shortFormClaim, tafsirClaim],
     isDevelopmentPreview: true,
     previewSourceCitation: item.sourceCitation,
     previewSourceUrl: item.sourceUrl,
