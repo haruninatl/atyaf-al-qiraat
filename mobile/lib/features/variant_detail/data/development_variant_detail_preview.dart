@@ -6,6 +6,9 @@ import 'variant_detail_repository.dart';
 /// These records exist only in memory for UI review. They are not part of an
 /// approved production dataset and are never written to the scholarly database.
 VariantDetail buildDevelopmentVariantDetailPreview(VariantExplorerItem item) {
+  if (item.id == 'preview-al-baqarah-2-9-yakhdaun') {
+    return _buildAlBaqarahYakhdaunPreview(item);
+  }
   if (item.id == 'preview-an-nisa-4-43-lamastum') {
     return _buildAnNisaLamastumPreview(item);
   }
@@ -1280,6 +1283,121 @@ VariantDetail _buildAnNisaLamastumPreview(VariantExplorerItem item) {
     insights: [insight],
     rules: const [],
     claims: [longFormClaim, shortFormClaim, tafsirClaim],
+    isDevelopmentPreview: true,
+    previewSourceCitation: item.sourceCitation,
+    previewSourceUrl: item.sourceUrl,
+  );
+}
+
+ 
+VariantDetail _buildAlBaqarahYakhdaunPreview(VariantExplorerItem item) {
+  const nashr = ScholarlyReferenceDetail(
+    id: 'preview-reference-nashr-al-baqarah-2-9',
+    titleAr: 'النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ',
+    titleEn: 'Al-Nashr fi al-Qira’at al-‘Ashr',
+    authorAr: 'مُحَمَّدُ بْنُ مُحَمَّدِ ابْنُ الْجَزَرِيِّ',
+    volume: '٢',
+    page: '٢٠٧',
+    citationDetail: 'ذكر اختلافهم في سورة البقرة، الآية ٩',
+    sourceLocator:
+        'https://najafdesertlibrary.com/book/النشر-في-القراءات-العشر/v/2/p/207',
+    quotationAr:
+        'واختلفوا في (وما يخادعون) فقرأ نافع وابن كثير وأبو عمرو بضم الياء وألف بعد الخاء وكسر الدال. وقرأ الباقون بفتح الياء وسكون الخاء وفتح الدال من غير ألف.',
+    quotationEn:
+        'Ibn al-Jazari attributes يُخَادِعُونَ (with the alif) to Nafi‘, Ibn Kathir, and Abu ‘Amr; the remaining readers have يَخْدَعُونَ without the alif.',
+  );
+
+  const tabari = ScholarlyReferenceDetail(
+    id: 'preview-reference-tabari-al-baqarah-2-9',
+    titleAr: 'جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ',
+    titleEn: 'Jami‘ al-Bayan ‘an Ta’wil Ay al-Qur’an',
+    authorAr: 'مُحَمَّدُ بْنُ جَرِيرٍ الطَّبَرِيُّ',
+    citationDetail: 'تفسير سورة البقرة، الآية ٩',
+    sourceLocator: 'https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya9.html',
+    quotationAr:
+        'فالواجب إذًا أن يكون الصحيح من القراءة: (وَمَا يَخْدَعُونَ إِلَّا أَنْفُسَهُمْ) دون (وما يخادعون).',
+    quotationEn:
+        'Al-Tabari explicitly argues that the reading without the alif is preferable, based on his grammatical and contextual analysis.',
+  );
+
+  const yakhdaunClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-al-baqarah-2-9-yakhdaun',
+    claimType: 'reading_attribution',
+    subjectId: 'preview-reading-al-baqarah-2-9-yakhdaun',
+    subjectLabel: 'Reading form',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'قرأ الباقون «وَمَا يَخْدَعُونَ» بفتح الياء وسكون الخاء وفتح الدال من غير ألف، كما نقل ابن الجزري.',
+    textEn:
+        'Ibn al-Jazari records the remaining readers with وَمَا يَخْدَعُونَ, without the alif after the khāʾ.',
+    references: [nashr],
+  );
+
+  const yukhadiunClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-al-baqarah-2-9-yukhadiun',
+    claimType: 'reading_attribution',
+    subjectId: 'preview-reading-al-baqarah-2-9-yukhadiun',
+    subjectLabel: 'Reading form',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'قرأ نافع وابن كثير وأبو عمرو «وَمَا يُخَادِعُونَ» بضم الياء وألف بعد الخاء وكسر الدال، كما نقل ابن الجزري.',
+    textEn:
+        'Ibn al-Jazari attributes وَمَا يُخَادِعُونَ, with the alif, to Nafi‘, Ibn Kathir, and Abu ‘Amr.',
+    references: [nashr],
+  );
+
+  const tafsirClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-al-baqarah-2-9-tabari',
+    claimType: 'tafsir_discussion',
+    subjectId: 'preview-insight-al-baqarah-2-9',
+    subjectLabel: 'Meaning Insight',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'رجّح الطبري قراءة «يَخْدَعُونَ» في تفسيره، واحتجّ لذلك بدلالة صيغة المفاعلة وبسياق الآية، وهذا ترجيح الطبري التفسيري لا حكم على ثبوت القراءة الأخرى.',
+    textEn:
+        'Al-Tabari prefers يَخْدَعُونَ in his tafsir, arguing from the semantics of the Form III construction and the verse context. This records his exegetical preference, not a judgment that the other canonical reading is inauthentic.',
+    references: [tabari],
+  );
+
+  const insight = MeaningInsightDetail(
+    id: 'preview-insight-al-baqarah-2-9',
+    type: 'tafsir_implication',
+    interpretationStatus: 'unreviewed',
+    explanationAr:
+        'يختلف اللفظان صرفيًّا: «يَخْدَعُونَ» من خَدَعَ، و«يُخَادِعُونَ» من خَادَعَ. وقد ناقش الطبري دلالة صيغة المفاعلة، ورجّح قراءة «يَخْدَعُونَ» في هذا الموضع بناءً على تحليله اللغوي والسياقي. وهذا ترجيح تفسيري منسوب إليه، لا إجماع، ولا نفي لقراءة «يُخَادِعُونَ» الثابتة في القراءات العشر. كما أن توجيه صيغة المفاعلة عند أهل اللغة والتفسير ليس محصورًا في تحليل واحد؛ لذلك لا ينبغي تحويل هذا المثال إلى دعوى أن كل صيغة تنتج معنى مستقلًّا متفقًا عليه.',
+    explanationEn:
+        'The forms differ morphologically: يَخْدَعُونَ is Form I (خَدَعَ), while يُخَادِعُونَ is Form III (خَادَعَ). Al-Tabari discusses the semantic force of the Form III construction and prefers the Form I reading here on grammatical and contextual grounds. This is his attributed exegetical preference, not a consensus and not a denial of the canonical status of يُخَادِعُونَ. Linguists and exegetes have offered more than one analysis of the Form III expression, so the contrast should not be turned into a claim that the readings necessarily produce two agreed, independent meanings.',
+    claims: [tafsirClaim],
+  );
+
+  return VariantDetail(
+    id: item.id,
+    variantCode: item.variantCode,
+    surahNumber: item.surahNumber,
+    ayahNumber: item.ayahNumber,
+    ayahTextAr:
+        'يُخَادِعُونَ اللَّهَ وَالَّذِينَ آمَنُوا وَمَا يَخْدَعُونَ إِلَّا أَنْفُسَهُمْ وَمَا يَشْعُرُونَ',
+    descriptionAr: item.descriptionAr,
+    descriptionEn: item.descriptionEn,
+    readings: const [
+      VariantReadingDetail(
+        id: 'preview-reading-al-baqarah-2-9-yakhdaun',
+        textAr: 'وَمَا يَخْدَعُونَ إِلَّا أَنْفُسَهُمْ',
+        description:
+            'Form I (فَعَلَ): from خَدَعَ, without an alif after the khāʾ.',
+        transmissions: [],
+      ),
+      VariantReadingDetail(
+        id: 'preview-reading-al-baqarah-2-9-yukhadiun',
+        textAr: 'وَمَا يُخَادِعُونَ إِلَّا أَنْفُسَهُمْ',
+        description:
+            'Form III (فَاعَلَ): from خَادَعَ, with an alif after the khāʾ.',
+        transmissions: [],
+      ),
+    ],
+    insights: [insight],
+    rules: const [],
+    claims: [yakhdaunClaim, yukhadiunClaim, tafsirClaim],
     isDevelopmentPreview: true,
     previewSourceCitation: item.sourceCitation,
     previewSourceUrl: item.sourceUrl,
