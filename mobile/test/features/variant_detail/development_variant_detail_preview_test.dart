@@ -43,6 +43,10 @@ void main() {
         'وَأَوْصَىٰ',
         'وَوَصَّىٰ',
       ],
+      'preview-an-nisa-4-94-fatabayyanu': [
+        'فَتَبَيَّنُوا',
+        'فَتَثَبَّتُوا',
+      ],
     };
 
     test('every Explorer preview has a matching, source-traceable Detail model', () {
@@ -123,5 +127,20 @@ void main() {
       expect(sirat.insights.single.type, 'linguistic_observation');
       expect(awsa.insights.single.type, 'linguistic_observation');
     });
+    test('Al-Nisa 4:94 preserves al-Tabari’s explicit convergence of meaning', () {
+      final item = developmentVariantPreviewItems.firstWhere(
+        (candidate) => candidate.id == 'preview-an-nisa-4-94-fatabayyanu',
+      );
+      final detail = buildDevelopmentVariantDetailPreview(item);
+
+      expect(detail.insights.single.type, 'linguistic_observation');
+      expect(detail.insights.single.explanationEn,
+          contains('one meaning, though their wording differs'));
+      expect(detail.claims.map((claim) => claim.claimType),
+          contains('tafsir_discussion'));
+      expect(detail.readings.map((reading) => reading.textAr),
+          containsAll(['فَتَبَيَّنُوا', 'فَتَثَبَّتُوا']));
+    });
+
   });
 }
