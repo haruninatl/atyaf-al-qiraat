@@ -43,6 +43,10 @@ void main() {
         'وَأَوْصَىٰ',
         'وَوَصَّىٰ',
       ],
+      'preview-an-nisa-4-43-lamastum': [
+        'أَوْ لَامَسْتُمُ النِّسَاءَ',
+        'أَوْ لَمَسْتُمُ النِّسَاءَ',
+      ],
       'preview-an-nisa-4-94-fatabayyanu': [
         'فَتَبَيَّنُوا',
         'فَتَثَبَّتُوا',
@@ -127,6 +131,28 @@ void main() {
       expect(sirat.insights.single.type, 'linguistic_observation');
       expect(awsa.insights.single.type, 'linguistic_observation');
     });
+
+    test('Al-Nisa 4:43 keeps morphological contrast separate from the wider tafsir debate', () {
+      final item = developmentVariantPreviewItems.firstWhere(
+        (candidate) => candidate.id == 'preview-an-nisa-4-43-lamastum',
+      );
+      final detail = buildDevelopmentVariantDetailPreview(item);
+
+      expect(detail.insights.single.type, 'linguistic_observation');
+      expect(detail.insights.single.explanationEn,
+          contains('close in meaning'));
+      expect(detail.insights.single.explanationEn,
+          contains('wider tafsir debate'));
+      expect(detail.claims.map((claim) => claim.claimType),
+          contains('reading_attribution'));
+      expect(detail.claims.map((claim) => claim.claimType),
+          contains('tafsir_discussion'));
+      expect(detail.readings.map((reading) => reading.textAr), containsAll([
+        'أَوْ لَامَسْتُمُ النِّسَاءَ',
+        'أَوْ لَمَسْتُمُ النِّسَاءَ',
+      ]));
+    });
+
     test('Al-Nisa 4:94 preserves al-Tabari’s explicit convergence of meaning', () {
       final item = developmentVariantPreviewItems.firstWhere(
         (candidate) => candidate.id == 'preview-an-nisa-4-94-fatabayyanu',
