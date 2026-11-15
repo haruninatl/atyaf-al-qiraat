@@ -186,10 +186,9 @@ class VariantExplorerRepository {
         INNER JOIN meaning_insights mi ON mi.id = sc.meaning_insight_id
         WHERE mi.variant_id IN (${List.filled(variantIds.length, '?').join(', ')})
         UNION
-        SELECT sc.id, vr.variant_id
+        SELECT sc.id, vru.variant_id
         FROM scholarly_claims sc
         INNER JOIN variant_rules vru ON vru.rule_id = sc.rule_id
-        INNER JOIN variant_readings vr ON vr.variant_id = vru.variant_id
         WHERE vru.variant_id IN (${List.filled(variantIds.length, '?').join(', ')})
         UNION
         SELECT sc.id, vr.variant_id
