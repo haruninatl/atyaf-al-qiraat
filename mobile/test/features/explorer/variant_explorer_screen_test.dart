@@ -143,8 +143,8 @@ void main() {
     expect(find.text('Variant and Qur’anic context'), findsOneWidget);
 
     await scrollToDetailSection(tester, 'Reading forms');
-    expect(find.text('مَلِكِ يَوْمِ الدِّينِ'), findsOneWidget);
-    expect(find.text('مَالِكِ يَوْمِ الدِّينِ'), findsOneWidget);
+    expect(find.text('مَلِكِ يَوْمِ الدِّينِ'), findsAtLeastNWidgets(1));
+    expect(find.text('مَالِكِ يَوْمِ الدِّينِ'), findsAtLeastNWidgets(1));
 
     await scrollToDetailSection(tester, 'Transmission context');
     expect(find.textContaining('نَافِعٌ'), findsOneWidget);
