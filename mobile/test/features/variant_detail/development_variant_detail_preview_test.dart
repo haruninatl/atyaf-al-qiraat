@@ -170,6 +170,7 @@ void main() {
           contains('tafsir_discussion'));
       expect(detail.readings.map((reading) => reading.textAr),
           containsAll(['فَتَبَيَّنُوا', 'فَتَثَبَّتُوا']));
+    });
 
     test('Al-Baqarah 2:9 distinguishes al-Tabari’s preference from canonical attribution', () {
       final item = developmentVariantPreviewItems.firstWhere(
