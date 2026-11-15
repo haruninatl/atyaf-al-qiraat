@@ -269,8 +269,7 @@ VariantDetail _buildAlBaqarahNunshiruPreview(VariantExplorerItem item) {
     sourceLocator:
         'https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya259.html',
     quotationAr:
-        'فمعنى قوله {وانظر إلى العظام كيف ننشزها} في قراءة من قرأ ذلك بالزاي: كيف نرفعها من أماكنها من الأرض فنردها إلى أماكنها من الجسم.
-'
+        'فمعنى قوله {وانظر إلى العظام كيف ننشزها} في قراءة من قرأ ذلك بالزاي: كيف نرفعها من أماكنها من الأرض فنردها إلى أماكنها من الجسم.\\n'
         'وقرأ ذلك آخرون: «وانظر إلى العظام كيف ننشرها» ... بمعنى: وانظر إلى العظام كيف نحييها ثم نكسوها لحما.',
     quotationEn:
         'Al-Tabari explains the zāy reading as raising the bones from their places in the earth and returning them to their places in the body. He explains the rāʾ reading as bringing the bones to life and then clothing them with flesh.',
@@ -592,8 +591,7 @@ VariantDetail _buildAlBaqarahIttakhidhuPreview(VariantExplorerItem item) {
     sourceLocator:
         'https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya125.html',
     quotationAr:
-        'فقرأه بعضهم: «واتخذوا من مقام إبراهيم مصلى» بكسر الخاء، على وجه الأمر باتخاذه مصلى.
-'
+        'فقرأه بعضهم: «واتخذوا من مقام إبراهيم مصلى» بكسر الخاء، على وجه الأمر باتخاذه مصلى.\\n'
         'وقرأه بعض قرأة أهل المدينة والشام: (واتخذوا) بفتح الخاء على وجه الخبر.',
     quotationEn:
         'Al-Tabari records the kasrah form as an imperative, and the fatḥah form as an indicative statement read by some readers of Madinah and Syria.',
