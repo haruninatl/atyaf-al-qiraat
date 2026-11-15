@@ -154,4 +154,25 @@ const developmentVariantPreviewItems = <VariantExplorerItem>[
         'https://ar.wikisource.org/wiki/النشر_في_القراءات_العشر/الجزء_الثاني',
   ),
 
+
+  VariantExplorerItem(
+    id: 'preview-al-baqarah-2-132-awsa',
+    variantCode: 'PREVIEW-009',
+    surahNumber: 2,
+    ayahNumber: 132,
+    readingForms: [
+      'وَأَوْصَىٰ بِهَا إِبْرَاهِيمُ بَنِيهِ',
+      'وَوَصَّىٰ بِهَا إِبْرَاهِيمُ بَنِيهِ',
+    ],
+    hasMeaningInsights: true,
+    descriptionAr:
+        'اختلاف صرفي بين «أَوْصَى» و«وَصَّى»، مع نقل البغوي أنهما لغتان في معنى الوصية.',
+    descriptionEn:
+        'A morphological difference between Form IV أَوْصَى and Form II وَصَّى. Al-Baghawi describes them as two linguistic forms with the same meaning.',
+    isDevelopmentPreview: true,
+    sourceCitation:
+        'محمد بن محمد ابن الجزري، النشر في القراءات العشر، ج٢، فرش سورة البقرة، الآية ١٣٢؛ الحسين بن مسعود البغوي، معالم التنزيل، تفسير البقرة، الآية ١٣٢.',
+    sourceUrl:
+        'https://www.islamweb.org/ar/library/content/70/229/ذكر-اختلافهم-في-سورة-البقرة',
+  ),
 ];
