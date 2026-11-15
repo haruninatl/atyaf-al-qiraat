@@ -132,4 +132,26 @@ const developmentVariantPreviewItems = <VariantExplorerItem>[
     sourceUrl: 'https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya285.html',
   ),
 
+  VariantExplorerItem(
+    id: 'preview-al-baqarah-2-184-miskin',
+    variantCode: 'PREVIEW-008',
+    surahNumber: 2,
+    ayahNumber: 184,
+    readingForms: [
+      'فِدْيَةُ طَعَامِ مَسَاكِينَ',
+      'فِدْيَةٌ طَعَامُ مَسَاكِينَ',
+      'فِدْيَةٌ طَعَامُ مِسْكِينٍ',
+    ],
+    hasMeaningInsights: true,
+    descriptionAr:
+        'اختلاف في إضافة الفدية إلى الطعام، وفي إفراد المسكين وجمعه، مع توجيهات نحوية ودلالية نقلها الطبري.',
+    descriptionEn:
+        'The readings differ in the grammatical construction of “fidya” and “food,” and in the singular or plural form of “needy person.” Al-Tabari preserves distinct explanations for the number forms.',
+    isDevelopmentPreview: true,
+    sourceCitation:
+        'محمد بن محمد ابن الجزري، النشر في القراءات العشر، ج٢، فرش سورة البقرة، الآية ١٨٤؛ محمد بن جرير الطبري، جامع البيان، تفسير البقرة، الآية ١٨٤.',
+    sourceUrl:
+        'https://ar.wikisource.org/wiki/النشر_في_القراءات_العشر/الجزء_الثاني',
+  ),
+
 ];
