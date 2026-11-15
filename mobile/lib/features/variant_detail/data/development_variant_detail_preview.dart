@@ -73,6 +73,22 @@ VariantDetail buildDevelopmentVariantDetailPreview(VariantExplorerItem item) {
         'Ibn al-Jazari identifies the route of al-Azraq from Warsh in the transmission section for Nafi‘.',
   );
 
+  const qalunRoute = ScholarlyReferenceDetail(
+    id: 'preview-reference-nashr-qalun-abu-nashit-99',
+    titleAr: 'النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ',
+    titleEn: 'Al-Nashr fi al-Qira’at al-‘Ashr',
+    authorAr: 'مُحَمَّدُ بْنُ مُحَمَّدِ ابْنُ الْجَزَرِيِّ',
+    volume: '١',
+    page: '٩٩',
+    citationDetail: 'باب أسانيد قراءة نافع من روايتي قالون وورش',
+    sourceLocator:
+        'https://www.islamweb.net/ar/library/content/70/23/قراءة-نافع',
+    quotationAr:
+        'أما قراءة نافع من روايتي قالون وورش عنه، رواية قالون طريق أبي نشيط عن قالون من طريق ابن بويان.',
+    quotationEn:
+        'In the section on Nafi‘, Ibn al-Jazari identifies Qalun as one of Nafi‘’s two transmitters and records the route of Abu Nashit through Ibn Buwyan.',
+  );
+
   const tabari = ScholarlyReferenceDetail(
     id: 'preview-reference-tabari-fatihah-4',
     titleAr: 'جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ',
@@ -123,6 +139,19 @@ VariantDetail buildDevelopmentVariantDetailPreview(VariantExplorerItem item) {
     references: [nashr],
   );
 
+  const qalunTransmissionClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-qalun-abu-nashit-route',
+    claimType: 'transmission_route',
+    subjectId: 'preview-association-nafi-qalun-abu-nashit',
+    subjectLabel: 'Transmission',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'قِرَاءَةُ نَافِعٍ مِنْ رِوَايَةِ قَالُونَ، مِنْ طَرِيقِ أَبِي نَشِيطٍ، مِنْ طَرِيقِ ابْنِ بُوَيَانَ.',
+    textEn:
+        'Ibn al-Jazari records Qalun under Nafi‘ and identifies the Abu Nashit route through Ibn Buwyan.',
+    references: [qalunRoute],
+  );
+
   const meaningInsight = MeaningInsightDetail(
     id: 'preview-insight-tabari-malik',
     type: 'tafsir_implication',
@@ -155,6 +184,15 @@ VariantDetail buildDevelopmentVariantDetailPreview(VariantExplorerItem item) {
             tariqNameAr: 'طَرِيقُ الْأَزْرَقِ',
             tariqNameEn: 'Tariq al-Azraq',
           ),
+          TransmissionDetail(
+            associationId: 'preview-association-nafi-qalun-abu-nashit',
+            qariNameAr: 'نَافِعٌ',
+            qariNameEn: 'Nafi‘',
+            riwayahNameAr: 'قَالُونٌ',
+            riwayahNameEn: 'Qalun',
+            tariqNameAr: 'طَرِيقُ أَبِي نَشِيطٍ',
+            tariqNameEn: 'Tariq Abi Nashit (through Ibn Buwyan)',
+          ),
         ],
       ),
       VariantReadingDetail(
@@ -166,7 +204,12 @@ VariantDetail buildDevelopmentVariantDetailPreview(VariantExplorerItem item) {
     ],
     insights: [meaningInsight],
     rules: const [],
-    claims: [readingClaim, transmissionClaim, meaningClaim],
+    claims: [
+      readingClaim,
+      transmissionClaim,
+      qalunTransmissionClaim,
+      meaningClaim,
+    ],
     isDevelopmentPreview: true,
     previewSourceCitation: item.sourceCitation,
     previewSourceUrl: item.sourceUrl,
