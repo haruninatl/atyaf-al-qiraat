@@ -80,6 +80,22 @@ void main() {
       "INSERT INTO claim_references (claim_id, reference_id, citation_detail) "
       "VALUES ('claim-rule', 'reference-nashr', 'vol. 1, p. 100')",
     );
+    await database.customStatement(
+      'INSERT INTO "references" '
+      "(id, title_ar, author_ar, created_at) "
+      "VALUES ('reference-tabari', 'جامع البيان', "
+      "'محمد بن جرير الطبري', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, variant_id, verification_status, created_at) "
+      "VALUES ('claim-tabari', 'tafsir_discussion', 'variant-1', "
+      "'unreviewed', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO claim_references (claim_id, reference_id, citation_detail) "
+      "VALUES ('claim-tabari', 'reference-tabari', 'تفسير الفاتحة، الآية ٤')",
+    );
 
     final items = await VariantExplorerRepository(database).loadItems();
 
@@ -96,6 +112,8 @@ void main() {
     expect(metadata, contains('ابْنُ الْجَزَرِيِّ'));
     expect(metadata, contains('دار الكتب العلمية'));
     expect(metadata, contains('vol. 1, p. 100'));
+    expect(metadata, contains('محمد بن جرير الطبري'));
+    expect(metadata, contains('جامع البيان'));
 
     // Search metadata is derived; original scholarly reading text is untouched.
     expect(items.single.readingForms, contains('مَالِكِ'));
