@@ -1209,9 +1209,9 @@ VariantDetail _buildAnNisaLamastumPreview(VariantExplorerItem item) {
     subjectLabel: 'Reading form',
     verificationStatus: 'unreviewed',
     textAr:
-        'قرأ حمزة والكسائي وخلف «لَمَسْتُمُ» بغير ألف، وقرأ الباقون «لَامَسْتُمُ» بالألف، كما نقل ابن الجزري.',
+        'قرأ الباقون «لَامَسْتُمُ» بالألف، كما نقل ابن الجزري.',
     textEn:
-        'Ibn al-Jazari records Hamzah, al-Kisa’i, and Khalaf with لَمَسْتُمُ without an alif; the remaining readers have لَامَسْتُمُ with the alif.',
+        'Ibn al-Jazari records the remaining readers with لَامَسْتُمُ, retaining the alif.',
     references: [nashr],
   );
 
