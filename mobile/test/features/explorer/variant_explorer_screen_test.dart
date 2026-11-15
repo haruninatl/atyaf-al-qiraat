@@ -599,8 +599,10 @@ void main() {
       'وَأَوْصَىٰ',
       'وَوَصَّىٰ',
     ]));
-    expect(find.textContaining('وَأَوْصَىٰ'), findsWidgets);
-    expect(find.textContaining('وَوَصَّىٰ'), findsWidgets);
+    expect(find.text('Variant Detail'), findsOneWidget);
+    expect(find.text('Reading forms'), findsOneWidget);
+    expect(find.textContaining('أَوْصَى'), findsWidgets);
+    expect(find.textContaining('وَصَّى'), findsWidgets);
 
     final detailScroll = find.byType(Scrollable).last;
     await tester.scrollUntilVisible(
