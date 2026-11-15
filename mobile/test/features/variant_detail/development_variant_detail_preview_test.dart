@@ -1,0 +1,127 @@
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:atyafalqiraat/features/explorer/data/development_variant_preview.dart';
+import 'package:atyafalqiraat/features/variant_detail/data/development_variant_detail_preview.dart';
+
+void main() {
+  group('development Variant Detail previews', () {
+    const expectedReadingForms = <String, List<String>>{
+      'preview-al-fatihah-1-4-malik': [
+        'مَلِكِ يَوْمِ الدِّينِ',
+        'مَالِكِ يَوْمِ الدِّينِ',
+      ],
+      'preview-al-fatihah-1-6-sirat': [
+        'الصِّرَاطَ الْمُسْتَقِيمَ',
+        'السِّرَاطَ الْمُسْتَقِيمَ',
+      ],
+      'preview-al-baqarah-2-259-nunshiru': [
+        'كَيْفَ نُنْشِرُهَا',
+        'كَيْفَ نُنْشِزُهَا',
+      ],
+      'preview-al-baqarah-2-222-yathurna': [
+        'حَتَّىٰ يَطْهُرْنَ',
+        'حَتَّىٰ يَطَّهَّرْنَ',
+      ],
+      'preview-al-imran-3-146-qatala': [
+        'قَاتَلَ مَعَهُ رِبِّيُّونَ كَثِيرٌ',
+        'قُتِلَ مَعَهُ رِبِّيُّونَ كَثِيرٌ',
+      ],
+      'preview-al-baqarah-2-125-ittakhidhu': [
+        'وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى',
+        'وَاتَّخَذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى',
+      ],
+      'preview-al-baqarah-2-285-kutub': [
+        'وَكُتُبِهِ',
+        'وَكِتَابِهِ',
+      ],
+      'preview-al-baqarah-2-184-miskin': [
+        'فِدْيَةُ طَعَامِ مَسَاكِينَ',
+        'فِدْيَةٌ طَعَامُ مَسَاكِينَ',
+        'فِدْيَةٌ طَعَامُ مِسْكِينٍ',
+      ],
+      'preview-al-baqarah-2-132-awsa': [
+        'وَأَوْصَىٰ',
+        'وَوَصَّىٰ',
+      ],
+    };
+
+    test('every Explorer preview has a matching, source-traceable Detail model', () {
+      expect(
+        developmentVariantPreviewItems.map((item) => item.id).toSet(),
+        expectedReadingForms.keys.toSet(),
+      );
+
+      for (final item in developmentVariantPreviewItems) {
+        final detail = buildDevelopmentVariantDetailPreview(item);
+
+        expect(detail.id, item.id, reason: item.id);
+        expect(detail.isDevelopmentPreview, isTrue, reason: item.id);
+        expect(detail.readings.map((reading) => reading.textAr),
+            containsAll(expectedReadingForms[item.id]!), reason: item.id);
+        expect(detail.readings, isNotEmpty, reason: item.id);
+        expect(detail.insights, isNotEmpty, reason: item.id);
+        expect(detail.claims, isNotEmpty, reason: item.id);
+      }
+    });
+
+    test('scholarly claims retain their evidence and provisional status', () {
+      for (final item in developmentVariantPreviewItems) {
+        final detail = buildDevelopmentVariantDetailPreview(item);
+
+        for (final claim in detail.claims) {
+          expect(
+            claim.verificationStatus,
+            'unreviewed',
+            reason: '${item.id}: ${claim.id}',
+          );
+          expect(
+            claim.references,
+            isNotEmpty,
+            reason: '${item.id}: ${claim.id} must retain its source',
+          );
+          for (final reference in claim.references) {
+            expect(reference.sourceLocator, isNotNull,
+                reason: '${item.id}: ${reference.id}');
+          }
+        }
+      }
+    });
+
+    test('Meaning Insight claims remain linked to their own insight subjects', () {
+      for (final item in developmentVariantPreviewItems) {
+        final detail = buildDevelopmentVariantDetailPreview(item);
+
+        for (final insight in detail.insights) {
+          expect(insight.interpretationStatus, 'unreviewed', reason: item.id);
+          expect(insight.claims, isNotEmpty, reason: item.id);
+
+          for (final claim in insight.claims) {
+            expect(claim.subjectLabel, 'Meaning Insight', reason: claim.id);
+            expect(claim.subjectId, insight.id, reason: claim.id);
+            expect(
+              detail.claims.any((detailClaim) => detailClaim.id == claim.id),
+              isTrue,
+              reason: '${item.id}: insight claim must also be in the full claim set',
+            );
+          }
+        }
+      }
+    });
+
+    test('phonetic and morphological observations are not mislabeled as tafsir implications', () {
+      final sirat = buildDevelopmentVariantDetailPreview(
+        developmentVariantPreviewItems.firstWhere(
+          (item) => item.id == 'preview-al-fatihah-1-6-sirat',
+        ),
+      );
+      final awsa = buildDevelopmentVariantDetailPreview(
+        developmentVariantPreviewItems.firstWhere(
+          (item) => item.id == 'preview-al-baqarah-2-132-awsa',
+        ),
+      );
+
+      expect(sirat.insights.single.type, 'linguistic_observation');
+      expect(awsa.insights.single.type, 'linguistic_observation');
+    });
+  });
+}
