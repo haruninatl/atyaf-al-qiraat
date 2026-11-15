@@ -517,7 +517,7 @@ void main() {
     );
     expect(find.textContaining('reading_attribution'), findsNWidgets(2));
     expect(find.textContaining('tafsir_discussion'), findsOneWidget);
-    expect(find.text('النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ'), findsOneWidget);
+    expect(find.text('النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ'), findsNWidgets(2));
     expect(find.text('جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ'), findsWidgets);
   });
 }
