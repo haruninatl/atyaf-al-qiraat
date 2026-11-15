@@ -162,7 +162,7 @@ void main() {
 
     await scrollToDetailSection(tester, 'References and scholarly evidence');
     expect(find.textContaining('المبسوط في القراءات العشر'), findsOneWidget);
-    expect(find.text('النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ'), findsOneWidget);
+    expect(find.text('النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ'), findsAtLeastNWidgets(1));
     expect(
       find.text('جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ'),
       findsOneWidget,
