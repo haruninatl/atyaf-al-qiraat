@@ -105,6 +105,7 @@ class _VariantExplorerScreenState
         item.descriptionEn ?? '',
         '${item.surahNumber}:${item.ayahNumber}',
         ...item.readingForms,
+        ...item.searchableMetadata,
       ].join(' ');
       return normalizeArabicForSearch(searchable).contains(normalizedQuery);
     }).toList();
