@@ -520,4 +520,56 @@ void main() {
     expect(find.text('النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ'), findsNWidgets(2));
     expect(find.text('جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ'), findsWidgets);
   });
+
+  testWidgets('preserves the grammatical and number variants in Al-Baqarah 2:184', (tester) async {
+    final item = developmentVariantPreviewItems.firstWhere(
+      (item) => item.id == 'preview-al-baqarah-2-184-miskin',
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          variantExplorerItemsProvider.overrideWith((ref) async => [item]),
+          variantDetailProvider.overrideWith(
+            (ref, variantId) async => buildDevelopmentVariantDetailPreview(item),
+          ),
+        ],
+        child: const MaterialApp(home: VariantExplorerScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('PREVIEW-008'), findsOneWidget);
+    await tester.tap(find.text('فِدْيَةُ طَعَامِ مَسَاكِينَ'));
+    await tester.pumpAndSettle();
+
+    final detail = buildDevelopmentVariantDetailPreview(item);
+    expect(detail.readings.map((reading) => reading.textAr), containsAll([
+      'فِدْيَةُ طَعَامِ مَسَاكِينَ',
+      'فِدْيَةٌ طَعَامُ مَسَاكِينَ',
+      'فِدْيَةٌ طَعَامُ مِسْكِينٍ',
+    ]));
+    expect(find.textContaining('مَسَاكِينَ'), findsWidgets);
+    expect(find.textContaining('مِسْكِينٍ'), findsWidgets);
+
+    final detailScroll = find.byType(Scrollable).last;
+    await tester.scrollUntilVisible(
+      find.text('Meaning Insights'),
+      350,
+      scrollable: detailScroll,
+    );
+    expect(find.text('tafsir_implication'), findsOneWidget);
+    expect(find.textContaining('Al-Tabari explains the singular'), findsOneWidget);
+    expect(find.textContaining('does not establish a different legal ruling'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('References and scholarly evidence'),
+      350,
+      scrollable: detailScroll,
+    );
+    expect(find.textContaining('reading_attribution'), findsNWidgets(3));
+    expect(find.textContaining('tafsir_discussion'), findsOneWidget);
+    expect(find.text('النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ'), findsNWidgets(3));
+    expect(find.text('جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ'), findsOneWidget);
+  });
+
 }
