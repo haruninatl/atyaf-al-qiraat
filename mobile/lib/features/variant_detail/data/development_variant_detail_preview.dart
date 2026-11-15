@@ -6,6 +6,9 @@ import 'variant_detail_repository.dart';
 /// These records exist only in memory for UI review. They are not part of an
 /// approved production dataset and are never written to the scholarly database.
 VariantDetail buildDevelopmentVariantDetailPreview(VariantExplorerItem item) {
+  if (item.id == 'preview-al-baqarah-2-132-awsa') {
+    return _buildAlBaqarahAwsaPreview(item);
+  }
   if (item.id == 'preview-al-baqarah-2-184-miskin') {
     return _buildAlBaqarahMiskinPreview(item);
   }
@@ -928,6 +931,120 @@ VariantDetail _buildAlBaqarahMiskinPreview(VariantExplorerItem item) {
     insights: [insight],
     rules: const [],
     claims: [idafaClaim, tanwinClaim, numberClaim, tafsirClaim],
+    isDevelopmentPreview: true,
+    previewSourceCitation: item.sourceCitation,
+    previewSourceUrl: item.sourceUrl,
+  );
+}
+
+
+VariantDetail _buildAlBaqarahAwsaPreview(VariantExplorerItem item) {
+  const nashr = ScholarlyReferenceDetail(
+    id: 'preview-reference-nashr-baqarah-132',
+    titleAr: 'النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ',
+    titleEn: 'Al-Nashr fi al-Qira’at al-‘Ashr',
+    authorAr: 'مُحَمَّدُ بْنُ مُحَمَّدِ ابْنُ الْجَزَرِيِّ',
+    volume: '٢',
+    page: '٢٢٣',
+    citationDetail: 'فرش سورة البقرة، الآية ١٣٢',
+    sourceLocator:
+        'https://www.islamweb.org/ar/library/content/70/229/ذكر-اختلافهم-في-سورة-البقرة',
+    quotationAr:
+        'قرأ المدنيان، وابن عامر «وَأَوْصَى» بهمزة مفتوحة صورتها ألفًا بين الواوين مع تخفيف الصاد، وقرأ الباقون بتشديد الصاد من غير همزة بين الواوين.',
+    quotationEn:
+        'Ibn al-Jazari attributes وَأَوْصَى, with hamzah and a light ṣād, to the two Medinan readers and Ibn ‘Amir. The remaining readers have وَوَصَّى, with a doubled ṣād and no hamzah.',
+  );
+
+  const baghawi = ScholarlyReferenceDetail(
+    id: 'preview-reference-baghawi-baqarah-132',
+    titleAr: 'مَعَالِمُ التَّنْزِيلِ',
+    titleEn: 'Ma‘alim al-Tanzil',
+    authorAr: 'الْحُسَيْنُ بْنُ مَسْعُودٍ الْبَغَوِيُّ',
+    citationDetail: 'تفسير سورة البقرة، الآية ١٣٢',
+    sourceLocator:
+        'https://quran.ksu.edu.sa/tafseer/baghawy/sura2-aya132.html',
+    quotationAr:
+        'قرأ أهل المدينة والشام: «وَأَوْصَى» بالألف، وقرأ الباقون: «وَوَصَّى» مشددًا، وهما لغتان مثل «أَنْزَلَ» و«نَزَّلَ».',
+    quotationEn:
+        'Al-Baghawi records the two forms and describes them as two linguistic forms, like أَنْزَلَ and نَزَّلَ.',
+  );
+
+  const awsaClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-baqarah-132-awsa',
+    claimType: 'reading_attribution',
+    subjectId: 'preview-reading-baqarah-132-awsa',
+    subjectLabel: 'Reading form',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'نسب ابن الجزري قراءة «وَأَوْصَى» إلى المدنيين وابن عامر، وذكر الهمزة وتخفيف الصاد.',
+    textEn:
+        'Ibn al-Jazari attributes وَأَوْصَى to the two Medinan readers and Ibn ‘Amir, describing its hamzah and light ṣād.',
+    references: [nashr],
+  );
+
+  const wassaaClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-baqarah-132-wassaa',
+    claimType: 'reading_attribution',
+    subjectId: 'preview-reading-baqarah-132-wassaa',
+    subjectLabel: 'Reading form',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'ذكر ابن الجزري أن باقي القراء يقرؤون «وَوَصَّى» بتشديد الصاد من غير همزة.',
+    textEn:
+        'Ibn al-Jazari records the remaining readers with وَوَصَّى, the doubled ṣād form without hamzah.',
+    references: [nashr],
+  );
+
+  const linguisticClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-baqarah-132-linguistic',
+    claimType: 'linguistic_analysis',
+    subjectId: 'preview-insight-baqarah-132-linguistic',
+    subjectLabel: 'Meaning Insight',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'وصف البغوي «أَوْصَى» و«وَصَّى» بأنهما لغتان، ومثّل لهما بـ«أَنْزَلَ» و«نَزَّلَ».',
+    textEn:
+        'Al-Baghawi describes أَوْصَى and وَصَّى as two linguistic forms and compares them with أَنْزَلَ and نَزَّلَ.',
+    references: [baghawi],
+  );
+
+  const insight = MeaningInsightDetail(
+    id: 'preview-insight-baqarah-132-linguistic',
+    type: 'linguistic_observation',
+    interpretationStatus: 'unreviewed',
+    explanationAr:
+        'يختلف الفعلان في البناء الصرفي: «أَوْصَى» على وزن أَفْعَلَ، و«وَصَّى» على وزن فَعَّلَ. ونقل البغوي أنهما لغتان في هذا الموضع، ومثّل لذلك بـ«أَنْزَلَ» و«نَزَّلَ». لذلك لا تُنشئ هذه الملاحظة وحدها دعوى بوجود فرق دلالي مستقل بين القراءتين؛ بل تحفظ اختلاف الصيغة مع تفسير البغوي له.',
+    explanationEn:
+        'The verbs differ morphologically: أَوْصَى is Form IV (أَفْعَلَ), while وَصَّى is Form II (فَعَّلَ). Al-Baghawi describes them here as two linguistic forms and compares them with أَنْزَلَ and نَزَّلَ. This source supports recording the morphological contrast, but not asserting a separate semantic implication between the readings.',
+    claims: [linguisticClaim],
+  );
+
+  return VariantDetail(
+    id: item.id,
+    variantCode: item.variantCode,
+    surahNumber: item.surahNumber,
+    ayahNumber: item.ayahNumber,
+    ayahTextAr:
+        'وَوَصَّىٰ بِهَا إِبْرَاهِيمُ بَنِيهِ وَيَعْقُوبُ يَا بَنِيَّ إِنَّ اللَّهَ اصْطَفَىٰ لَكُمُ الدِّينَ فَلَا تَمُوتُنَّ إِلَّا وَأَنْتُمْ مُسْلِمُونَ',
+    descriptionAr: item.descriptionAr,
+    descriptionEn: item.descriptionEn,
+    readings: const [
+      VariantReadingDetail(
+        id: 'preview-reading-baqarah-132-awsa',
+        textAr: 'وَأَوْصَىٰ',
+        description: 'Form IV: hamzah between the two wāws, with a light ṣād.',
+        transmissions: [],
+      ),
+      VariantReadingDetail(
+        id: 'preview-reading-baqarah-132-wassaa',
+        textAr: 'وَوَصَّىٰ',
+        description: 'Form II: doubled ṣād, without the intervening hamzah.',
+        transmissions: [],
+      ),
+    ],
+    insights: [insight],
+    rules: const [],
+    claims: [awsaClaim, wassaaClaim, linguisticClaim],
     isDevelopmentPreview: true,
     previewSourceCitation: item.sourceCitation,
     previewSourceUrl: item.sourceUrl,
