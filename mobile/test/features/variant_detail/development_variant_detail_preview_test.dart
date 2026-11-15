@@ -172,6 +172,43 @@ void main() {
           containsAll(['فَتَبَيَّنُوا', 'فَتَثَبَّتُوا']));
     });
 
+    test('Al-Fatihah 1:4 traces both Nafi transmissions to their cited routes', () {
+      final item = developmentVariantPreviewItems.firstWhere(
+        (candidate) => candidate.id == 'preview-al-fatihah-1-4-malik',
+      );
+      final detail = buildDevelopmentVariantDetailPreview(item);
+      final malikReading = detail.readings.firstWhere(
+        (reading) => reading.id == 'preview-reading-malik',
+      );
+
+      expect(
+        malikReading.transmissions.map((route) => route.riwayahNameEn),
+        containsAll(['Warsh', 'Qalun']),
+      );
+      expect(
+        malikReading.transmissions.map((route) => route.tariqNameEn),
+        containsAll([
+          'Tariq al-Azraq',
+          'Tariq Abi Nashit (through Ibn Buwyan)',
+        ]),
+      );
+
+      final qalunClaim = detail.claims.firstWhere(
+        (claim) => claim.id == 'preview-claim-qalun-abu-nashit-route',
+      );
+      expect(qalunClaim.claimType, 'transmission_route');
+      expect(
+        qalunClaim.subjectId,
+        'preview-association-nafi-qalun-abu-nashit',
+      );
+      expect(qalunClaim.references.single.page, '٩٩');
+      expect(
+        qalunClaim.references.single.sourceLocator,
+        contains('/content/70/23/'),
+      );
+      expect(qalunClaim.verificationStatus, 'unreviewed');
+    });
+
     test('Al-Baqarah 2:9 distinguishes al-Tabari’s preference from canonical attribution', () {
       final item = developmentVariantPreviewItems.firstWhere(
         (candidate) => candidate.id == 'preview-al-baqarah-2-9-yakhdaun',
