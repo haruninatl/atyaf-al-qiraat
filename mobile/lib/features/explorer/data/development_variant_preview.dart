@@ -211,4 +211,25 @@ const developmentVariantPreviewItems = <VariantExplorerItem>[
     sourceUrl:
         'https://www.jamharah.net/showthread.php?t=27555',
   ),
+
+  VariantExplorerItem(
+    id: 'preview-al-baqarah-2-9-yakhdaun',
+    variantCode: 'PREVIEW-012',
+    surahNumber: 2,
+    ayahNumber: 9,
+    readingForms: [
+      'وَمَا يَخْدَعُونَ إِلَّا أَنْفُسَهُمْ',
+      'وَمَا يُخَادِعُونَ إِلَّا أَنْفُسَهُمْ',
+    ],
+    hasMeaningInsights: true,
+    descriptionAr:
+        'اختلاف صرفي بين الفعل الثلاثي «يَخْدَعُونَ» وصيغة المفاعلة «يُخَادِعُونَ»، مع نقل توجيه الطبري وترجيحه التفسيري دون تعميمه على حكم القراءات.',
+    descriptionEn:
+        'A Form I / Form III morphological contrast. Al-Tabari argues for the Form I reading in his tafsir; that is his exegetical preference, not a judgment against the canonical status of the other reading.',
+    isDevelopmentPreview: true,
+    sourceCitation:
+        'محمد بن محمد ابن الجزري، النشر في القراءات العشر، ج٢، ص ٢٠٧؛ محمد بن جرير الطبري، جامع البيان، تفسير البقرة، الآية ٩.',
+    sourceUrl:
+        'https://najafdesertlibrary.com/book/النشر-في-القراءات-العشر/v/2/p/207',
+  ),
 ];
