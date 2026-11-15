@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../data/quran/surah_names.dart';
 import '../data/variant_detail_repository.dart';
 
 class VariantDetailScreen extends ConsumerWidget {
@@ -114,6 +115,17 @@ class _IdentitySection extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            Directionality(
+              textDirection: TextDirection.rtl,
+              child: Text(
+                'سورة ${arabicSurahNameForNumber(detail.surahNumber) ?? detail.surahNumber}',
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      color: AtyafColors.textPrimary,
+                      fontWeight: FontWeight.w600,
+                    ),
+              ),
+            ),
+            const SizedBox(height: 12),
             if (detail.ayahTextAr.isNotEmpty)
               Container(
                 width: double.infinity,
