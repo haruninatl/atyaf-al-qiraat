@@ -6,6 +6,9 @@ import 'variant_detail_repository.dart';
 /// These records exist only in memory for UI review. They are not part of an
 /// approved production dataset and are never written to the scholarly database.
 VariantDetail buildDevelopmentVariantDetailPreview(VariantExplorerItem item) {
+  if (item.id == 'preview-an-nisa-4-94-fatabayyanu') {
+    return _buildAnNisaFatabayyanuPreview(item);
+  }
   if (item.id == 'preview-al-baqarah-2-132-awsa') {
     return _buildAlBaqarahAwsaPreview(item);
   }
@@ -1051,3 +1054,117 @@ VariantDetail _buildAlBaqarahAwsaPreview(VariantExplorerItem item) {
   );
 }
 
+
+
+VariantDetail _buildAnNisaFatabayyanuPreview(VariantExplorerItem item) {
+  const nashr = ScholarlyReferenceDetail(
+    id: 'preview-reference-nashr-an-nisa-94',
+    titleAr: 'النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ',
+    titleEn: 'Al-Nashr fi al-Qira’at al-‘Ashr',
+    authorAr: 'مُحَمَّدُ بْنُ مُحَمَّدِ ابْنُ الْجَزَرِيِّ',
+    volume: '٢',
+    citationDetail: 'فرش سورة النساء، الآية ٩٤',
+    sourceLocator:
+        'https://gcp.islamweb.net/ar/library/content/70/233/سورة-النساء',
+    quotationAr:
+        'قرأ حمزة والكسائي وخلف في الثلاثة «فَتَثَبَّتُوا» من التثبّت، وقرأ الباقون في الثلاثة من التبيّن.',
+    quotationEn:
+        'Ibn al-Jazari attributes فَتَثَبَّتُوا at all three locations to Hamzah, al-Kisa’i, and Khalaf; the remaining readers have the form from التبيّن.',
+  );
+
+  const tabari = ScholarlyReferenceDetail(
+    id: 'preview-reference-tabari-an-nisa-94',
+    titleAr: 'جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ',
+    titleEn: 'Jami‘ al-Bayan ‘an Ta’wil Ay al-Qur’an',
+    authorAr: 'مُحَمَّدُ بْنُ جَرِيرٍ الطَّبَرِيُّ',
+    citationDetail: 'تفسير سورة النساء، الآية ٩٤',
+    sourceLocator: 'https://quran.ksu.edu.sa/tafseer/tabary/sura4-aya94.html',
+    quotationAr:
+        'بمعنى التثبّت، الذي هو خلاف العجلة. وقال: «بمعنى واحد، وإن اختلفت بهما الألفاظ».',
+    quotationEn:
+        'Al-Tabari glosses تثبّت as the opposite of haste, then explicitly states that the two readings convey one meaning despite their different wording.',
+  );
+
+  const tabayyunClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-an-nisa-94-tabayyanu',
+    claimType: 'reading_attribution',
+    subjectId: 'preview-reading-an-nisa-94-tabayyanu',
+    subjectLabel: 'Reading form',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'قرأ الباقون «فَتَبَيَّنُوا» من التبيّن في المواضع الثلاثة، كما نقل ابن الجزري.',
+    textEn:
+        'Ibn al-Jazari records the remaining readers with فَتَبَيَّنُوا, from التبيّن, at all three locations.',
+    references: [nashr],
+  );
+
+  const tathabbutClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-an-nisa-94-tathabbutu',
+    claimType: 'reading_attribution',
+    subjectId: 'preview-reading-an-nisa-94-tathabbutu',
+    subjectLabel: 'Reading form',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'قرأ حمزة والكسائي وخلف «فَتَثَبَّتُوا» من التثبّت في المواضع الثلاثة، كما نقل ابن الجزري.',
+    textEn:
+        'Ibn al-Jazari attributes فَتَثَبَّتُوا, from التثبّت, at all three locations to Hamzah, al-Kisa’i, and Khalaf.',
+    references: [nashr],
+  );
+
+  const tafsirClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-an-nisa-94-tafsir',
+    claimType: 'tafsir_discussion',
+    subjectId: 'preview-insight-an-nisa-94',
+    subjectLabel: 'Meaning Insight',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'بيّن الطبري معنى التبيّن بالتأني والنظر والكشف حتى يتضح، ومعنى التثبّت بأنه خلاف العجلة، ثم صرّح بأن القراءتين بمعنى واحد.',
+    textEn:
+        'Al-Tabari explains التبيّن as deliberation, examination, and uncovering until the matter becomes clear; he explains التثبّت as the opposite of haste, then states that the two readings have one meaning.',
+    references: [tabari],
+  );
+
+  const insight = MeaningInsightDetail(
+    id: 'preview-insight-an-nisa-94',
+    type: 'linguistic_observation',
+    interpretationStatus: 'unreviewed',
+    explanationAr:
+        'يفسّر الطبري «فَتَبَيَّنُوا» بالتأنّي والنظر والكشف حتى يتضح الأمر، ويفسّر «فَتَثَبَّتُوا» بالتثبّت الذي هو خلاف العجلة. ثم يصرّح بأن القراءتين «بمعنى واحد، وإن اختلفت بهما الألفاظ»، ويعلّل ذلك بأن المتثبّت متبيّن والمتبيّن متثبّت. فهذا مثال على اختلاف اللفظ والتصوير اللغوي مع تقارب المعنى، لا على نتيجتين تفسيريّتين متعارضتين أو معنيين مستقلّين بالضرورة.',
+    explanationEn:
+        'Al-Tabari explains فَتَبَيَّنُوا through deliberation, examination, and uncovering until the matter is clear. He explains فَتَثَبَّتُوا as exercising restraint rather than haste. He then explicitly says the two readings have “one meaning, though their wording differs”: the person who proceeds carefully is thereby ascertaining, and the one who ascertains is proceeding carefully. This is a documented example of lexical and expressive variation with convergent meaning—not two conflicting tafsir outcomes or necessarily two independent meanings.',
+    claims: [tafsirClaim],
+  );
+
+  return VariantDetail(
+    id: item.id,
+    variantCode: item.variantCode,
+    surahNumber: item.surahNumber,
+    ayahNumber: item.ayahNumber,
+    ayahTextAr:
+        'يَا أَيُّهَا الَّذِينَ آمَنُوا إِذَا ضَرَبْتُمْ فِي سَبِيلِ اللَّهِ فَتَبَيَّنُوا وَلَا تَقُولُوا لِمَنْ أَلْقَىٰ إِلَيْكُمُ السَّلَامَ لَسْتَ مُؤْمِنًا تَبْتَغُونَ عَرَضَ الْحَيَاةِ الدُّنْيَا فَعِنْدَ اللَّهِ مَغَانِمُ كَثِيرَةٌ كَذَٰلِكَ كُنْتُمْ مِنْ قَبْلُ فَمَنَّ اللَّهُ عَلَيْكُمْ فَتَبَيَّنُوا إِنَّ اللَّهَ كَانَ بِمَا تَعْمَلُونَ خَبِيرًا',
+    descriptionAr: item.descriptionAr,
+    descriptionEn: item.descriptionEn,
+    readings: const [
+      VariantReadingDetail(
+        id: 'preview-reading-an-nisa-94-tabayyanu',
+        textAr: 'فَتَبَيَّنُوا',
+        description:
+            'From التبيّن: to ascertain through deliberation, examination, and clarification.',
+        transmissions: [],
+      ),
+      VariantReadingDetail(
+        id: 'preview-reading-an-nisa-94-tathabbutu',
+        textAr: 'فَتَثَبَّتُوا',
+        description:
+            'From التثبّت: to proceed carefully and avoid haste.',
+        transmissions: [],
+      ),
+    ],
+    insights: [insight],
+    rules: const [],
+    claims: [tabayyunClaim, tathabbutClaim, tafsirClaim],
+    isDevelopmentPreview: true,
+    previewSourceCitation: item.sourceCitation,
+    previewSourceUrl: item.sourceUrl,
+  );
+}
