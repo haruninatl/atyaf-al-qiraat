@@ -6,7 +6,7 @@ import 'variant_detail_repository.dart';
 /// These records exist only in memory for UI review. They are not part of an
 /// approved production dataset and are never written to the scholarly database.
 VariantDetail buildDevelopmentVariantDetailPreview(VariantExplorerItem item) {
-  if (item.id == 'preview-al-baqarah-2-222-yathurna') {
+  if (item.id == 'preview-al-baqarah-2-125-ittakhidhu') {\n    return _buildAlBaqarahIttakhidhuPreview(item);\n  }\n  if (item.id == 'preview-al-baqarah-2-222-yathurna') {
     return _buildAlBaqarahYathurnaPreview(item);
   }
   if (item.id == 'preview-al-baqarah-2-259-nunshiru') {
@@ -570,6 +570,106 @@ VariantDetail _buildAlImranQatalaPreview(VariantExplorerItem item) {
     insights: [insight],
     rules: const [],
     claims: [activeReadingClaim, passiveReadingClaim, tafsirClaim],
+    isDevelopmentPreview: true,
+    previewSourceCitation: item.sourceCitation,
+    previewSourceUrl: item.sourceUrl,
+  );
+}
+
+
+VariantDetail _buildAlBaqarahIttakhidhuPreview(VariantExplorerItem item) {
+  const tabari = ScholarlyReferenceDetail(
+    id: 'preview-reference-tabari-baqarah-125',
+    titleAr: 'جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ',
+    titleEn: 'Jami‘ al-Bayan ‘an Ta’wil Ay al-Qur’an',
+    authorAr: 'مُحَمَّدُ بْنُ جَرِيرٍ الطَّبَرِيُّ',
+    citationDetail:
+        'تفسير سورة البقرة، الآية ١٢٥، القول في تأويل قوله: {واتخذوا من مقام إبراهيم مصلى}',
+    sourceLocator:
+        'https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya125.html',
+    quotationAr:
+        'فقرأه بعضهم: «واتخذوا من مقام إبراهيم مصلى» بكسر الخاء، على وجه الأمر باتخاذه مصلى.\n'
+        'وقرأه بعض قرأة أهل المدينة والشام: (واتخذوا) بفتح الخاء على وجه الخبر.',
+    quotationEn:
+        'Al-Tabari records the kasrah form as an imperative, and the fatḥah form as an indicative statement read by some readers of Madinah and Syria.',
+  );
+
+  const imperativeClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-baqarah-125-imperative',
+    claimType: 'reading_attribution',
+    subjectId: 'preview-reading-baqarah-125-imperative',
+    subjectLabel: 'Reading form',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'ذكر الطبري قراءة «وَاتَّخِذُوا» بكسر الخاء على وجه الأمر، ونسبها إلى عامة قراء الكوفة والبصرة وعامة قراء مكة وبعض قراء المدينة.',
+    textEn:
+        'Al-Tabari records وَاتَّخِذُوا with kasrah as an imperative, attributing it to the generality of readers of Kufa and Basra, the generality of readers of Makkah, and some readers of Madinah.',
+    references: [tabari],
+  );
+
+  const indicativeClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-baqarah-125-indicative',
+    claimType: 'reading_attribution',
+    subjectId: 'preview-reading-baqarah-125-indicative',
+    subjectLabel: 'Reading form',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'ذكر الطبري قراءة «وَاتَّخَذُوا» بفتح الخاء على وجه الخبر، ونسبها إلى بعض قراء المدينة والشام.',
+    textEn:
+        'Al-Tabari records وَاتَّخَذُوا with fatḥah as an indicative form, attributing it to some readers of Madinah and Syria.',
+    references: [tabari],
+  );
+
+  const tafsirClaim = ScholarlyClaimDetail(
+    id: 'preview-claim-baqarah-125-syntax',
+    claimType: 'tafsir_discussion',
+    subjectId: 'preview-insight-baqarah-125',
+    subjectLabel: 'Meaning Insight',
+    verificationStatus: 'unreviewed',
+    textAr:
+        'ذكر الطبري اختلاف النحويين في توجيه قراءة الخبر: أتعطف على جعل البيت مثابة، أم على معنى آخر مقدر في السياق؟',
+    textEn:
+        'Al-Tabari preserves differing grammatical explanations for the indicative reading: whether it is coordinated with the statement that God made the House a place of return, or connected to another understood clause in the context.',
+    references: [tabari],
+  );
+
+  const insight = MeaningInsightDetail(
+    id: 'preview-insight-baqarah-125',
+    type: 'tafsir_implication',
+    interpretationStatus: 'unreviewed',
+    explanationAr:
+        'تُصاغ قراءة «وَاتَّخِذُوا» بكسر الخاء على أنها أمر باتخاذ مقام إبراهيم مصلّى. وأما قراءة «وَاتَّخَذُوا» بفتح الخاء فهي خبر، وقد حفظ الطبري اختلاف النحويين في وجه عطفها واتصالها بما قبلها. فالفرق هنا صرفي ونحوي: أمرٌ في الأولى وخبرٌ في الثانية، مع اختلاف في توجيه التركيب. ويرجّح الطبري قراءة الأمر في تفسيره مستندًا إلى الأخبار التي ساقها؛ وهذا ترجيحه التفسيري، لا نفيٌ لثبوت القراءة الأخرى.',
+    explanationEn:
+        'With kasrah, وَاتَّخِذُوا is an imperative: take the Station of Ibrahim as a place of prayer. With fatḥah, وَاتَّخَذُوا is indicative: they took it as a place of prayer. Al-Tabari preserves different grammatical explanations for how this indicative clause connects to the surrounding context. The contrast is morphological and syntactic—command versus report—with differing analyses of the sentence structure. Al-Tabari prefers the imperative reading in his tafsir, based on the reports he cites; this is his exegetical judgment, not a denial of the other reading.',
+    claims: [tafsirClaim],
+  );
+
+  return VariantDetail(
+    id: item.id,
+    variantCode: item.variantCode,
+    surahNumber: item.surahNumber,
+    ayahNumber: item.ayahNumber,
+    ayahTextAr:
+        'وَإِذْ جَعَلْنَا الْبَيْتَ مَثَابَةً لِلنَّاسِ وَأَمْنًا وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى',
+    descriptionAr: item.descriptionAr,
+    descriptionEn: item.descriptionEn,
+    readings: const [
+      VariantReadingDetail(
+        id: 'preview-reading-baqarah-125-imperative',
+        textAr: 'وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى',
+        description: 'Kasrah on the khāʾ: imperative form.',
+        transmissions: [],
+      ),
+      VariantReadingDetail(
+        id: 'preview-reading-baqarah-125-indicative',
+        textAr: 'وَاتَّخَذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى',
+        description: 'Fatḥah on the khāʾ: indicative form.',
+        transmissions: [],
+      ),
+    ],
+    insights: [insight],
+    rules: const [],
+    claims: [imperativeClaim, indicativeClaim, tafsirClaim],
     isDevelopmentPreview: true,
     previewSourceCitation: item.sourceCitation,
     previewSourceUrl: item.sourceUrl,
