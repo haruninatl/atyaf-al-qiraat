@@ -600,11 +600,17 @@ void main() {
       'وَوَصَّىٰ',
     ]));
     expect(find.text('Variant Detail'), findsOneWidget);
+
+    final detailScroll = find.byType(Scrollable).last;
+    await tester.scrollUntilVisible(
+      find.text('Reading forms'),
+      350,
+      scrollable: detailScroll,
+    );
     expect(find.text('Reading forms'), findsOneWidget);
     expect(find.textContaining('أَوْصَى'), findsWidgets);
     expect(find.textContaining('وَصَّى'), findsWidgets);
 
-    final detailScroll = find.byType(Scrollable).last;
     await tester.scrollUntilVisible(
       find.text('Meaning Insights'),
       350,
