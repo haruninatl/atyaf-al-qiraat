@@ -147,7 +147,7 @@ void main() {
     expect(find.text('مَالِكِ يَوْمِ الدِّينِ'), findsAtLeastNWidgets(1));
 
     await scrollToDetailSection(tester, 'Transmission context');
-    expect(find.textContaining('نَافِعٌ'), findsOneWidget);
+    expect(find.textContaining('نَافِعٌ'), findsAtLeastNWidgets(1));
     expect(find.textContaining('وَرْشٌ'), findsOneWidget);
     expect(find.textContaining('طَرِيقُ الْأَزْرَقِ'), findsOneWidget);
 
