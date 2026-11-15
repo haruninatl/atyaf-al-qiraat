@@ -181,7 +181,7 @@ void main() {
       expect(detail.insights.single.type, 'tafsir_implication');
       expect(detail.insights.single.interpretationStatus, 'unreviewed');
       expect(detail.insights.single.explanationEn,
-          contains('Al-Tabari prefers'));
+          contains('prefers the Form I reading'));
       expect(detail.insights.single.explanationEn,
           contains('not a consensus'));
       expect(detail.claims.map((claim) => claim.claimType),
