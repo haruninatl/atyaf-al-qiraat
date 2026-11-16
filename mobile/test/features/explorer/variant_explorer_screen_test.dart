@@ -935,4 +935,32 @@ void main() {
     }
   });
 
+
+  testWidgets('exposes Variant Detail section titles as screen-reader headings',
+      (tester) async {
+    final semanticsHandle = tester.ensureSemantics();
+    addTearDown(semanticsHandle.dispose);
+
+    final item = developmentVariantPreviewItems.firstWhere(
+      (item) => item.id == 'preview-al-fatihah-1-4-malik',
+    );
+    await pumpExplorer(
+      tester,
+      items: [item],
+      detailLoader: (_) async => buildDevelopmentVariantDetailPreview(item),
+    );
+
+    await openDetail(tester, item);
+
+    final readingFormsHeading = tester.getSemantics(
+      find.text('Reading forms').last,
+    );
+    final transmissionHeading = tester.getSemantics(
+      find.text('Transmission context'),
+    );
+
+    expect(readingFormsHeading.hasFlag(SemanticsFlag.isHeader), isTrue);
+    expect(transmissionHeading.hasFlag(SemanticsFlag.isHeader), isTrue);
+  });
+
 }
