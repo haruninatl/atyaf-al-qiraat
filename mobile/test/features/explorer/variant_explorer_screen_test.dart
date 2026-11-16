@@ -166,6 +166,29 @@ void main() {
     );
   });
 
+  testWidgets('exposes the Variant search label to screen readers', (tester) async {
+    final semanticsHandle = tester.ensureSemantics();
+    try {
+      await pumpExplorer(
+        tester,
+        items: const [
+          VariantExplorerItem(
+            id: 'search-semantics-variant',
+            variantCode: 'V-SEARCH-SEMANTICS',
+            surahNumber: 1,
+            ayahNumber: 4,
+            readingForms: ['مَالِكِ'],
+            hasMeaningInsights: false,
+          ),
+        ],
+      );
+
+      expect(find.bySemanticsLabel('Search Variants'), findsOneWidget);
+    } finally {
+      semanticsHandle.dispose();
+    }
+  });
+
   testWidgets('search narrows results without changing source records', (tester) async {
     await pumpExplorer(
       tester,
