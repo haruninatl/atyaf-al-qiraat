@@ -87,6 +87,7 @@ class VariantExplorerRepository {
     if (variantRows.isEmpty) return const [];
 
     final variants = variantRows.map((row) => row.readTable(_database.variants)).toList();
+    final variantIds = variants.map((variant) => variant.id).toList();
     final ayahsByVariantId = {
       for (final row in variantRows)
         row.readTable(_database.variants).id: row.readTable(_database.ayahs),
