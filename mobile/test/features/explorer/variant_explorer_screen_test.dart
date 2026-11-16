@@ -143,6 +143,47 @@ void main() {
     expect(find.text('V-WITHOUT-TRANSMISSION'), findsOneWidget);
   });
 
+  testWidgets('exposes the transmission filter selected state to screen readers', (tester) async {
+    final semanticsHandle = tester.ensureSemantics();
+    try {
+      await pumpExplorer(
+        tester,
+        items: const [
+          VariantExplorerItem(
+            id: 'with-transmission',
+            variantCode: 'V-SEMANTICS-TRANSMISSION',
+            surahNumber: 1,
+            ayahNumber: 4,
+            readingForms: ['مَالِكِ'],
+            hasMeaningInsights: false,
+            hasTransmissionInfo: true,
+          ),
+          VariantExplorerItem(
+            id: 'without-transmission',
+            variantCode: 'V-SEMANTICS-NO-TRANSMISSION',
+            surahNumber: 2,
+            ayahNumber: 3,
+            readingForms: ['يَعْلَمُونَ'],
+            hasMeaningInsights: false,
+          ),
+        ],
+      );
+
+      final filter = find.bySemanticsLabel('Recorded transmission information');
+      expect(filter, findsOneWidget);
+      expect(tester.getSemantics(filter).flagsCollection.isSelected, isFalse);
+
+      await tester.tap(find.text('Recorded transmission information'));
+      await tester.pumpAndSettle();
+
+      expect(tester.getSemantics(filter).flagsCollection.isSelected, isTrue);
+      expect(find.text('V-SEMANTICS-TRANSMISSION'), findsOneWidget);
+      expect(find.text('V-SEMANTICS-NO-TRANSMISSION'), findsNothing);
+    } finally {
+      semanticsHandle.dispose();
+    }
+  });
+
   testWidgets('provides a persistent label for the Variant search field', (tester) async {
     await pumpExplorer(
       tester,
