@@ -269,9 +269,12 @@ int _exactSearchMatchRank(
   final surahName = arabicSurahNameForNumber(item.surahNumber) ?? '';
   final exactVariantCode =
       normalizeArabicForSearch(item.variantCode) == normalizedQuery;
+  final normalizedSurahName = normalizeArabicForSearch(surahName);
   final exactLocation = normalizedQuery == '${item.surahNumber}:${item.ayahNumber}' ||
-      normalizedQuery == normalizeArabicForSearch(surahName) ||
-      normalizedQuery == normalizeArabicForSearch('سورة $surahName');
+      normalizedQuery == normalizedSurahName ||
+      normalizedQuery == normalizeArabicForSearch('سورة $surahName') ||
+      normalizedQuery == '$normalizedSurahName ${item.ayahNumber}' ||
+      normalizedQuery == 'سورة $normalizedSurahName ${item.ayahNumber}';
   final exactReadingForm = item.readingForms.any(
     (form) => normalizeArabicForSearch(form) == normalizedQuery,
   );
