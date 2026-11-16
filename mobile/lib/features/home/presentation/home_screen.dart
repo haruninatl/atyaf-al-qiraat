@@ -26,7 +26,7 @@ class HomeScreen extends StatelessWidget {
                       const _Introduction(),
                       const SizedBox(height: 26),
                       _SearchEntry(
-                        onTap: () => Navigator.of(context).pushNamed('/variants'),
+                        onTap: () => Navigator.of(context).pushNamed('/search'),
                       ),
                       const SizedBox(height: 14),
                       AtyafPrimaryButton(
