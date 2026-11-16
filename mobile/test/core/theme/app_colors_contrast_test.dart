@@ -89,6 +89,14 @@ void main() {
             (AtyafColors.textMuted, AtyafColors.backgroundSecondary),
         'Reference text on reference panel':
             (AtyafColors.referencePrimary, AtyafColors.referenceSurface),
+        'Filled button text on primary button':
+            (Colors.white, AtyafColors.accentPrimary),
+        'Filled button text on pressed primary button':
+            (Colors.white, AtyafColors.accentHover),
+        'Outlined button text on elevated surface':
+            (AtyafColors.accentPrimary, AtyafColors.backgroundElevated),
+        'Input hint on filled input surface':
+            (AtyafColors.textMuted, AtyafColors.backgroundElevated),
       };
 
       for (final entry in pairs.entries) {
