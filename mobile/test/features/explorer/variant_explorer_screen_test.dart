@@ -532,4 +532,114 @@ void main() {
     );
   });
 
+
+  testWidgets('combines search, Surah, Meaning Insight, and transmission filters',
+      (tester) async {
+    await pumpExplorer(
+      tester,
+      items: const [
+        VariantExplorerItem(
+          id: 'matching',
+          variantCode: 'V-MATCH',
+          surahNumber: 1,
+          ayahNumber: 4,
+          readingForms: ['مَالِكِ'],
+          hasMeaningInsights: true,
+          hasTransmissionInfo: true,
+        ),
+        VariantExplorerItem(
+          id: 'no-meaning',
+          variantCode: 'V-NO-MEANING',
+          surahNumber: 1,
+          ayahNumber: 5,
+          readingForms: ['مَالِكِيَّةٌ'],
+          hasMeaningInsights: false,
+          hasTransmissionInfo: true,
+        ),
+        VariantExplorerItem(
+          id: 'no-transmission',
+          variantCode: 'V-NO-TRANSMISSION',
+          surahNumber: 2,
+          ayahNumber: 3,
+          readingForms: ['مَالِكٌ'],
+          hasMeaningInsights: true,
+          hasTransmissionInfo: false,
+        ),
+      ],
+    );
+
+    await tester.tap(find.text('All'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Surah 1').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Documented Meaning Insights'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Recorded transmission information'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'مالك');
+    await tester.pumpAndSettle();
+
+    expect(find.text('V-MATCH'), findsOneWidget);
+    expect(find.text('V-NO-MEANING'), findsNothing);
+    expect(find.text('V-NO-TRANSMISSION'), findsNothing);
+  });
+
+  testWidgets('clear search and filters restores the complete result set',
+      (tester) async {
+    await pumpExplorer(
+      tester,
+      items: const [
+        VariantExplorerItem(
+          id: 'first',
+          variantCode: 'V-001',
+          surahNumber: 1,
+          ayahNumber: 4,
+          readingForms: ['مَالِكِ'],
+          hasMeaningInsights: true,
+          hasTransmissionInfo: true,
+        ),
+        VariantExplorerItem(
+          id: 'second',
+          variantCode: 'V-002',
+          surahNumber: 1,
+          ayahNumber: 5,
+          readingForms: ['مَلِكِ'],
+          hasMeaningInsights: false,
+          hasTransmissionInfo: true,
+        ),
+        VariantExplorerItem(
+          id: 'third',
+          variantCode: 'V-003',
+          surahNumber: 2,
+          ayahNumber: 3,
+          readingForms: ['يَعْلَمُونَ'],
+          hasMeaningInsights: true,
+          hasTransmissionInfo: false,
+        ),
+      ],
+    );
+
+    await tester.tap(find.text('All'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Surah 1').last);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Documented Meaning Insights'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Recorded transmission information'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'لا يوجد تطابق');
+    await tester.pumpAndSettle();
+
+    expect(find.text('No Variants match these filters.'), findsOneWidget);
+    await tester.tap(find.text('Clear search and filters'));
+    await tester.pumpAndSettle();
+
+    expect(tester.widget<TextField>(find.byType(TextField)).controller!.text,
+        isEmpty);
+    expect(find.text('V-001'), findsOneWidget);
+    expect(find.text('V-002'), findsOneWidget);
+    expect(find.text('V-003'), findsOneWidget);
+    expect(find.text('No Variants match these filters.'), findsNothing);
+  });
+
 }
