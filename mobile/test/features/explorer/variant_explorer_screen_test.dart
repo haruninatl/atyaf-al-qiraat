@@ -190,6 +190,39 @@ void main() {
     }
   });
 
+  testWidgets('exposes sort and Surah filter labels to screen readers',
+      (tester) async {
+    final semanticsHandle = tester.ensureSemantics();
+    try {
+      await pumpExplorer(
+        tester,
+        items: const [
+          VariantExplorerItem(
+            id: 'sort-surah-one',
+            variantCode: 'V-SORT-SURAH-1',
+            surahNumber: 1,
+            ayahNumber: 4,
+            readingForms: ['مَالِكِ'],
+            hasMeaningInsights: false,
+          ),
+          VariantExplorerItem(
+            id: 'sort-surah-two',
+            variantCode: 'V-SORT-SURAH-2',
+            surahNumber: 2,
+            ayahNumber: 3,
+            readingForms: ['يَعْلَمُونَ'],
+            hasMeaningInsights: false,
+          ),
+        ],
+      );
+
+      expect(find.bySemanticsLabel('Sort Variants'), findsOneWidget);
+      expect(find.bySemanticsLabel('Filter by Surah'), findsOneWidget);
+    } finally {
+      semanticsHandle.dispose();
+    }
+  });
+
   testWidgets('provides a persistent label for the Variant search field', (tester) async {
     await pumpExplorer(
       tester,
