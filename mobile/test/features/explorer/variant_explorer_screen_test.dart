@@ -974,4 +974,56 @@ void main() {
     }
   });
 
+
+  testWidgets('keeps primary Explorer touch targets at least 48 logical pixels',
+      (tester) async {
+    await pumpExplorer(
+      tester,
+      items: const [
+        VariantExplorerItem(
+          id: 'with-transmission',
+          variantCode: 'V-TOUCH-1',
+          surahNumber: 1,
+          ayahNumber: 4,
+          readingForms: ['مَالِكِ'],
+          hasMeaningInsights: true,
+          hasTransmissionInfo: true,
+        ),
+        VariantExplorerItem(
+          id: 'without-transmission',
+          variantCode: 'V-TOUCH-2',
+          surahNumber: 2,
+          ayahNumber: 3,
+          readingForms: ['يَعْلَمُونَ'],
+          hasMeaningInsights: false,
+        ),
+      ],
+    );
+
+    final cardTapTarget = find.ancestor(
+      of: find.text('مَالِكِ'),
+      matching: find.byType(InkWell),
+    ).first;
+    final cardSize = tester.getSize(cardTapTarget);
+    expect(cardSize.width, greaterThanOrEqualTo(48));
+    expect(cardSize.height, greaterThanOrEqualTo(48));
+
+    final transmissionChip = find.widgetWithText(
+      FilterChip,
+      'Recorded transmission information',
+    );
+    final chipSize = tester.getSize(transmissionChip);
+    expect(chipSize.width, greaterThanOrEqualTo(48));
+    expect(chipSize.height, greaterThanOrEqualTo(48));
+
+    await tester.enterText(find.byType(TextField), 'مالك');
+    await tester.pumpAndSettle();
+    final clearButton = find.byType(IconButton);
+    expect(clearButton, findsOneWidget);
+    final clearSize = tester.getSize(clearButton);
+    expect(clearSize.width, greaterThanOrEqualTo(48));
+    expect(clearSize.height, greaterThanOrEqualTo(48));
+  });
+
+
 }
