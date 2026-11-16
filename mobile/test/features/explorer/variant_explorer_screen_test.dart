@@ -335,6 +335,71 @@ void main() {
     expect(find.textContaining('tafsir_discussion'), findsOneWidget);
   });
 
+  testWidgets('clearing the query restores the full result set', (tester) async {
+    await pumpExplorer(
+      tester,
+      items: const [
+        VariantExplorerItem(
+          id: 'variant-1',
+          variantCode: 'V-001',
+          surahNumber: 1,
+          ayahNumber: 4,
+          readingForms: ['مَالِكِ', 'مَلِكِ'],
+          hasMeaningInsights: false,
+        ),
+        VariantExplorerItem(
+          id: 'variant-2',
+          variantCode: 'V-002',
+          surahNumber: 2,
+          ayahNumber: 3,
+          readingForms: ['يَعْلَمُونَ'],
+          hasMeaningInsights: false,
+        ),
+      ],
+    );
+
+    final searchField = find.byType(TextField);
+    await tester.enterText(searchField, 'مالك');
+    await tester.pumpAndSettle();
+
+    expect(find.text('V-001'), findsOneWidget);
+    expect(find.text('V-002'), findsNothing);
+
+    await tester.tap(find.byTooltip('Clear search'));
+    await tester.pumpAndSettle();
+
+    expect(tester.widget<TextField>(searchField).controller!.text, isEmpty);
+    expect(find.text('V-001'), findsOneWidget);
+    expect(find.text('V-002'), findsOneWidget);
+  });
+
+  testWidgets('preserves the search query when returning from Variant Detail', (tester) async {
+    final item = developmentVariantPreviewItems.firstWhere(
+      (item) => item.id == 'preview-al-fatihah-1-4-malik',
+    );
+    await pumpExplorer(
+      tester,
+      items: [item],
+      detailLoader: (_) async => buildDevelopmentVariantDetailPreview(item),
+    );
+
+    final searchField = find.byType(TextField);
+    await tester.enterText(searchField, 'مالك');
+    await tester.pumpAndSettle();
+    expect(find.text(item.variantCode), findsOneWidget);
+
+    await tester.tap(find.text(item.readingForms.first));
+    await tester.pumpAndSettle();
+    expect(find.text('Variant Detail'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    expect(find.byType(TextField), findsOneWidget);
+    expect(tester.widget<TextField>(searchField).controller!.text, 'مالك');
+    expect(find.text(item.variantCode), findsOneWidget);
+  });
+
   testWidgets('builds the populated Explorer as a scrollable gallery', (tester) async {
     final items = List<VariantExplorerItem>.generate(
       15,
