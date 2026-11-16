@@ -91,10 +91,7 @@ class VariantExplorerRepository {
       for (final row in variantRows)
         row.readTable(_database.variants).id: row.readTable(_database.ayahs),
     };
-    final variantIds = variants.map((variant) => variant.id).toList();
-
     final readings = await (_database.select(_database.variantReadings)
-          ..where((reading) => reading.variantId.isIn(variantIds))
           ..orderBy([
             (reading) => OrderingTerm.asc(reading.createdAt),
             (reading) => OrderingTerm.asc(reading.id),
@@ -126,11 +123,10 @@ class VariantExplorerRepository {
       't.name_en AS tariq_name_en '
       'FROM transmission_associations ta '
       'INNER JOIN variant_readings vr ON vr.id = ta.variant_reading_id '
+      'INNER JOIN variants v ON v.id = vr.variant_id '
       'INNER JOIN turuq t ON t.id = ta.tariq_id '
       'INNER JOIN riwayat r ON r.id = t.riwayah_id '
-      'INNER JOIN qaris q ON q.id = r.qari_id '
-      'WHERE vr.variant_id IN (${List.filled(variantIds.length, '?').join(', ')})',
-      variables: variantIds.map(Variable.withString).toList(),
+      'INNER JOIN qaris q ON q.id = r.qari_id',
     ).get();
     final variantsWithTransmission = transmissionRows
         .map((row) => row.read<String>('variant_id'))
@@ -151,9 +147,9 @@ class VariantExplorerRepository {
 
     final ruleRows = await _database.customSelect(
       'SELECT vr.variant_id, r.id, r.name_ar, r.name_en '
-      'FROM variant_rules vr INNER JOIN rules r ON r.id = vr.rule_id '
-      'WHERE vr.variant_id IN (${List.filled(variantIds.length, '?').join(', ')})',
-      variables: variantIds.map(Variable.withString).toList(),
+      'FROM variant_rules vr '
+      'INNER JOIN variants v ON v.id = vr.variant_id '
+      'INNER JOIN rules r ON r.id = vr.rule_id',
     ).get();
     for (final row in ruleRows) {
       addSearchMetadata(row.read<String>('variant_id'), [
@@ -165,36 +161,35 @@ class VariantExplorerRepository {
 
     final scopedClaimSql = '''
       WITH variant_scope AS (
-        SELECT sc.id AS claim_id, sc.variant_id AS variant_id
+        SELECT sc.id AS claim_id, v.id AS variant_id
         FROM scholarly_claims sc
-        WHERE sc.variant_id IN (${List.filled(variantIds.length, '?').join(', ')})
+        INNER JOIN variants v ON v.id = sc.variant_id
         UNION
         SELECT sc.id, v.id
         FROM scholarly_claims sc
         INNER JOIN variants v ON v.ayah_id = sc.ayah_id
-        WHERE v.id IN (${List.filled(variantIds.length, '?').join(', ')})
         UNION
         SELECT sc.id, vr.variant_id
         FROM scholarly_claims sc
         INNER JOIN variant_readings vr ON vr.id = sc.variant_reading_id
-        WHERE vr.variant_id IN (${List.filled(variantIds.length, '?').join(', ')})
+        INNER JOIN variants v ON v.id = vr.variant_id
         UNION
         SELECT sc.id, vr.variant_id
         FROM scholarly_claims sc
         INNER JOIN transmission_associations ta
           ON ta.id = sc.transmission_association_id
         INNER JOIN variant_readings vr ON vr.id = ta.variant_reading_id
-        WHERE vr.variant_id IN (${List.filled(variantIds.length, '?').join(', ')})
+        INNER JOIN variants v ON v.id = vr.variant_id
         UNION
         SELECT sc.id, mi.variant_id
         FROM scholarly_claims sc
         INNER JOIN meaning_insights mi ON mi.id = sc.meaning_insight_id
-        WHERE mi.variant_id IN (${List.filled(variantIds.length, '?').join(', ')})
+        INNER JOIN variants v ON v.id = mi.variant_id
         UNION
         SELECT sc.id, vru.variant_id
         FROM scholarly_claims sc
         INNER JOIN variant_rules vru ON vru.rule_id = sc.rule_id
-        WHERE vru.variant_id IN (${List.filled(variantIds.length, '?').join(', ')})
+        INNER JOIN variants v ON v.id = vru.variant_id
         UNION
         SELECT sc.id, vr.variant_id
         FROM scholarly_claims sc
@@ -203,7 +198,7 @@ class VariantExplorerRepository {
         INNER JOIN turuq t ON t.riwayah_id = r.id
         INNER JOIN transmission_associations ta ON ta.tariq_id = t.id
         INNER JOIN variant_readings vr ON vr.id = ta.variant_reading_id
-        WHERE vr.variant_id IN (${List.filled(variantIds.length, '?').join(', ')})
+        INNER JOIN variants v ON v.id = vr.variant_id
       )
       SELECT DISTINCT vs.variant_id, ref.title_ar, ref.title_en,
         ref.author_ar, ref.author_en, ref.work_type, ref.edition,
@@ -213,14 +208,7 @@ class VariantExplorerRepository {
       INNER JOIN claim_references cr ON cr.claim_id = vs.claim_id
       INNER JOIN "references" ref ON ref.id = cr.reference_id
     ''';
-    final referenceVariables = <Variable>[];
-    for (var index = 0; index < 7; index++) {
-      referenceVariables.addAll(variantIds.map(Variable.withString));
-    }
-    final referenceRows = await _database.customSelect(
-      scopedClaimSql,
-      variables: referenceVariables,
-    ).get();
+    final referenceRows = await _database.customSelect(scopedClaimSql).get();
     for (final row in referenceRows) {
       addSearchMetadata(row.read<String>('variant_id'), [
         row.read<String?>('title_ar'),
@@ -239,9 +227,7 @@ class VariantExplorerRepository {
       ]);
     }
 
-    final insights = await (_database.select(_database.meaningInsights)
-          ..where((insight) => insight.variantId.isIn(variantIds)))
-        .get();
+    final insights = await _database.select(_database.meaningInsights).get();
     final variantsWithInsights =
         insights.map((insight) => insight.variantId).toSet();
 
