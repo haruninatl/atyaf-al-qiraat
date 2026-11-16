@@ -685,4 +685,27 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('shows a recoverable database error instead of an empty state',
+      (tester) async {
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          variantExplorerItemsProvider.overrideWith(
+            (ref) async => throw StateError('database unavailable'),
+          ),
+        ],
+        child: const MaterialApp(home: VariantExplorerScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(
+      find.text('The local Variant data could not be loaded.'),
+      findsOneWidget,
+    );
+    expect(find.text('Retry'), findsOneWidget);
+    expect(find.text('No Variants are available to explore yet.'),
+        findsNothing);
+  });
+
 }
