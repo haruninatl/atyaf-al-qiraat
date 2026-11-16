@@ -96,6 +96,44 @@ void main() {
     expect(find.text('A documented reading difference.'), findsOneWidget);
   });
 
+  testWidgets('filters to Variants with recorded transmission information', (tester) async {
+    await pumpExplorer(
+      tester,
+      items: const [
+        VariantExplorerItem(
+          id: 'with-transmission',
+          variantCode: 'V-WITH-TRANSMISSION',
+          surahNumber: 1,
+          ayahNumber: 4,
+          readingForms: ['مَالِكِ'],
+          hasMeaningInsights: false,
+          hasTransmissionInfo: true,
+        ),
+        VariantExplorerItem(
+          id: 'without-transmission',
+          variantCode: 'V-WITHOUT-TRANSMISSION',
+          surahNumber: 2,
+          ayahNumber: 3,
+          readingForms: ['يَعْلَمُونَ'],
+          hasMeaningInsights: false,
+        ),
+      ],
+    );
+
+    final filter = find.text('Recorded transmission information');
+    expect(filter, findsOneWidget);
+    await tester.tap(filter);
+    await tester.pumpAndSettle();
+
+    expect(find.text('V-WITH-TRANSMISSION'), findsOneWidget);
+    expect(find.text('V-WITHOUT-TRANSMISSION'), findsNothing);
+
+    await tester.tap(filter);
+    await tester.pumpAndSettle();
+    expect(find.text('V-WITH-TRANSMISSION'), findsOneWidget);
+    expect(find.text('V-WITHOUT-TRANSMISSION'), findsOneWidget);
+  });
+
   testWidgets('search narrows results without changing source records', (tester) async {
     await pumpExplorer(
       tester,
