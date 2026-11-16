@@ -125,6 +125,8 @@ class _VariantExplorerScreenState
         '${item.surahNumber}:${item.ayahNumber}',
         'سورة ${arabicSurahNameForNumber(item.surahNumber) ?? ''}',
         arabicSurahNameForNumber(item.surahNumber) ?? '',
+        '${arabicSurahNameForNumber(item.surahNumber) ?? ''} ${item.ayahNumber}',
+        'سورة ${arabicSurahNameForNumber(item.surahNumber) ?? ''} ${item.ayahNumber}',
         ...item.readingForms,
         ...item.searchableMetadata,
       ].join(' ');
