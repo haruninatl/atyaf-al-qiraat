@@ -549,6 +549,43 @@ void main() {
     expect(find.text('V-002-EXACT'), findsNothing);
   });
 
+  testWidgets('ranks exact Variant-code matches before partial metadata matches',
+      (tester) async {
+    await pumpExplorer(
+      tester,
+      items: const [
+        VariantExplorerItem(
+          id: 'partial-metadata',
+          variantCode: 'V-OTHER',
+          surahNumber: 1,
+          ayahNumber: 2,
+          readingForms: ['قِرَاءَةٌ'],
+          hasMeaningInsights: false,
+          searchableMetadata: ['V-TARGET', 'identifier V-TARGET in source note'],
+        ),
+        VariantExplorerItem(
+          id: 'exact-identifier',
+          variantCode: 'V-TARGET',
+          surahNumber: 2,
+          ayahNumber: 3,
+          readingForms: ['يَعْلَمُونَ'],
+          hasMeaningInsights: false,
+        ),
+      ],
+    );
+
+    await tester.enterText(find.byType(TextField), 'V-TARGET');
+    await tester.pumpAndSettle();
+
+    expect(find.text('V-TARGET'), findsOneWidget);
+    expect(find.text('V-OTHER'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('V-TARGET')).dy,
+      lessThan(tester.getTopLeft(find.text('V-OTHER')).dy),
+      reason: 'An exact Variant identifier precedes a partial metadata match.',
+    );
+  });
+
   testWidgets('sorts Variants by Qur’anic location or Variant code', (tester) async {
     tester.view.physicalSize = const Size(1200, 1800);
     tester.view.devicePixelRatio = 1;
