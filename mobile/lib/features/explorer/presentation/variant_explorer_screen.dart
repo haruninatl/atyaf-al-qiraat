@@ -9,7 +9,12 @@ import 'variant_card.dart';
 import '../../variant_detail/presentation/variant_detail_screen.dart';
 
 class VariantExplorerScreen extends ConsumerStatefulWidget {
-  const VariantExplorerScreen({super.key});
+  const VariantExplorerScreen({
+    super.key,
+    this.searchMode = false,
+  });
+
+  final bool searchMode;
 
   @override
   ConsumerState<VariantExplorerScreen> createState() =>
@@ -39,9 +44,11 @@ class _VariantExplorerScreenState
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Variants'),
+            Text(widget.searchMode ? 'Search' : 'Variants'),
             Text(
-              'استكشاف الاختلافات القرائية',
+              widget.searchMode
+                  ? 'البحث في الاختلافات القرائية'
+                  : 'استكشاف الاختلافات القرائية',
               textDirection: TextDirection.rtl,
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: AtyafColors.textMuted,
@@ -75,12 +82,15 @@ class _VariantExplorerScreenState
     if (allItems.isEmpty) {
       return ListView(
         padding: const EdgeInsets.all(22),
-        children: const [
-          SizedBox(height: 40),
+        children: [
+          const SizedBox(height: 40),
           AtyafEmptyState(
-            title: 'No Variants are available to explore yet.',
-            message:
-                'The current local dataset does not contain any Variant records.',
+            title: widget.searchMode
+                ? 'No study dataset is available yet.'
+                : 'No Variants are available to explore yet.',
+            message: widget.searchMode
+                ? 'The application is ready, but no approved Variant dataset has been installed on this device.'
+                : 'The current local dataset does not contain any Variant records.',
           ),
         ],
       );
@@ -130,6 +140,8 @@ class _VariantExplorerScreenState
             children: [
               TextField(
                 controller: _searchController,
+                autofocus: widget.searchMode,
+                textInputAction: TextInputAction.search,
                 onChanged: (value) => setState(() => _query = value),
                 decoration: InputDecoration(
                   hintText: 'Search locations, reading forms, or descriptions',
