@@ -100,6 +100,7 @@ void main() {
     final items = await VariantExplorerRepository(database).loadItems();
 
     expect(items, hasLength(1));
+    expect(items.single.hasTransmissionInfo, isTrue);
     final metadata = items.single.searchableMetadata;
     expect(metadata, contains('نَافِع'));
     expect(metadata, contains('Nafi'));
