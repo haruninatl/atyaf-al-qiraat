@@ -147,8 +147,13 @@ void main() {
         find.bySemanticsLabel('unreviewed'),
         findsOneWidget,
       );
+      await tester.scrollUntilVisible(
+        find.text('Verification: unreviewed'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(
-        find.bySemanticsLabel(RegExp(r'Verification:\s*unreviewed')),
+        find.bySemanticsLabel('Verification: unreviewed'),
         findsOneWidget,
       );
       expect(tester.takeException(), isNull);
