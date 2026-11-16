@@ -223,6 +223,53 @@ void main() {
     }
   });
 
+  testWidgets('exposes the selected sort and Surah values in the semantics tree',
+      (tester) async {
+    final semanticsHandle = tester.ensureSemantics();
+    try {
+      await pumpExplorer(
+        tester,
+        items: const [
+          VariantExplorerItem(
+            id: 'selected-sort-surah-one',
+            variantCode: 'V-SELECTED-1',
+            surahNumber: 1,
+            ayahNumber: 4,
+            readingForms: ['مَالِكِ'],
+            hasMeaningInsights: false,
+          ),
+          VariantExplorerItem(
+            id: 'selected-sort-surah-two',
+            variantCode: 'V-SELECTED-2',
+            surahNumber: 2,
+            ayahNumber: 3,
+            readingForms: ['يَعْلَمُونَ'],
+            hasMeaningInsights: false,
+          ),
+        ],
+      );
+
+      expect(find.bySemanticsLabel(RegExp(r'Qur’anic order')), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp(r'All')), findsOneWidget);
+
+      await tester.tap(find.text('Qur’anic order'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Variant code').last);
+      await tester.pumpAndSettle();
+
+      expect(find.bySemanticsLabel(RegExp(r'Variant code')), findsOneWidget);
+
+      await tester.tap(find.text('All'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Surah 2').last);
+      await tester.pumpAndSettle();
+
+      expect(find.bySemanticsLabel(RegExp(r'Surah 2')), findsOneWidget);
+    } finally {
+      semanticsHandle.dispose();
+    }
+  });
+
   testWidgets('provides a persistent label for the Variant search field', (tester) async {
     await pumpExplorer(
       tester,
