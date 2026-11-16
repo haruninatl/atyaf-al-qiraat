@@ -443,7 +443,7 @@ void main() {
           ayahNumber: 2,
           readingForms: ['مَالِكِيَّةٌ'],
           hasMeaningInsights: false,
-          searchableMetadata: ['مالك'],
+          searchableMetadata: ['مالك', 'location 1:4 source note'],
         ),
         VariantExplorerItem(
           id: 'exact-reading',
@@ -478,7 +478,12 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('V-003-LOCATION'), findsOneWidget);
-    expect(find.text('V-001-PARTIAL'), findsNothing);
+    expect(find.text('V-001-PARTIAL'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('V-003-LOCATION')).dy,
+      lessThan(tester.getTopLeft(find.text('V-001-PARTIAL')).dy),
+      reason: 'An exact location match precedes a partial metadata match.',
+    );
     expect(find.text('V-002-EXACT'), findsNothing);
   });
 
