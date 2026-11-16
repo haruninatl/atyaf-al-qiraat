@@ -148,7 +148,7 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.bySemanticsLabel(RegExp(r'Verification:\\s*unreviewed')),
+        find.bySemanticsLabel(RegExp(r'Verification:\s*unreviewed')),
         findsOneWidget,
       );
       expect(tester.takeException(), isNull);
