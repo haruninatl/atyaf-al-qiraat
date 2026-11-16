@@ -22,6 +22,16 @@ void main() {
         'secondary text on the app background',
       );
       _expectTextContrast(
+        AtyafColors.textSecondary,
+        AtyafColors.backgroundSecondary,
+        'secondary text on reading-form and transmission panels',
+      );
+      _expectTextContrast(
+        AtyafColors.textSecondary,
+        AtyafColors.backgroundElevated,
+        'secondary text on Variant cards and detail sections',
+      );
+      _expectTextContrast(
         AtyafColors.textMuted,
         AtyafColors.backgroundPrimary,
         'muted text on the app background',
@@ -31,6 +41,11 @@ void main() {
         AtyafColors.backgroundElevated,
         'muted text on elevated surfaces',
       );
+      _expectTextContrast(
+        AtyafColors.textMuted,
+        AtyafColors.backgroundSecondary,
+        'muted labels on reading-form and transmission panels',
+      );
     });
 
     test('semantic labels meet WCAG AA on their designated surfaces', () {
@@ -38,6 +53,16 @@ void main() {
         AtyafColors.accentPrimary,
         AtyafColors.accentSoft,
         'accent text on the accent surface',
+      );
+      _expectTextContrast(
+        AtyafColors.accentPrimary,
+        AtyafColors.backgroundElevated,
+        'reference links on elevated surfaces',
+      );
+      _expectTextContrast(
+        AtyafColors.meaningPrimary,
+        AtyafColors.backgroundElevated,
+        'Meaning Insight labels on Variant cards',
       );
       _expectTextContrast(
         AtyafColors.meaningPrimary,
