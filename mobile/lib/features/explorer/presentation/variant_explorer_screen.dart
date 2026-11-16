@@ -131,6 +131,13 @@ class _VariantExplorerScreenState
       return normalizeArabicForSearch(searchable).contains(normalizedQuery);
     }).toList()
       ..sort((a, b) {
+        if (normalizedQuery.isNotEmpty) {
+          final aMatchRank = _exactSearchMatchRank(a, normalizedQuery);
+          final bMatchRank = _exactSearchMatchRank(b, normalizedQuery);
+          final matchComparison = aMatchRank.compareTo(bMatchRank);
+          if (matchComparison != 0) return matchComparison;
+        }
+
         final locationComparison = a.surahNumber.compareTo(b.surahNumber) != 0
             ? a.surahNumber.compareTo(b.surahNumber)
             : a.ayahNumber.compareTo(b.ayahNumber);
@@ -253,6 +260,20 @@ class _VariantExplorerScreenState
       _transmissionOnly = false;
     });
   }
+}
+
+int _exactSearchMatchRank(
+  VariantExplorerItem item,
+  String normalizedQuery,
+) {
+  final surahName = arabicSurahNameForNumber(item.surahNumber) ?? '';
+  final exactLocation = normalizedQuery == '${item.surahNumber}:${item.ayahNumber}' ||
+      normalizedQuery == normalizeArabicForSearch(surahName) ||
+      normalizedQuery == normalizeArabicForSearch('سورة $surahName');
+  final exactReadingForm = item.readingForms.any(
+    (form) => normalizeArabicForSearch(form) == normalizedQuery,
+  );
+  return exactLocation || exactReadingForm ? 0 : 1;
 }
 
 enum _VariantSortOrder { quranicLocation, variantCode }

@@ -432,6 +432,56 @@ void main() {
 
     expect(find.text('V-015'), findsOneWidget);
   });
+  testWidgets('ranks exact reading-form and location matches before partial matches', (tester) async {
+    await pumpExplorer(
+      tester,
+      items: const [
+        VariantExplorerItem(
+          id: 'partial-reading',
+          variantCode: 'V-001-PARTIAL',
+          surahNumber: 1,
+          ayahNumber: 2,
+          readingForms: ['مَالِكِيَّةٌ'],
+          hasMeaningInsights: false,
+          searchableMetadata: ['مالك'],
+        ),
+        VariantExplorerItem(
+          id: 'exact-reading',
+          variantCode: 'V-002-EXACT',
+          surahNumber: 1,
+          ayahNumber: 8,
+          readingForms: ['مَالِكِ'],
+          hasMeaningInsights: false,
+        ),
+        VariantExplorerItem(
+          id: 'exact-location',
+          variantCode: 'V-003-LOCATION',
+          surahNumber: 1,
+          ayahNumber: 4,
+          readingForms: ['قِرَاءَةٌ'],
+          hasMeaningInsights: false,
+        ),
+      ],
+    );
+
+    final searchField = find.byType(TextField);
+    await tester.enterText(searchField, 'مالك');
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.getTopLeft(find.text('V-002-EXACT')).dy,
+      lessThan(tester.getTopLeft(find.text('V-001-PARTIAL')).dy),
+      reason: 'An exact normalized reading-form match precedes a partial match.',
+    );
+
+    await tester.enterText(searchField, '1:4');
+    await tester.pumpAndSettle();
+
+    expect(find.text('V-003-LOCATION'), findsOneWidget);
+    expect(find.text('V-001-PARTIAL'), findsNothing);
+    expect(find.text('V-002-EXACT'), findsNothing);
+  });
+
   testWidgets('sorts Variants by Qur’anic location or Variant code', (tester) async {
     tester.view.physicalSize = const Size(1200, 1800);
     tester.view.devicePixelRatio = 1;
