@@ -904,7 +904,10 @@ void main() {
           ayahNumber: 8,
           readingForms: ['قِرَاءَةٌ'],
           hasMeaningInsights: false,
-          searchableMetadata: ['الفاتحة 4 appears in a source note'],
+          searchableMetadata: [
+            'الفاتحة 4 appears in a source note',
+            'سورة الفاتحة 4 appears in a source note',
+          ],
         ),
         VariantExplorerItem(
           id: 'exact-arabic-location',
