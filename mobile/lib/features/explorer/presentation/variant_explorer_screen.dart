@@ -28,6 +28,7 @@ class _VariantExplorerScreenState
   int? _selectedSurah;
   bool _meaningOnly = false;
   bool _transmissionOnly = false;
+  _VariantSortOrder _sortOrder = _VariantSortOrder.quranicLocation;
 
   @override
   void dispose() {
@@ -128,7 +129,18 @@ class _VariantExplorerScreenState
         ...item.searchableMetadata,
       ].join(' ');
       return normalizeArabicForSearch(searchable).contains(normalizedQuery);
-    }).toList();
+    }).toList()
+      ..sort((a, b) {
+        final locationComparison = a.surahNumber.compareTo(b.surahNumber) != 0
+            ? a.surahNumber.compareTo(b.surahNumber)
+            : a.ayahNumber.compareTo(b.ayahNumber);
+        if (_sortOrder == _VariantSortOrder.variantCode) {
+          final codeComparison = a.variantCode.compareTo(b.variantCode);
+          if (codeComparison != 0) return codeComparison;
+        }
+        if (locationComparison != 0) return locationComparison;
+        return a.variantCode.compareTo(b.variantCode);
+      });
 
     return ListView.builder(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 30),
@@ -164,6 +176,12 @@ class _VariantExplorerScreenState
                 runSpacing: 8,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
+                  _SortFilter(
+                    selectedSortOrder: _sortOrder,
+                    onChanged: (value) {
+                      if (value != null) setState(() => _sortOrder = value);
+                    },
+                  ),
                   if (surahNumbers.length > 1)
                     _SurahFilter(
                       surahNumbers: surahNumbers,
@@ -235,6 +253,43 @@ class _VariantExplorerScreenState
       _transmissionOnly = false;
     });
   }
+}
+
+enum _VariantSortOrder { quranicLocation, variantCode }
+
+class _SortFilter extends StatelessWidget {
+  const _SortFilter({
+    required this.selectedSortOrder,
+    required this.onChanged,
+  });
+
+  final _VariantSortOrder selectedSortOrder;
+  final ValueChanged<_VariantSortOrder?> onChanged;
+
+  @override
+  Widget build(BuildContext context) => InputDecorator(
+        decoration: const InputDecoration(
+          labelText: 'Sort',
+          contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+        ),
+        child: DropdownButtonHideUnderline(
+          child: DropdownButton<_VariantSortOrder>(
+            value: selectedSortOrder,
+            isDense: true,
+            items: const [
+              DropdownMenuItem(
+                value: _VariantSortOrder.quranicLocation,
+                child: Text('Qur’anic order'),
+              ),
+              DropdownMenuItem(
+                value: _VariantSortOrder.variantCode,
+                child: Text('Variant code'),
+              ),
+            ],
+            onChanged: onChanged,
+          ),
+        ),
+      );
 }
 
 class _SurahFilter extends StatelessWidget {
