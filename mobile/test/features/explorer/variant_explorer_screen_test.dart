@@ -432,4 +432,49 @@ void main() {
 
     expect(find.text('V-015'), findsOneWidget);
   });
+  testWidgets('sorts Variants by Qur’anic location or Variant code', (tester) async {
+    tester.view.physicalSize = const Size(1200, 1800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+
+    await pumpExplorer(
+      tester,
+      items: const [
+        VariantExplorerItem(
+          id: 'later-location',
+          variantCode: 'V-A',
+          surahNumber: 1,
+          ayahNumber: 5,
+          readingForms: ['قِرَاءَةٌ أ'],
+          hasMeaningInsights: false,
+        ),
+        VariantExplorerItem(
+          id: 'earlier-location',
+          variantCode: 'V-Z',
+          surahNumber: 1,
+          ayahNumber: 4,
+          readingForms: ['قِرَاءَةٌ ز'],
+          hasMeaningInsights: false,
+        ),
+      ],
+    );
+
+    expect(
+      tester.getTopLeft(find.text('V-Z')).dy,
+      lessThan(tester.getTopLeft(find.text('V-A')).dy),
+      reason: 'Qur’anic location is the default ordering.',
+    );
+
+    await tester.tap(find.byType(DropdownButton).first);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Variant code').last);
+    await tester.pumpAndSettle();
+
+    expect(
+      tester.getTopLeft(find.text('V-A')).dy,
+      lessThan(tester.getTopLeft(find.text('V-Z')).dy),
+      reason: 'Variant-code sorting is explicit and deterministic.',
+    );
+  });
+
 }
