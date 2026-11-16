@@ -12,6 +12,7 @@ const developmentVariantPreviewItems = <VariantExplorerItem>[
     ayahNumber: 4,
     readingForms: ['مَالِكِ يَوْمِ الدِّينِ', 'مَلِكِ يَوْمِ الدِّينِ'],
     hasMeaningInsights: true,
+    hasTransmissionInfo: true,
     isDevelopmentPreview: true,
     sourceCitation:
         'أحمد بن الحسين بن مِهْران، المبسوط في القراءات العشر، تحقيق سبيع حمزة حاكيمي، مجمع اللغة العربية بدمشق، ١٩٨١م، ص ٨٢.',
