@@ -22,6 +22,7 @@ class _VariantExplorerScreenState
   String _query = '';
   int? _selectedSurah;
   bool _meaningOnly = false;
+  bool _transmissionOnly = false;
 
   @override
   void dispose() {
@@ -91,6 +92,8 @@ class _VariantExplorerScreenState
         .toList()
       ..sort();
     final hasAnyInsights = allItems.any((item) => item.hasMeaningInsights);
+    final hasAnyTransmission =
+        allItems.any((item) => item.hasTransmissionInfo);
     final normalizedQuery = normalizeArabicForSearch(_query.trim());
 
     final filteredItems = allItems.where((item) {
@@ -98,6 +101,7 @@ class _VariantExplorerScreenState
         return false;
       }
       if (_meaningOnly && !item.hasMeaningInsights) return false;
+      if (_transmissionOnly && !item.hasTransmissionInfo) return false;
       if (normalizedQuery.isEmpty) return true;
 
       final searchable = [
@@ -162,6 +166,13 @@ class _VariantExplorerScreenState
                       onSelected: (value) =>
                           setState(() => _meaningOnly = value),
                     ),
+                  if (hasAnyTransmission)
+                    FilterChip(
+                      label: const Text('Recorded transmission information'),
+                      selected: _transmissionOnly,
+                      onSelected: (value) =>
+                          setState(() => _transmissionOnly = value),
+                    ),
                 ],
               ),
               const SizedBox(height: 12),
@@ -181,7 +192,9 @@ class _VariantExplorerScreenState
         if (filteredItems.isEmpty) {
           return _NoMatchingVariants(
             onClear: _clearFilters,
-            hasActiveFilters: _selectedSurah != null || _meaningOnly,
+            hasActiveFilters: _selectedSurah != null ||
+                _meaningOnly ||
+                _transmissionOnly,
           );
         }
 
@@ -207,6 +220,7 @@ class _VariantExplorerScreenState
       _query = '';
       _selectedSurah = null;
       _meaningOnly = false;
+      _transmissionOnly = false;
     });
   }
 }
