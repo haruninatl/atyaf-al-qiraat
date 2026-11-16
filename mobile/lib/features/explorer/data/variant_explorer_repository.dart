@@ -41,6 +41,7 @@ class VariantExplorerItem {
     required this.ayahNumber,
     required this.readingForms,
     required this.hasMeaningInsights,
+    this.hasTransmissionInfo = false,
     this.descriptionAr,
     this.descriptionEn,
     this.isDevelopmentPreview = false,
@@ -55,6 +56,7 @@ class VariantExplorerItem {
   final int ayahNumber;
   final List<String> readingForms;
   final bool hasMeaningInsights;
+  final bool hasTransmissionInfo;
   final String? descriptionAr;
   final String? descriptionEn;
   final bool isDevelopmentPreview;
@@ -130,6 +132,9 @@ class VariantExplorerRepository {
       'WHERE vr.variant_id IN (${List.filled(variantIds.length, '?').join(', ')})',
       variables: variantIds.map(Variable.withString).toList(),
     ).get();
+    final variantsWithTransmission = transmissionRows
+        .map((row) => row.read<String>('variant_id'))
+        .toSet();
     for (final row in transmissionRows) {
       addSearchMetadata(row.read<String>('variant_id'), [
         row.read<String>('qari_id'),
@@ -250,6 +255,7 @@ class VariantExplorerRepository {
           readingForms:
               List.unmodifiable(readingsByVariantId[variant.id] ?? const []),
           hasMeaningInsights: variantsWithInsights.contains(variant.id),
+          hasTransmissionInfo: variantsWithTransmission.contains(variant.id),
           descriptionAr: variant.descriptionAr,
           descriptionEn: variant.descriptionEn,
           searchableMetadata: List.unmodifiable(
