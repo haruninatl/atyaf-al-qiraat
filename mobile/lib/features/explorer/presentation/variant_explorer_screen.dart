@@ -305,6 +305,7 @@ class _SortFilter extends StatelessWidget {
           ),
           child: Semantics(
             container: true,
+            explicitChildNodes: true,
             label: 'Sort Variants',
             child: DropdownButtonHideUnderline(
               child: DropdownButton<_VariantSortOrder>(
@@ -348,6 +349,7 @@ class _SurahFilter extends StatelessWidget {
         ),
         child: Semantics(
           container: true,
+          explicitChildNodes: true,
           label: 'Filter by Surah',
           child: DropdownButtonHideUnderline(
             child: DropdownButton<int?>(
