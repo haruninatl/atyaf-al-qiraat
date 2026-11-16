@@ -959,8 +959,8 @@ void main() {
       find.text('Transmission context'),
     );
 
-    expect(readingFormsHeading.hasFlag(SemanticsFlag.isHeader), isTrue);
-    expect(transmissionHeading.hasFlag(SemanticsFlag.isHeader), isTrue);
+    expect(readingFormsHeading.flagsCollection.isHeader, isTrue);
+    expect(transmissionHeading.flagsCollection.isHeader, isTrue);
   });
 
 }
