@@ -267,13 +267,15 @@ int _exactSearchMatchRank(
   String normalizedQuery,
 ) {
   final surahName = arabicSurahNameForNumber(item.surahNumber) ?? '';
+  final exactVariantCode =
+      normalizeArabicForSearch(item.variantCode) == normalizedQuery;
   final exactLocation = normalizedQuery == '${item.surahNumber}:${item.ayahNumber}' ||
       normalizedQuery == normalizeArabicForSearch(surahName) ||
       normalizedQuery == normalizeArabicForSearch('سورة $surahName');
   final exactReadingForm = item.readingForms.any(
     (form) => normalizeArabicForSearch(form) == normalizedQuery,
   );
-  return exactLocation || exactReadingForm ? 0 : 1;
+  return exactVariantCode || exactLocation || exactReadingForm ? 0 : 1;
 }
 
 enum _VariantSortOrder { quranicLocation, variantCode }
