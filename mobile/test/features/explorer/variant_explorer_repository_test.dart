@@ -120,7 +120,7 @@ void main() {
     expect(items.single.readingForms, contains('مَالِكِ'));
   });
 
-  test('orders Variants deterministically by Qur'anic location', () async {
+  test("orders Variants deterministically by Qur'anic location", () async {
     await database.customStatement(
       "INSERT INTO ayahs (id, surah_number, ayah_number, arabic_text, created_at) "
       "VALUES ('ayah-later', 2, 3, '...', '2026-11-15'), "
