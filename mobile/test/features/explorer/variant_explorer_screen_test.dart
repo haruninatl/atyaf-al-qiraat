@@ -465,7 +465,7 @@ void main() {
       reason: 'Qur’anic location is the default ordering.',
     );
 
-    await tester.tap(find.byType(DropdownButton).first);
+    await tester.tap(find.text('Qur’anic order'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Variant code').last);
     await tester.pumpAndSettle();
