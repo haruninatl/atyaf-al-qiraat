@@ -787,8 +787,13 @@ void main() {
       ],
     );
 
-    final arabicForm = tester.widget<Text>(find.text('مَالِكِ'));
-    expect(arabicForm.textDirection, TextDirection.rtl);
+    final arabicDirection = tester.widget<Directionality>(
+      find.ancestor(
+        of: find.text('مَالِكِ'),
+        matching: find.byType(Directionality),
+      ).first,
+    );
+    expect(arabicDirection.textDirection, TextDirection.rtl);
 
     final location = tester.widget<Text>(find.text('Surah 1 · Ayah 4'));
     expect(location.textDirection, TextDirection.ltr);
