@@ -303,9 +303,11 @@ class _SortFilter extends StatelessWidget {
             labelText: 'Sort',
             contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 2),
           ),
-          child: DropdownButtonHideUnderline(
-            child: DropdownButton<_VariantSortOrder>(
-              value: selectedSortOrder,
+          child: Semantics(
+            label: 'Sort Variants',
+            child: DropdownButtonHideUnderline(
+              child: DropdownButton<_VariantSortOrder>(
+                value: selectedSortOrder,
               isDense: true,
               isExpanded: true,
             items: const [
@@ -318,7 +320,8 @@ class _SortFilter extends StatelessWidget {
                 child: Text('Variant code'),
               ),
             ],
-              onChanged: onChanged,
+                onChanged: onChanged,
+              ),
             ),
           ),
         ),
@@ -342,9 +345,11 @@ class _SurahFilter extends StatelessWidget {
           labelText: 'Surah',
           contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 2),
         ),
-        child: DropdownButtonHideUnderline(
-          child: DropdownButton<int?>(
-            value: selectedSurah,
+        child: Semantics(
+          label: 'Filter by Surah',
+          child: DropdownButtonHideUnderline(
+            child: DropdownButton<int?>(
+              value: selectedSurah,
             isDense: true,
             items: [
               const DropdownMenuItem<int?>(
@@ -357,7 +362,8 @@ class _SurahFilter extends StatelessWidget {
                   child: Text('Surah $number'),
                 ),
             ],
-            onChanged: onChanged,
+              onChanged: onChanged,
+            ),
           ),
         ),
       );
