@@ -64,5 +64,60 @@ void main() {
         );
       }
     });
+
+    test('text colors meet WCAG AA in actual Explorer and Detail combinations', () {
+      const pairs = <String, (Color, Color)>{
+        'Explorer description on elevated card':
+            (AtyafColors.textSecondary, AtyafColors.backgroundElevated),
+        'Explorer location label on elevated card':
+            (AtyafColors.textSecondary, AtyafColors.backgroundElevated),
+        'Explorer count on primary background':
+            (AtyafColors.textMuted, AtyafColors.backgroundPrimary),
+        'Explorer reading-form label on secondary panel':
+            (AtyafColors.textMuted, AtyafColors.backgroundSecondary),
+        'Explorer location metadata on elevated card':
+            (AtyafColors.textMuted, AtyafColors.backgroundElevated),
+        'Meaning label on elevated card':
+            (AtyafColors.meaningPrimary, AtyafColors.backgroundElevated),
+        'Detail description on elevated section':
+            (AtyafColors.textSecondary, AtyafColors.backgroundElevated),
+        'Detail subtitle on elevated section':
+            (AtyafColors.textMuted, AtyafColors.backgroundElevated),
+        'Development notice on accent surface':
+            (AtyafColors.textSecondary, AtyafColors.accentSoft),
+        'Arabic reading panel label':
+            (AtyafColors.textMuted, AtyafColors.backgroundSecondary),
+        'Reference text on reference panel':
+            (AtyafColors.referencePrimary, AtyafColors.referenceSurface),
+      };
+
+      for (final entry in pairs.entries) {
+        expect(
+          contrastRatio(entry.value.$1, entry.value.$2),
+          greaterThanOrEqualTo(4.5),
+          reason: '${entry.key} must meet WCAG AA contrast.',
+        );
+      }
+    });
+
+    test('focus indicator meets WCAG non-text contrast on interactive surfaces', () {
+      const surfaces = <String, Color>{
+        'primary background': AtyafColors.backgroundPrimary,
+        'secondary background': AtyafColors.backgroundSecondary,
+        'elevated card': AtyafColors.backgroundElevated,
+        'accent panel': AtyafColors.accentSoft,
+        'meaning panel': AtyafColors.meaningSurface,
+        'transmission panel': AtyafColors.transmissionSurface,
+        'reference panel': AtyafColors.referenceSurface,
+      };
+
+      for (final entry in surfaces.entries) {
+        expect(
+          contrastRatio(AtyafColors.focusRing, entry.value),
+          greaterThanOrEqualTo(3),
+          reason: 'Focus indicator must remain visible on ${entry.key}.',
+        );
+      }
+    });
   });
 }
