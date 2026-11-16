@@ -130,6 +130,30 @@ void main() {
       }
     });
 
+    testWidgets('exposes scholarly classification and verification labels semantically',
+        (tester) async {
+      await _pumpDetail(
+        tester,
+        width: 800,
+        height: 1000,
+        textScale: 1.0,
+      );
+
+      expect(
+        find.bySemanticsLabel('linguistic_observation'),
+        findsOneWidget,
+      );
+      expect(
+        find.bySemanticsLabel('unreviewed'),
+        findsOneWidget,
+      );
+      expect(
+        find.bySemanticsLabel('Verification: unreviewed'),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('renders without layout exceptions at tablet width',
         (tester) async {
       await _pumpDetail(
