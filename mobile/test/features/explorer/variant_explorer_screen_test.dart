@@ -891,4 +891,45 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+
+  testWidgets('ranks exact Arabic Surah-and-Ayah queries before partial metadata matches',
+      (tester) async {
+    await pumpExplorer(
+      tester,
+      items: const [
+        VariantExplorerItem(
+          id: 'partial-location-metadata',
+          variantCode: 'V-PARTIAL-LOCATION',
+          surahNumber: 2,
+          ayahNumber: 8,
+          readingForms: ['قِرَاءَةٌ'],
+          hasMeaningInsights: false,
+          searchableMetadata: ['الفاتحة 4 appears in a source note'],
+        ),
+        VariantExplorerItem(
+          id: 'exact-arabic-location',
+          variantCode: 'V-EXACT-ARABIC-LOCATION',
+          surahNumber: 1,
+          ayahNumber: 4,
+          readingForms: ['مَالِكِ'],
+          hasMeaningInsights: false,
+        ),
+      ],
+    );
+
+    final searchField = find.byType(TextField);
+    for (final query in ['الفاتحة 4', 'سورة الفاتحة 4']) {
+      await tester.enterText(searchField, query);
+      await tester.pumpAndSettle();
+
+      expect(find.text('V-EXACT-ARABIC-LOCATION'), findsOneWidget);
+      expect(find.text('V-PARTIAL-LOCATION'), findsOneWidget);
+      expect(
+        tester.getTopLeft(find.text('V-EXACT-ARABIC-LOCATION')).dy,
+        lessThan(tester.getTopLeft(find.text('V-PARTIAL-LOCATION')).dy),
+        reason: 'An exact Arabic Surah-and-Ayah query ranks before partial metadata.',
+      );
+    }
+  });
+
 }
