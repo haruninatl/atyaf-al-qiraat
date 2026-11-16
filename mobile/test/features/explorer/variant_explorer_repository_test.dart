@@ -141,4 +141,37 @@ void main() {
     );
   });
 
+  test('loads Explorer metadata for datasets larger than SQLite bind limits',
+      () async {
+    const variantCount = 150;
+    final ayahValues = List.generate(
+      variantCount,
+      (index) =>
+          "('ayah-$index', 1, ${index + 1}, 'نَصٌّ', '2026-11-15')",
+    ).join(', ');
+    final variantValues = List.generate(
+      variantCount,
+      (index) =>
+          "('variant-$index', 'ayah-$index', 'V-${index.toString().padLeft(3, '0')}', "
+          "'2026-11-15', '2026-11-15')",
+    ).join(', ');
+
+    await database.customStatement(
+      'INSERT INTO ayahs '
+      '(id, surah_number, ayah_number, arabic_text, created_at) '
+      'VALUES $ayahValues',
+    );
+    await database.customStatement(
+      'INSERT INTO variants '
+      '(id, ayah_id, variant_code, created_at, updated_at) '
+      'VALUES $variantValues',
+    );
+
+    final items = await VariantExplorerRepository(database).loadItems();
+
+    expect(items, hasLength(variantCount));
+    expect(items.first.id, 'variant-0');
+    expect(items.last.id, 'variant-149');
+  });
+
 }
