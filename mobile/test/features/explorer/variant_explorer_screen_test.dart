@@ -708,4 +708,51 @@ void main() {
         findsNothing);
   });
 
+
+  testWidgets('preserves active transmission filter and search when returning from detail',
+      (tester) async {
+    final item = developmentVariantPreviewItems.firstWhere(
+      (item) => item.id == 'preview-al-fatihah-1-4-malik',
+    );
+    await pumpExplorer(
+      tester,
+      items: [
+        item,
+        const VariantExplorerItem(
+          id: 'without-transmission',
+          variantCode: 'V-WITHOUT-TRANSMISSION',
+          surahNumber: 2,
+          ayahNumber: 3,
+          readingForms: ['يَعْلَمُونَ'],
+          hasMeaningInsights: false,
+        ),
+      ],
+      detailLoader: (_) async => buildDevelopmentVariantDetailPreview(item),
+    );
+
+    await tester.enterText(find.byType(TextField), 'مالك');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Recorded transmission information'));
+    await tester.pumpAndSettle();
+
+    expect(find.text(item.variantCode), findsOneWidget);
+    expect(find.text('V-WITHOUT-TRANSMISSION'), findsNothing);
+
+    await tester.tap(find.text(item.readingForms.first));
+    await tester.pumpAndSettle();
+    expect(find.text('Variant Detail'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    expect(tester.widget<TextField>(find.byType(TextField)).controller!.text,
+        'مالك');
+    final transmissionFilter = tester.widget<FilterChip>(
+      find.widgetWithText(FilterChip, 'Recorded transmission information'),
+    );
+    expect(transmissionFilter.selected, isTrue);
+    expect(find.text(item.variantCode), findsOneWidget);
+    expect(find.text('V-WITHOUT-TRANSMISSION'), findsNothing);
+  });
+
 }
