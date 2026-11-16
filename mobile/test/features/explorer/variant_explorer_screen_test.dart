@@ -171,12 +171,18 @@ void main() {
 
       final filter = find.bySemanticsLabel('Recorded transmission information');
       expect(filter, findsOneWidget);
-      expect(tester.getSemantics(filter).flagsCollection.isSelected, isFalse);
+      expect(
+        tester.getSemantics(filter).flagsCollection.isSelected,
+        Tristate.isFalse,
+      );
 
       await tester.tap(find.text('Recorded transmission information'));
       await tester.pumpAndSettle();
 
-      expect(tester.getSemantics(filter).flagsCollection.isSelected, isTrue);
+      expect(
+        tester.getSemantics(filter).flagsCollection.isSelected,
+        Tristate.isTrue,
+      );
       expect(find.text('V-SEMANTICS-TRANSMISSION'), findsOneWidget);
       expect(find.text('V-SEMANTICS-NO-TRANSMISSION'), findsNothing);
     } finally {
