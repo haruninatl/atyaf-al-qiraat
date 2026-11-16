@@ -12,6 +12,7 @@ Future<void> pumpExplorer(
   WidgetTester tester, {
   required List<VariantExplorerItem> items,
   Future<VariantDetail> Function(String variantId)? detailLoader,
+  double textScaleFactor = 1.0,
 }) async {
   final overrides = [
     variantExplorerItemsProvider.overrideWith((ref) async => items),
@@ -24,7 +25,15 @@ Future<void> pumpExplorer(
   await tester.pumpWidget(
     ProviderScope(
       overrides: overrides,
-      child: const MaterialApp(home: VariantExplorerScreen()),
+      child: MaterialApp(
+        home: const VariantExplorerScreen(),
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            textScaler: TextScaler.linear(textScaleFactor),
+          ),
+          child: child!,
+        ),
+      ),
     ),
   );
   await tester.pumpAndSettle();
@@ -753,6 +762,38 @@ void main() {
     expect(transmissionFilter.selected, isTrue);
     expect(find.text(item.variantCode), findsOneWidget);
     expect(find.text('V-WITHOUT-TRANSMISSION'), findsNothing);
+  });
+
+
+  testWidgets('supports enlarged text and explicit Arabic and English direction',
+      (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await pumpExplorer(
+      tester,
+      textScaleFactor: 1.8,
+      items: const [
+        VariantExplorerItem(
+          id: 'rtl-text-scale',
+          variantCode: 'V-RTL',
+          surahNumber: 1,
+          ayahNumber: 4,
+          readingForms: ['مَالِكِ', 'مَلِكِ'],
+          hasMeaningInsights: false,
+        ),
+      ],
+    );
+
+    final arabicForm = tester.widget<Text>(find.text('مَالِكِ'));
+    expect(arabicForm.textDirection, TextDirection.rtl);
+
+    final location = tester.widget<Text>(find.text('Surah 1 · Ayah 4'));
+    expect(location.textDirection, TextDirection.ltr);
+    expect(find.text('V-RTL'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
 }
