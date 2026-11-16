@@ -952,14 +952,16 @@ void main() {
 
     await openDetail(tester, item);
 
+    await scrollToDetailSection(tester, 'Reading forms');
     final readingFormsHeading = tester.getSemantics(
       find.text('Reading forms').last,
     );
-    final transmissionHeading = tester.getSemantics(
-      find.text('Transmission context'),
-    );
-
     expect(readingFormsHeading.flagsCollection.isHeader, isTrue);
+
+    await scrollToDetailSection(tester, 'Transmission context');
+    final transmissionHeading = tester.getSemantics(
+      find.text('Transmission context').last,
+    );
     expect(transmissionHeading.flagsCollection.isHeader, isTrue);
   });
 
