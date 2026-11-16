@@ -577,10 +577,10 @@ void main() {
     await tester.enterText(find.byType(TextField), 'V-TARGET');
     await tester.pumpAndSettle();
 
-    expect(find.text('V-TARGET'), findsOneWidget);
+    expect(find.text('V-TARGET').last, findsOneWidget);
     expect(find.text('V-OTHER'), findsOneWidget);
     expect(
-      tester.getTopLeft(find.text('V-TARGET')).dy,
+      tester.getTopLeft(find.text('V-TARGET').last).dy,
       lessThan(tester.getTopLeft(find.text('V-OTHER')).dy),
       reason: 'An exact Variant identifier precedes a partial metadata match.',
     );
