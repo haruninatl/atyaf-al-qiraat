@@ -165,6 +165,7 @@ class _VariantExplorerScreenState
                 textInputAction: TextInputAction.search,
                 onChanged: (value) => setState(() => _query = value),
                 decoration: InputDecoration(
+                  labelText: 'Search Variants',
                   hintText: 'Search locations, reading forms, or descriptions',
                   prefixIcon: const Icon(Icons.search_rounded),
                   suffixIcon: _query.isEmpty
