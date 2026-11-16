@@ -816,17 +816,23 @@ class _MetadataPill extends StatelessWidget {
   final String label;
 
   @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-        decoration: BoxDecoration(
-          color: AtyafColors.backgroundElevated,
-          borderRadius: BorderRadius.circular(30),
-        ),
-        child: Text(
-          label,
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: AtyafColors.textSecondary,
-              ),
+  Widget build(BuildContext context) => Semantics(
+        container: true,
+        label: label,
+        child: ExcludeSemantics(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+            decoration: BoxDecoration(
+              color: AtyafColors.backgroundElevated,
+              borderRadius: BorderRadius.circular(30),
+            ),
+            child: Text(
+              label,
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: AtyafColors.textSecondary,
+                  ),
+            ),
+          ),
         ),
       );
 }
