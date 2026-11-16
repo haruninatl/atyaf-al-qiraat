@@ -119,4 +119,27 @@ void main() {
     // Search metadata is derived; original scholarly reading text is untouched.
     expect(items.single.readingForms, contains('مَالِكِ'));
   });
+
+  test('orders Variants deterministically by Qur'anic location', () async {
+    await database.customStatement(
+      "INSERT INTO ayahs (id, surah_number, ayah_number, arabic_text, created_at) "
+      "VALUES ('ayah-later', 2, 3, '...', '2026-11-15'), "
+      "('ayah-earlier', 1, 4, '...', '2026-11-15'), "
+      "('ayah-same-location', 1, 4, '...', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO variants (id, ayah_id, variant_code, created_at, updated_at) "
+      "VALUES ('variant-later', 'ayah-later', 'V-003', '2026-11-15', '2026-11-15'), "
+      "('variant-z', 'ayah-earlier', 'V-002', '2026-11-15', '2026-11-15'), "
+      "('variant-a', 'ayah-same-location', 'V-001', '2026-11-15', '2026-11-15')",
+    );
+
+    final items = await VariantExplorerRepository(database).loadItems();
+
+    expect(
+      items.map((item) => item.id).toList(),
+      ['variant-a', 'variant-z', 'variant-later'],
+    );
+  });
+
 }
