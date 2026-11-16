@@ -951,17 +951,24 @@ void main() {
 
       await openDetail(tester, item);
 
-      await scrollToDetailSection(tester, 'Reading forms');
-      final readingFormsHeading = tester.getSemantics(
-        find.text('Reading forms').last,
-      );
-      expect(readingFormsHeading.flagsCollection.isHeader, isTrue);
+      const sectionTitles = [
+        'Variant and Qur’anic context',
+        'Reading forms',
+        'Transmission context',
+        'Meaning Insights',
+        'Related Rules',
+        'References and scholarly evidence',
+      ];
 
-      await scrollToDetailSection(tester, 'Transmission context');
-      final transmissionHeading = tester.getSemantics(
-        find.text('Transmission context').last,
-      );
-      expect(transmissionHeading.flagsCollection.isHeader, isTrue);
+      for (final title in sectionTitles) {
+        await scrollToDetailSection(tester, title);
+        final heading = tester.getSemantics(find.text(title).last);
+        expect(
+          heading.flagsCollection.isHeader,
+          isTrue,
+          reason: '$title should be exposed as a screen-reader heading',
+        );
+      }
     } finally {
       semanticsHandle.dispose();
     }
