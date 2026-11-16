@@ -642,4 +642,47 @@ void main() {
     expect(find.text('No Variants match these filters.'), findsNothing);
   });
 
+
+  testWidgets('Explorer adapts without layout overflow on phone and tablet widths',
+      (tester) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    const items = [
+      VariantExplorerItem(
+        id: 'phone-tablet-variant',
+        variantCode: 'V-RESPONSIVE',
+        surahNumber: 1,
+        ayahNumber: 4,
+        readingForms: ['مَالِكِ', 'مَلِكِ'],
+        hasMeaningInsights: true,
+        hasTransmissionInfo: true,
+      ),
+      VariantExplorerItem(
+        id: 'phone-tablet-variant-2',
+        variantCode: 'V-RESPONSIVE-2',
+        surahNumber: 2,
+        ayahNumber: 3,
+        readingForms: ['يَعْلَمُونَ'],
+        hasMeaningInsights: false,
+        hasTransmissionInfo: false,
+      ),
+    ];
+
+    tester.view.physicalSize = const Size(360, 800);
+    await pumpExplorer(tester, items: items);
+
+    expect(find.text('V-RESPONSIVE'), findsOneWidget);
+    expect(find.text('مَالِكِ'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    tester.view.physicalSize = const Size(1200, 900);
+    await tester.pumpAndSettle();
+
+    expect(find.text('V-RESPONSIVE'), findsOneWidget);
+    expect(find.text('Recorded transmission information'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
 }
