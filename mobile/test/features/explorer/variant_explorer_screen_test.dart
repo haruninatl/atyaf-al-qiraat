@@ -939,30 +939,32 @@ void main() {
   testWidgets('exposes Variant Detail section titles as screen-reader headings',
       (tester) async {
     final semanticsHandle = tester.ensureSemantics();
-    addTearDown(semanticsHandle.dispose);
+    try {
+      final item = developmentVariantPreviewItems.firstWhere(
+        (item) => item.id == 'preview-al-fatihah-1-4-malik',
+      );
+      await pumpExplorer(
+        tester,
+        items: [item],
+        detailLoader: (_) async => buildDevelopmentVariantDetailPreview(item),
+      );
 
-    final item = developmentVariantPreviewItems.firstWhere(
-      (item) => item.id == 'preview-al-fatihah-1-4-malik',
-    );
-    await pumpExplorer(
-      tester,
-      items: [item],
-      detailLoader: (_) async => buildDevelopmentVariantDetailPreview(item),
-    );
+      await openDetail(tester, item);
 
-    await openDetail(tester, item);
+      await scrollToDetailSection(tester, 'Reading forms');
+      final readingFormsHeading = tester.getSemantics(
+        find.text('Reading forms').last,
+      );
+      expect(readingFormsHeading.flagsCollection.isHeader, isTrue);
 
-    await scrollToDetailSection(tester, 'Reading forms');
-    final readingFormsHeading = tester.getSemantics(
-      find.text('Reading forms').last,
-    );
-    expect(readingFormsHeading.flagsCollection.isHeader, isTrue);
-
-    await scrollToDetailSection(tester, 'Transmission context');
-    final transmissionHeading = tester.getSemantics(
-      find.text('Transmission context').last,
-    );
-    expect(transmissionHeading.flagsCollection.isHeader, isTrue);
+      await scrollToDetailSection(tester, 'Transmission context');
+      final transmissionHeading = tester.getSemantics(
+        find.text('Transmission context').last,
+      );
+      expect(transmissionHeading.flagsCollection.isHeader, isTrue);
+    } finally {
+      semanticsHandle.dispose();
+    }
   });
 
 }
