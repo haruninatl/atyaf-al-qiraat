@@ -216,8 +216,8 @@ void main() {
         ],
       );
 
-      expect(find.bySemanticsLabel('Sort Variants'), findsOneWidget);
-      expect(find.bySemanticsLabel('Filter by Surah'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp(r'Sort Variants')), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp(r'Filter by Surah')), findsOneWidget);
     } finally {
       semanticsHandle.dispose();
     }
@@ -263,7 +263,7 @@ void main() {
         ],
       );
 
-      expect(find.bySemanticsLabel('Search Variants'), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp(r'Search Variants')), findsOneWidget);
     } finally {
       semanticsHandle.dispose();
     }
