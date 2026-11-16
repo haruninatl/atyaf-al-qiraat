@@ -260,6 +260,59 @@ void main() {
     expect(find.text('V-RULE'), findsNothing);
   });
 
+  testWidgets('does not collapse unapproved Arabic orthographic distinctions',
+      (tester) async {
+    await pumpExplorer(
+      tester,
+      items: const [
+        VariantExplorerItem(
+          id: 'alif-variant',
+          variantCode: 'V-ALIF',
+          surahNumber: 1,
+          ayahNumber: 1,
+          readingForms: ['مَالِكِ'],
+          hasMeaningInsights: false,
+        ),
+        VariantExplorerItem(
+          id: 'no-alif-variant',
+          variantCode: 'V-NO-ALIF',
+          surahNumber: 1,
+          ayahNumber: 2,
+          readingForms: ['مَلِكِ'],
+          hasMeaningInsights: false,
+        ),
+        VariantExplorerItem(
+          id: 'hamzah-variant',
+          variantCode: 'V-HAMZAH',
+          surahNumber: 2,
+          ayahNumber: 1,
+          readingForms: ['أَكَلَ'],
+          hasMeaningInsights: false,
+        ),
+        VariantExplorerItem(
+          id: 'plain-alif-variant',
+          variantCode: 'V-PLAIN-ALIF',
+          surahNumber: 2,
+          ayahNumber: 2,
+          readingForms: ['اَكَلَ'],
+          hasMeaningInsights: false,
+        ),
+      ],
+    );
+
+    final search = find.byType(TextField);
+
+    await tester.enterText(search, 'ملك');
+    await tester.pumpAndSettle();
+    expect(find.text('V-NO-ALIF'), findsOneWidget);
+    expect(find.text('V-ALIF'), findsNothing);
+
+    await tester.enterText(search, 'اكل');
+    await tester.pumpAndSettle();
+    expect(find.text('V-PLAIN-ALIF'), findsOneWidget);
+    expect(find.text('V-HAMZAH'), findsNothing);
+  });
+
   testWidgets('validates all five approved Arabic and location search terms', (tester) async {
     final target = VariantExplorerItem(
       id: 'variant-fatihah-1-4',
