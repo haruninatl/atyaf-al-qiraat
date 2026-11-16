@@ -288,15 +288,18 @@ class _SortFilter extends StatelessWidget {
   final ValueChanged<_VariantSortOrder?> onChanged;
 
   @override
-  Widget build(BuildContext context) => InputDecorator(
-        decoration: const InputDecoration(
-          labelText: 'Sort',
-          contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 2),
-        ),
-        child: DropdownButtonHideUnderline(
-          child: DropdownButton<_VariantSortOrder>(
-            value: selectedSortOrder,
-            isDense: true,
+  Widget build(BuildContext context) => SizedBox(
+        width: 210,
+        child: InputDecorator(
+          decoration: const InputDecoration(
+            labelText: 'Sort',
+            contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+          ),
+          child: DropdownButtonHideUnderline(
+            child: DropdownButton<_VariantSortOrder>(
+              value: selectedSortOrder,
+              isDense: true,
+              isExpanded: true,
             items: const [
               DropdownMenuItem(
                 value: _VariantSortOrder.quranicLocation,
@@ -307,7 +310,8 @@ class _SortFilter extends StatelessWidget {
                 child: Text('Variant code'),
               ),
             ],
-            onChanged: onChanged,
+              onChanged: onChanged,
+            ),
           ),
         ),
       );
