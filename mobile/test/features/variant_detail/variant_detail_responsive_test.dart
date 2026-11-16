@@ -110,15 +110,23 @@ void main() {
       );
 
       expect(find.text('Variant and Qur’anic context'), findsOneWidget);
+      expect(find.text('مَالِكِ يَوْمِ الدِّينِ'), findsWidgets);
+      expect(tester.takeException(), isNull);
+
+      await tester.drag(find.byType(ListView), const Offset(0, -550));
+      await tester.pumpAndSettle();
       expect(find.text('Reading forms'), findsOneWidget);
       expect(find.text('Transmission context'), findsOneWidget);
-      expect(find.text('Meaning Insights'), findsOneWidget);
-      expect(find.text('References and scholarly evidence'), findsOneWidget);
-      expect(find.text('مَالِكِ يَوْمِ الدِّينِ'), findsWidgets);
       expect(tester.takeException(), isNull);
 
       await tester.drag(find.byType(ListView), const Offset(0, -650));
       await tester.pumpAndSettle();
+      expect(find.text('Meaning Insights'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      await tester.drag(find.byType(ListView), const Offset(0, -650));
+      await tester.pumpAndSettle();
+      expect(find.text('References and scholarly evidence'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
