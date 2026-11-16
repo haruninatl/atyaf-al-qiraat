@@ -130,62 +130,71 @@ class VariantCard extends StatelessWidget {
             ),
           ],
           const SizedBox(height: 17),
-          Row(
+          Wrap(
+            spacing: 12,
+            runSpacing: 8,
+            crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Directionality(
-                      textDirection: TextDirection.rtl,
-                      child: Text(
-                        'سورة ${arabicSurahNameForNumber(item.surahNumber) ?? item.surahNumber}',
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                              color: AtyafColors.textSecondary,
-                              fontWeight: FontWeight.w600,
-                            ),
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      'Surah ${item.surahNumber} · Ayah ${item.ayahNumber}',
-                      textDirection: TextDirection.ltr,
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Directionality(
+                    textDirection: TextDirection.rtl,
+                    child: Text(
+                      'سورة ${arabicSurahNameForNumber(item.surahNumber) ?? item.surahNumber}',
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                            color: AtyafColors.textMuted,
-                            fontWeight: FontWeight.w500,
+                            color: AtyafColors.textSecondary,
+                            fontWeight: FontWeight.w600,
+                          ),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    'Surah ${item.surahNumber} · Ayah ${item.ayahNumber}',
+                    textDirection: TextDirection.ltr,
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: AtyafColors.textMuted,
+                          fontWeight: FontWeight.w500,
+                        ),
+                  ),
+                ],
+              ),
+              if (item.hasMeaningInsights)
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.lightbulb_outline_rounded,
+                      size: 15,
+                      color: AtyafColors.meaningPrimary,
+                    ),
+                    const SizedBox(width: 5),
+                    Text(
+                      'Meaning insights',
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            color: AtyafColors.meaningPrimary,
+                            fontWeight: FontWeight.w600,
                           ),
                     ),
                   ],
                 ),
-              ),
-              if (item.hasMeaningInsights) ...[
-                const Icon(
-                  Icons.lightbulb_outline_rounded,
-                  size: 15,
-                  color: AtyafColors.meaningPrimary,
-                ),
-                const SizedBox(width: 5),
-                Text(
-                  'Meaning insights',
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: AtyafColors.meaningPrimary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                ),
-                const SizedBox(width: 10),
-              ],
-              Text(
-                item.variantCode,
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: AtyafColors.textMuted,
-                      fontWeight: FontWeight.w600,
-                    ),
-              ),
-              const SizedBox(width: 4),
-              const Icon(
-                Icons.chevron_right_rounded,
-                size: 18,
-                color: AtyafColors.textMuted,
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    item.variantCode,
+                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                          color: AtyafColors.textMuted,
+                          fontWeight: FontWeight.w600,
+                        ),
+                  ),
+                  const SizedBox(width: 4),
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    size: 18,
+                    color: AtyafColors.textMuted,
+                  ),
+                ],
               ),
             ],
           ),
