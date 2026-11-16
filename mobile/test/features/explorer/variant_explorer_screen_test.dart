@@ -143,6 +143,29 @@ void main() {
     expect(find.text('V-WITHOUT-TRANSMISSION'), findsOneWidget);
   });
 
+  testWidgets('provides a persistent label for the Variant search field', (tester) async {
+    await pumpExplorer(
+      tester,
+      items: const [
+        VariantExplorerItem(
+          id: 'search-label-variant',
+          variantCode: 'V-SEARCH-LABEL',
+          surahNumber: 1,
+          ayahNumber: 4,
+          readingForms: ['مَالِكِ'],
+          hasMeaningInsights: false,
+        ),
+      ],
+    );
+
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.decoration?.labelText, 'Search Variants');
+    expect(
+      field.decoration?.hintText,
+      'Search locations, reading forms, or descriptions',
+    );
+  });
+
   testWidgets('search narrows results without changing source records', (tester) async {
     await pumpExplorer(
       tester,
