@@ -697,7 +697,14 @@ class _ReferenceTile extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
       ),
-      subtitle: author == null ? null : Text(author),
+      subtitle: author == null
+          ? null
+          : Text(
+              author,
+              textDirection: reference.authorAr?.trim().isNotEmpty == true
+                  ? TextDirection.rtl
+                  : TextDirection.ltr,
+            ),
       children: [
         _ReferenceMetadata(reference: reference),
       ],
