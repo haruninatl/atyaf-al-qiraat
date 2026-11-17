@@ -348,15 +348,27 @@ class _HierarchyLine extends StatelessWidget {
             ),
           ),
           Expanded(
-            child: Text(
-              [
-                arabic,
-                if (english?.trim().isNotEmpty == true) english!,
-              ].join(' · '),
-              textDirection: TextDirection.rtl,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AtyafColors.textPrimary,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  arabic,
+                  textDirection: TextDirection.rtl,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: AtyafColors.textPrimary,
+                      ),
+                ),
+                if (english?.trim().isNotEmpty == true) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    english!,
+                    textDirection: TextDirection.ltr,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: AtyafColors.textSecondary,
+                        ),
                   ),
+                ],
+              ],
             ),
           ),
         ],
