@@ -121,9 +121,9 @@ void main() {
         '(id, variant_id, reading_text_ar, created_at) VALUES (?, ?, ?, ?)',
         [
           Variable.withString('reading-large-$index'),
-          const Variable.withString('variant-large'),
+          Variable.withString('variant-large'),
           Variable.withString('نَصٌّ $index'),
-          const Variable.withString('2026-11-14'),
+          Variable.withString('2026-11-14'),
         ],
       );
     }
