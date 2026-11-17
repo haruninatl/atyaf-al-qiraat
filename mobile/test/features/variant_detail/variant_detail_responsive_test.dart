@@ -297,6 +297,16 @@ void main() {
         textScale: 1.0,
       );
 
+      await tester.scrollUntilVisible(
+        find.text('Transmission context'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      final transmissionReading = tester.widget<Text>(
+        find.text('مَالِكِ يَوْمِ الدِّينِ').last,
+      );
+      expect(transmissionReading.textDirection, TextDirection.rtl);
+
       final arabicName = tester.widget<Text>(find.text('نَافِعٌ'));
       final englishName = tester.widget<Text>(find.text('Nafi'));
       final arabicRiwayah = tester.widget<Text>(find.text('وَرْشٌ'));
