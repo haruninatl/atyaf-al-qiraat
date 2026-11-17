@@ -146,46 +146,55 @@ class VariantDetailRepository {
       variables: claimVariables,
     ).get();
 
-    final claims = <ScholarlyClaimDetail>[];
-    for (final claim in claimRows) {
-      final claimId = claim.read<String>('id');
-      final referenceRows = await _database.customSelect(
-        'SELECT ref.id, ref.title_ar, ref.title_en, ref.author_ar, ref.author_en, '
-        'ref.edition, ref.publisher, ref.publication_year, ref.volume, ref.page, '
-        'ref.source_locator, cr.citation_detail, cr.quotation_ar, cr.quotation_en '
-        'FROM claim_references cr INNER JOIN "references" ref ON ref.id = cr.reference_id '
-        'WHERE cr.claim_id = ? ORDER BY ref.title_ar, ref.title_en',
-        variables: [Variable.withString(claimId)],
-      ).get();
-      claims.add(ScholarlyClaimDetail(
-        id: claimId,
-        claimType: claim.read<String>('claim_type'),
-        subjectId: claim.read<String>('subject_id'),
-        subjectLabel: claim.read<String>('subject_label'),
-        textAr: claim.read<String?>('claim_text_ar'),
-        textEn: claim.read<String?>('claim_text_en'),
-        verificationStatus: claim.read<String>('verification_status'),
-        references: [
-          for (final row in referenceRows)
-            ScholarlyReferenceDetail(
-              id: row.read<String>('id'),
-              titleAr: row.read<String?>('title_ar'),
-              titleEn: row.read<String?>('title_en'),
-              authorAr: row.read<String?>('author_ar'),
-              authorEn: row.read<String?>('author_en'),
-              edition: row.read<String?>('edition'),
-              publisher: row.read<String?>('publisher'),
-              publicationYear: row.read<String?>('publication_year'),
-              volume: row.read<String?>('volume'),
-              page: row.read<String?>('page'),
-              sourceLocator: row.read<String?>('source_locator'),
-              citationDetail: row.read<String?>('citation_detail'),
-              quotationAr: row.read<String?>('quotation_ar'),
-              quotationEn: row.read<String?>('quotation_en'),
-            ),
-        ],
-      ));
+    final referenceRows = await _database.customSelect(
+      'SELECT sc.id AS claim_id, ref.id, ref.title_ar, ref.title_en, '
+      'ref.author_ar, ref.author_en, ref.edition, ref.publisher, '
+      'ref.publication_year, ref.volume, ref.page, ref.source_locator, '
+      'cr.citation_detail, cr.quotation_ar, cr.quotation_en '
+      'FROM scholarly_claims sc '
+      'INNER JOIN claim_references cr ON cr.claim_id = sc.id '
+      'INNER JOIN "references" ref ON ref.id = cr.reference_id '
+      'WHERE ${claimConditions.join(' OR ')} '
+      'ORDER BY sc.id, ref.title_ar, ref.title_en',
+      variables: claimVariables,
+    ).get();
+    final referencesByClaimId = <String, List<ScholarlyReferenceDetail>>{};
+    for (final row in referenceRows) {
+      referencesByClaimId
+          .putIfAbsent(row.read<String>('claim_id'), () => [])
+          .add(ScholarlyReferenceDetail(
+            id: row.read<String>('id'),
+            titleAr: row.read<String?>('title_ar'),
+            titleEn: row.read<String?>('title_en'),
+            authorAr: row.read<String?>('author_ar'),
+            authorEn: row.read<String?>('author_en'),
+            edition: row.read<String?>('edition'),
+            publisher: row.read<String?>('publisher'),
+            publicationYear: row.read<String?>('publication_year'),
+            volume: row.read<String?>('volume'),
+            page: row.read<String?>('page'),
+            sourceLocator: row.read<String?>('source_locator'),
+            citationDetail: row.read<String?>('citation_detail'),
+            quotationAr: row.read<String?>('quotation_ar'),
+            quotationEn: row.read<String?>('quotation_en'),
+          ));
     }
+
+    final claims = [
+      for (final claim in claimRows)
+        ScholarlyClaimDetail(
+          id: claim.read<String>('id'),
+          claimType: claim.read<String>('claim_type'),
+          subjectId: claim.read<String>('subject_id'),
+          subjectLabel: claim.read<String>('subject_label'),
+          textAr: claim.read<String?>('claim_text_ar'),
+          textEn: claim.read<String?>('claim_text_en'),
+          verificationStatus: claim.read<String>('verification_status'),
+          references: List.unmodifiable(
+            referencesByClaimId[claim.read<String>('id')] ?? const [],
+          ),
+        ),
+    ];
 
     return VariantDetail(
       id: variant.read<String>('id'),
