@@ -190,6 +190,52 @@ void main() {
     }
   });
 
+  testWidgets('exposes the Meaning Insight filter selected state to screen readers', (tester) async {
+    final semanticsHandle = tester.ensureSemantics();
+    try {
+      await pumpExplorer(
+        tester,
+        items: const [
+          VariantExplorerItem(
+            id: 'with-meaning-insight',
+            variantCode: 'V-SEMANTICS-MEANING',
+            surahNumber: 1,
+            ayahNumber: 4,
+            readingForms: ['مَالِكِ'],
+            hasMeaningInsights: true,
+          ),
+          VariantExplorerItem(
+            id: 'without-meaning-insight',
+            variantCode: 'V-SEMANTICS-NO-MEANING',
+            surahNumber: 2,
+            ayahNumber: 3,
+            readingForms: ['يَعْلَمُونَ'],
+            hasMeaningInsights: false,
+          ),
+        ],
+      );
+
+      final filter = find.bySemanticsLabel('Documented Meaning Insights');
+      expect(filter, findsOneWidget);
+      expect(
+        tester.getSemantics(filter).flagsCollection.isSelected.toString(),
+        'Tristate.isFalse',
+      );
+
+      await tester.tap(find.text('Documented Meaning Insights'));
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.getSemantics(filter).flagsCollection.isSelected.toString(),
+        'Tristate.isTrue',
+      );
+      expect(find.text('V-SEMANTICS-MEANING'), findsOneWidget);
+      expect(find.text('V-SEMANTICS-NO-MEANING'), findsNothing);
+    } finally {
+      semanticsHandle.dispose();
+    }
+  });
+
   testWidgets('exposes sort and Surah filter labels to screen readers',
       (tester) async {
     final semanticsHandle = tester.ensureSemantics();
