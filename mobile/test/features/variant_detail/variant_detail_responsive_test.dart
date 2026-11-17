@@ -793,7 +793,6 @@ void main() {
     testWidgets('announces scholarly reference expansion state to assistive technology',
         (tester) async {
       final semantics = tester.ensureSemantics();
-      addTearDown(semantics.dispose);
 
       await _pumpDetail(
         tester,
@@ -841,6 +840,7 @@ void main() {
         'Tristate.isTrue',
       );
       expect(tester.takeException(), isNull);
+      semantics.dispose();
     });
 
     testWidgets('renders without layout exceptions at tablet width',
