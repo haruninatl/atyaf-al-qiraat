@@ -82,8 +82,16 @@ final _detail = VariantDetail(
           titleAr: 'مَرْجِعٌ تَجْرِيبِيٌّ',
           titleEn: 'Test reference',
           authorAr: 'مُؤَلِّفٌ',
+          authorEn: 'Test author',
+          edition: 'Second edition',
+          publisher: 'Test scholarly publisher',
+          publicationYear: '2001',
+          volume: '2',
           page: '١٢',
+          sourceLocator: 'Printed source locator',
+          citationDetail: 'Chapter 3, section 2',
           quotationAr: 'اقْتِبَاسٌ عَرَبِيٌّ.',
+          quotationEn: 'An English translation of the quotation.',
         ),
       ],
     ),
@@ -250,8 +258,19 @@ void main() {
       await tester.tap(referenceHeader);
       await tester.pumpAndSettle();
 
-      expect(find.text('Page: ١٢'), findsOneWidget);
-      expect(find.text('اقْتِبَاسٌ عَرَبِيٌّ.'), findsOneWidget);
+      for (final detail in [
+        'Edition: Second edition',
+        'Publisher: Test scholarly publisher',
+        'Year: 2001',
+        'Volume: 2',
+        'Page: ١٢',
+        'Source locator: Printed source locator',
+        'Citation: Chapter 3, section 2',
+        'اقْتِبَاسٌ عَرَبِيٌّ.',
+        'An English translation of the quotation.',
+      ]) {
+        expect(find.text(detail), findsOneWidget, reason: detail);
+      }
       expect(tester.takeException(), isNull);
 
       await tester.tap(referenceHeader);
