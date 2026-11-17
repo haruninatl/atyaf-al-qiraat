@@ -287,6 +287,50 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('sets Variant description direction from its source language',
+        (tester) async {
+      await _pumpDetail(
+        tester,
+        width: 800,
+        height: 1000,
+        textScale: 1.0,
+      );
+
+      final englishDescription =
+          tester.widget<Text>(find.text('A representative Variant detail fixture.'));
+      expect(englishDescription.textDirection, TextDirection.ltr);
+
+      final arabicDetail = VariantDetail(
+        id: _detail.id,
+        variantCode: _detail.variantCode,
+        surahNumber: _detail.surahNumber,
+        ayahNumber: _detail.ayahNumber,
+        ayahTextAr: _detail.ayahTextAr,
+        descriptionAr: 'وَصْفٌ عَرَبِيٌّ لِلِاخْتِلَافِ الْقِرَائِيِّ.',
+        readings: _detail.readings,
+        insights: _detail.insights,
+        rules: _detail.rules,
+        claims: _detail.claims,
+      );
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            variantDetailProvider(_variantId).overrideWith((ref) async => arabicDetail),
+          ],
+          child: const MaterialApp(
+            home: VariantDetailScreen(variantId: _variantId),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final arabicDescription = tester.widget<Text>(
+        find.text('وَصْفٌ عَرَبِيٌّ لِلِاخْتِلَافِ الْقِرَائِيِّ.'),
+      );
+      expect(arabicDescription.textDirection, TextDirection.rtl);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('keeps Arabic and English scholarly author names in their own directions',
         (tester) async {
       await _pumpDetail(
