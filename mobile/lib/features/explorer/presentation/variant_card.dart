@@ -13,9 +13,10 @@ class VariantCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final description = item.descriptionEn?.trim().isNotEmpty == true
-        ? item.descriptionEn
-        : item.descriptionAr;
+    final hasEnglishDescription =
+        item.descriptionEn?.trim().isNotEmpty == true;
+    final description =
+        hasEnglishDescription ? item.descriptionEn : item.descriptionAr;
 
     return Material(
       color: Colors.transparent,
@@ -123,6 +124,8 @@ class VariantCard extends StatelessWidget {
             const SizedBox(height: 16),
             Text(
               description!,
+              textDirection:
+                  hasEnglishDescription ? TextDirection.ltr : TextDirection.rtl,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     color: AtyafColors.textSecondary,
                     height: 1.5,
