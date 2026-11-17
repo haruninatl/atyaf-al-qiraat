@@ -822,10 +822,6 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        tester.getSemantics(referenceHeader).flagsCollection.hasExpandedState,
-        isTrue,
-      );
-      expect(
         tester.getSemantics(referenceHeader).flagsCollection.isExpanded.toString(),
         'Tristate.isFalse',
       );
