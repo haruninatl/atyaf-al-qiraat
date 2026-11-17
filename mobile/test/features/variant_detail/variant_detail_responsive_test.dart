@@ -199,12 +199,19 @@ void main() {
         find.text('A source-linked tafsir discussion for this insight.'),
         findsOneWidget,
       );
-      expect(find.text('مَصْدَرٌ تَفْسِيرِيٌّ'), findsOneWidget);
+      final sourceTitle = find.text('مَصْدَرٌ تَفْسِيرِيٌّ');
       await tester.scrollUntilVisible(
-        find.text('Page: ١٠٧'),
+        sourceTitle,
         300,
         scrollable: scrollable,
       );
+      expect(sourceTitle, findsOneWidget);
+      final sourceHeader = find.ancestor(
+        of: sourceTitle,
+        matching: find.byType(ListTile),
+      ).first;
+      await tester.tap(sourceHeader);
+      await tester.pumpAndSettle();
       expect(find.text('Page: ١٠٧'), findsOneWidget);
       expect(find.text('اقْتِبَاسٌ مُرْتَبِطٌ بِالْمُلَاحَظَةِ.'), findsOneWidget);
       expect(tester.takeException(), isNull);
