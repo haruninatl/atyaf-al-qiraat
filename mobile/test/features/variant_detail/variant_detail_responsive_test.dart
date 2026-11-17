@@ -168,22 +168,22 @@ void main() {
       );
 
       final scrollable = find.byType(Scrollable).first;
-      final referenceTitle = find.text('مَرْجِعٌ تَجْرِيبِيٌّ');
+      final expansionTile = find.byType(ExpansionTile).first;
       await tester.scrollUntilVisible(
-        referenceTitle,
+        expansionTile,
         300,
         scrollable: scrollable,
       );
 
       expect(find.text('Page: ١٢'), findsNothing);
-      await tester.tap(find.byType(ExpansionTile).first);
+      await tester.tap(expansionTile);
       await tester.pumpAndSettle();
 
       expect(find.text('Page: ١٢'), findsOneWidget);
       expect(find.text('اقْتِبَاسٌ عَرَبِيٌّ.'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
-      await tester.tap(find.byType(ExpansionTile).first);
+      await tester.tap(expansionTile);
       await tester.pumpAndSettle();
 
       expect(find.text('Page: ١٢'), findsNothing);
