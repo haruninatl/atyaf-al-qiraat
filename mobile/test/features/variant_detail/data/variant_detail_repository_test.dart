@@ -73,6 +73,14 @@ void main() {
       "INSERT INTO claim_references (claim_id, reference_id, quotation_ar) "
       "VALUES ('claim-reading', 'ref-1', 'قرأ ...')",
     );
+    await database.customStatement(
+      "INSERT INTO \"references\" (id, title_ar, author_ar, page, created_at) "
+      "VALUES ('ref-2', 'جَامِعُ الْبَيَان', 'الطَّبَرِيّ', '١٠٧', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO claim_references (claim_id, reference_id, quotation_ar) "
+      "VALUES ('claim-insight', 'ref-2', 'قول المفسر ...')",
+    );
 
     final detail = await repository.load('variant-1');
 
@@ -99,7 +107,11 @@ void main() {
     expect(readingClaim.references.single.quotationAr, 'قرأ ...');
 
     final insightClaim = detail.claims.singleWhere((claim) => claim.id == 'claim-insight');
-    expect(insightClaim.references, isEmpty);
+    expect(insightClaim.references, hasLength(1));
+    expect(insightClaim.references.single.id, 'ref-2');
+    expect(insightClaim.references.single.titleAr, 'جَامِعُ الْبَيَان');
+    expect(insightClaim.references.single.quotationAr, 'قول المفسر ...');
+    expect(readingClaim.references.map((reference) => reference.id), ['ref-1']);
   });
 
 
