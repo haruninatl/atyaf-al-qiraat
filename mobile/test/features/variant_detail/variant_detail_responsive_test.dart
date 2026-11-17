@@ -372,6 +372,64 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('keeps English Meaning Insight and evidence text left-to-right',
+        (tester) async {
+      await _pumpDetail(
+        tester,
+        width: 800,
+        height: 1000,
+        textScale: 1.0,
+      );
+
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text('Meaning Insights'),
+        300,
+        scrollable: scrollable,
+      );
+
+      expect(
+        tester
+            .widget<Text>(find.text('A representative linguistic observation.'))
+            .textDirection,
+        TextDirection.ltr,
+      );
+      expect(
+        tester
+            .widget<Text>(find.text('A source-linked tafsir discussion for this insight.'))
+            .textDirection,
+        TextDirection.ltr,
+      );
+
+      await tester.scrollUntilVisible(
+        find.text('References and scholarly evidence'),
+        300,
+        scrollable: scrollable,
+      );
+      final referenceTitle = find.text('مَرْجِعٌ تَجْرِيبِيٌّ');
+      await tester.scrollUntilVisible(
+        referenceTitle,
+        300,
+        scrollable: scrollable,
+      );
+      final referenceHeader = find.ancestor(
+        of: referenceTitle,
+        matching: find.byType(ListTile),
+      ).first;
+      await tester.ensureVisible(referenceHeader);
+      await tester.pumpAndSettle();
+      await tester.tap(referenceHeader);
+      await tester.pumpAndSettle();
+
+      expect(
+        tester
+            .widget<Text>(find.text('An English translation of the quotation.'))
+            .textDirection,
+        TextDirection.ltr,
+      );
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('keeps reading forms explicitly right-to-left', (tester) async {
       await _pumpDetail(
         tester,
