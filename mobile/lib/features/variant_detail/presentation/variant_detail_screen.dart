@@ -681,10 +681,14 @@ class _ReferenceTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final title = reference.titleAr?.trim().isNotEmpty == true
         ? reference.titleAr!
-        : reference.titleEn ?? 'Untitled reference';
+        : reference.titleEn?.trim().isNotEmpty == true
+            ? reference.titleEn!
+            : 'Untitled reference';
     final author = reference.authorAr?.trim().isNotEmpty == true
         ? reference.authorAr
-        : reference.authorEn;
+        : reference.authorEn?.trim().isNotEmpty == true
+            ? reference.authorEn
+            : null;
 
     return Material(
       color: Colors.transparent,
