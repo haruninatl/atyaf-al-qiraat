@@ -1332,4 +1332,42 @@ void main() {
   });
 
 
+  testWidgets('sets search input direction for Arabic and English queries',
+      (tester) async {
+    await pumpExplorer(
+      tester,
+      items: const [
+        VariantExplorerItem(
+          id: 'search-direction',
+          variantCode: 'V-SEARCH-DIRECTION',
+          surahNumber: 1,
+          ayahNumber: 4,
+          readingForms: ['مَالِكِ'],
+          hasMeaningInsights: false,
+        ),
+      ],
+    );
+
+    final field = find.byType(TextField);
+    expect(
+      tester.widget<TextField>(field).textDirection,
+      TextDirection.ltr,
+    );
+
+    await tester.enterText(field, 'مالك');
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<TextField>(field).textDirection,
+      TextDirection.rtl,
+    );
+
+    await tester.enterText(field, 'Malik');
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<TextField>(field).textDirection,
+      TextDirection.ltr,
+    );
+  });
+
+
 }
