@@ -275,12 +275,16 @@ class _TransmissionSection extends StatelessWidget {
                 for (final reading in readings)
                   if (reading.transmissions.isNotEmpty) ...[
                     Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        reading.textAr,
-                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                              color: AtyafColors.textSecondary,
-                            ),
+                      alignment: Alignment.centerRight,
+                      child: Directionality(
+                        textDirection: TextDirection.rtl,
+                        child: Text(
+                          reading.textAr,
+                          textAlign: TextAlign.right,
+                          style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                                color: AtyafColors.textSecondary,
+                              ),
+                        ),
                       ),
                     ),
                     const SizedBox(height: 8),
