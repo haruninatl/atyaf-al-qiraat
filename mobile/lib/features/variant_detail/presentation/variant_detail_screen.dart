@@ -461,6 +461,7 @@ class _MeaningInsightsSection extends StatelessWidget {
                             const SizedBox(height: 8),
                             Text(
                               insight.explanationEn!,
+                              textDirection: TextDirection.ltr,
                               style: Theme.of(context)
                                   .textTheme
                                   .bodyMedium
@@ -652,6 +653,7 @@ class _ClaimEvidenceTile extends StatelessWidget {
               const SizedBox(height: 8),
               Text(
                 claim.textEn!,
+                textDirection: TextDirection.ltr,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       height: 1.5,
                       color: AtyafColors.textSecondary,
@@ -772,7 +774,10 @@ class _ReferenceMetadata extends StatelessWidget {
         if (reference.quotationEn?.trim().isNotEmpty == true) ...[
           const SizedBox(height: 8),
           const Text('Translation / note'),
-          Text(reference.quotationEn!),
+          Text(
+            reference.quotationEn!,
+            textDirection: TextDirection.ltr,
+          ),
         ],
         if (details.isEmpty &&
             reference.quotationAr?.trim().isNotEmpty != true &&
