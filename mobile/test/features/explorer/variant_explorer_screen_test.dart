@@ -1410,4 +1410,51 @@ void main() {
   });
 
 
+  testWidgets('ranks exact Qur’anic locations entered with Arabic numerals',
+      (tester) async {
+    await pumpExplorer(
+      tester,
+      items: const [
+        VariantExplorerItem(
+          id: 'partial-arabic-numeral-location',
+          variantCode: 'V-PARTIAL-ARABIC-NUMERAL',
+          surahNumber: 2,
+          ayahNumber: 8,
+          readingForms: ['قِرَاءَةٌ'],
+          hasMeaningInsights: false,
+          searchableMetadata: [
+            '١:٤ appears in a source note',
+            'الفاتحة ٤ appears in a source note',
+            'سورة الفاتحة ۴ appears in a source note',
+          ],
+        ),
+        VariantExplorerItem(
+          id: 'exact-arabic-numeral-location',
+          variantCode: 'V-EXACT-ARABIC-NUMERAL',
+          surahNumber: 1,
+          ayahNumber: 4,
+          readingForms: ['مَالِكِ'],
+          hasMeaningInsights: false,
+        ),
+      ],
+    );
+
+    final search = find.byType(TextField);
+    for (final query in ['١:٤', 'الفاتحة ٤', 'سورة الفاتحة ۴']) {
+      await tester.enterText(search, query);
+      await tester.pumpAndSettle();
+
+      expect(find.text('V-EXACT-ARABIC-NUMERAL'), findsOneWidget,
+          reason: 'query: $query');
+      expect(find.text('V-PARTIAL-ARABIC-NUMERAL'), findsOneWidget,
+          reason: 'query: $query');
+      expect(
+        tester.getTopLeft(find.text('V-EXACT-ARABIC-NUMERAL')).dy,
+        lessThan(tester.getTopLeft(find.text('V-PARTIAL-ARABIC-NUMERAL')).dy),
+        reason: 'Exact Qur’anic location should rank first for $query.',
+      );
+    }
+  });
+
+
 }
