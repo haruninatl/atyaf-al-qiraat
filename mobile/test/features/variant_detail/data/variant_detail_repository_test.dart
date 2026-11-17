@@ -102,6 +102,47 @@ void main() {
     expect(insightClaim.references, isEmpty);
   });
 
+
+  test('loads large reading collections without SQLite bind-variable overflow',
+      () async {
+    await database.customStatement(
+      "INSERT INTO ayahs (id, surah_number, ayah_number, arabic_text, created_at) "
+      "VALUES ('ayah-large', 1, 1, 'بِسْمِ اللَّهِ', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO variants (id, ayah_id, variant_code, created_at, updated_at) "
+      "VALUES ('variant-large', 'ayah-large', 'V-LARGE', '2026-11-14', '2026-11-14')",
+    );
+
+    for (var index = 0; index < 1100; index++) {
+      await database.customStatement(
+        'INSERT INTO variant_readings '
+        '(id, variant_id, reading_text_ar, created_at) VALUES (?, ?, ?, ?)',
+        [
+          Variable.withString('reading-large-$index'),
+          const Variable.withString('variant-large'),
+          Variable.withString('نَصٌّ $index'),
+          const Variable.withString('2026-11-14'),
+        ],
+      );
+    }
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, variant_reading_id, claim_text_en, verification_status, created_at) "
+      "VALUES ('claim-large-reading', 'reading_attribution', "
+      "'reading-large-1099', 'Large collection claim.', 'unreviewed', '2026-11-14')",
+    );
+
+    final detail = await repository.load('variant-large');
+
+    expect(detail, isNotNull);
+    expect(detail!.readings, hasLength(1100));
+    expect(
+      detail.claims.single.id,
+      'claim-large-reading',
+    );
+  });
+
   test('returns null when a Variant is not in the local database', () async {
     expect(await repository.load('missing-variant'), isNull);
   });
