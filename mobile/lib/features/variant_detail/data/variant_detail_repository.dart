@@ -43,11 +43,8 @@ class VariantDetailRepository {
       'WHERE variant_id = ? ORDER BY created_at, id',
       variables: [Variable.withString(variantId)],
     ).get();
-    final readingIds = readingRows.map((row) => row.read<String>('id')).toList();
-
     final transmissionByReading = <String, List<TransmissionDetail>>{};
-    if (readingIds.isNotEmpty) {
-      final placeholders = List.filled(readingIds.length, '?').join(', ');
+    if (readingRows.isNotEmpty) {
       final rows = await _database.customSelect(
         'SELECT ta.id AS association_id, ta.variant_reading_id, '
         'q.name_ar AS qari_name_ar, q.name_en AS qari_name_en, '
@@ -57,9 +54,10 @@ class VariantDetailRepository {
         'INNER JOIN turuq t ON t.id = ta.tariq_id '
         'INNER JOIN riwayat r ON r.id = t.riwayah_id '
         'INNER JOIN qaris q ON q.id = r.qari_id '
-        'WHERE ta.variant_reading_id IN ($placeholders) '
+        'WHERE ta.variant_reading_id IN '
+        '(SELECT id FROM variant_readings WHERE variant_id = ?) '
         'ORDER BY q.canonical_order, r.name_ar, t.name_ar',
-        variables: readingIds.map(Variable.withString).toList(),
+        variables: [Variable.withString(variantId)],
       ).get();
       for (final row in rows) {
         transmissionByReading
@@ -94,32 +92,25 @@ class VariantDetailRepository {
       'WHERE variant_id = ? ORDER BY created_at, id',
       variables: [Variable.withString(variantId)],
     ).get();
-    final insightIds = insightRows.map((row) => row.read<String>('id')).toList();
-
     final ruleRows = await _database.customSelect(
       'SELECT r.id, r.name_ar, r.name_en, r.description_ar, r.description_en '
       'FROM variant_rules vr INNER JOIN rules r ON r.id = vr.rule_id '
       'WHERE vr.variant_id = ? ORDER BY r.name_ar',
       variables: [Variable.withString(variantId)],
     ).get();
-    final ruleIds = ruleRows.map((row) => row.read<String>('id')).toList();
-
-    final transmissionIds = transmissionByReading.values
-        .expand((associations) => associations)
-        .map((association) => association.associationId)
-        .toList();
-
     final claimConditions = <String>[
       'sc.variant_id = ?',
       'sc.ayah_id = ?',
-      if (readingIds.isNotEmpty)
-        'sc.variant_reading_id IN (${List.filled(readingIds.length, '?').join(', ')})',
-      if (insightIds.isNotEmpty)
-        'sc.meaning_insight_id IN (${List.filled(insightIds.length, '?').join(', ')})',
-      if (ruleIds.isNotEmpty)
-        'sc.rule_id IN (${List.filled(ruleIds.length, '?').join(', ')})',
-      if (transmissionIds.isNotEmpty)
-        'sc.transmission_association_id IN (${List.filled(transmissionIds.length, '?').join(', ')})',
+      'sc.variant_reading_id IN '
+          '(SELECT id FROM variant_readings WHERE variant_id = ?)',
+      'sc.meaning_insight_id IN '
+          '(SELECT id FROM meaning_insights WHERE variant_id = ?)',
+      'sc.rule_id IN '
+          '(SELECT rule_id FROM variant_rules WHERE variant_id = ?)',
+      'sc.transmission_association_id IN '
+          '(SELECT ta.id FROM transmission_associations ta '
+          'INNER JOIN variant_readings vr ON vr.id = ta.variant_reading_id '
+          'WHERE vr.variant_id = ?)',
       'sc.qari_id IN (SELECT DISTINCT q.id FROM qaris q '
           'INNER JOIN riwayat r ON r.qari_id = q.id '
           'INNER JOIN turuq t ON t.riwayah_id = r.id '
@@ -131,11 +122,7 @@ class VariantDetailRepository {
       Variable.withString(variantId),
       Variable.withString(variant.read<String>('ayah_id')),
     ];
-    claimVariables.addAll(readingIds.map(Variable.withString));
-    claimVariables.addAll(insightIds.map(Variable.withString));
-    claimVariables.addAll(ruleIds.map(Variable.withString));
-    claimVariables.addAll(transmissionIds.map(Variable.withString));
-    claimVariables.add(Variable.withString(variantId));
+    claimVariables.addAll(List.filled(5, Variable.withString(variantId)));
 
     final claimRows = await _database.customSelect(
       'SELECT sc.id, sc.claim_type, sc.claim_text_ar, sc.claim_text_en, '
