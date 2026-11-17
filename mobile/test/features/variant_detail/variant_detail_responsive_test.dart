@@ -175,22 +175,26 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final expansionTile = find.byType(ExpansionTile).first;
+      final referenceTitle = find.text('مَرْجِعٌ تَجْرِيبِيٌّ');
       await tester.scrollUntilVisible(
-        find.text('مَرْجِعٌ تَجْرِيبِيٌّ'),
+        referenceTitle,
         300,
         scrollable: scrollable,
       );
+      final referenceHeader = find.ancestor(
+        of: referenceTitle,
+        matching: find.byType(ListTile),
+      ).first;
 
       expect(find.text('Page: ١٢'), findsNothing);
-      await tester.tap(expansionTile);
+      await tester.tap(referenceHeader);
       await tester.pumpAndSettle();
 
       expect(find.text('Page: ١٢'), findsOneWidget);
       expect(find.text('اقْتِبَاسٌ عَرَبِيٌّ.'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
-      await tester.tap(expansionTile);
+      await tester.tap(referenceHeader);
       await tester.pumpAndSettle();
 
       expect(find.text('Page: ١٢'), findsNothing);
