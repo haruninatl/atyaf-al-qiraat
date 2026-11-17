@@ -839,6 +839,14 @@ void main() {
         tester.getSemantics(expansionSemantics).flagsCollection.isExpanded.toString(),
         'Tristate.isTrue',
       );
+
+      await tester.tap(referenceHeader);
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.getSemantics(expansionSemantics).flagsCollection.isExpanded.toString(),
+        'Tristate.isFalse',
+      );
       expect(tester.takeException(), isNull);
       semantics.dispose();
     });
