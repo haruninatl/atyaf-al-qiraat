@@ -280,6 +280,31 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('keeps Arabic and English transmission names in their own text directions',
+        (tester) async {
+      await _pumpDetail(
+        tester,
+        width: 800,
+        height: 1000,
+        textScale: 1.0,
+      );
+
+      final arabicName = tester.widget<Text>(find.text('نَافِعٌ'));
+      final englishName = tester.widget<Text>(find.text('Nafi'));
+      final arabicRiwayah = tester.widget<Text>(find.text('وَرْشٌ'));
+      final englishRiwayah = tester.widget<Text>(find.text('Warsh'));
+      final arabicTariq = tester.widget<Text>(find.text('الْأَزْرَقُ'));
+      final englishTariq = tester.widget<Text>(find.text('al-Azraq'));
+
+      expect(arabicName.textDirection, TextDirection.rtl);
+      expect(englishName.textDirection, TextDirection.ltr);
+      expect(arabicRiwayah.textDirection, TextDirection.rtl);
+      expect(englishRiwayah.textDirection, TextDirection.ltr);
+      expect(arabicTariq.textDirection, TextDirection.rtl);
+      expect(englishTariq.textDirection, TextDirection.ltr);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('renders without layout exceptions at tablet width',
         (tester) async {
       await _pumpDetail(
