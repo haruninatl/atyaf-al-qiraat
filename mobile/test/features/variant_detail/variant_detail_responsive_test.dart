@@ -822,26 +822,20 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        tester.getSemantics(referenceHeader).hasFlag(
-              SemanticsFlag.hasExpandedState,
-            ),
+        tester.getSemantics(referenceHeader).flagsCollection.hasExpandedState,
         isTrue,
       );
       expect(
-        tester.getSemantics(referenceHeader).hasFlag(
-              SemanticsFlag.isExpanded,
-            ),
-        isFalse,
+        tester.getSemantics(referenceHeader).flagsCollection.isExpanded.toString(),
+        'Tristate.isFalse',
       );
 
       await tester.tap(referenceHeader);
       await tester.pumpAndSettle();
 
       expect(
-        tester.getSemantics(referenceHeader).hasFlag(
-              SemanticsFlag.isExpanded,
-            ),
-        isTrue,
+        tester.getSemantics(referenceHeader).flagsCollection.isExpanded.toString(),
+        'Tristate.isTrue',
       );
       expect(tester.takeException(), isNull);
     });
