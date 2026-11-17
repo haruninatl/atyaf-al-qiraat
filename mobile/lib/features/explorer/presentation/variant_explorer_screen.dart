@@ -168,6 +168,9 @@ class _VariantExplorerScreenState
               TextField(
                 controller: _searchController,
                 autofocus: widget.searchMode,
+                textDirection: RegExp(r'[\\u0600-\\u06FF]').hasMatch(_query)
+                    ? TextDirection.rtl
+                    : TextDirection.ltr,
                 textInputAction: TextInputAction.search,
                 onChanged: (value) => setState(() => _query = value),
                 decoration: InputDecoration(
