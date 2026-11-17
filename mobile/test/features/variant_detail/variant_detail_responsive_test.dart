@@ -757,6 +757,39 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('keeps scholarly reference expansion target at least 48 pixels high',
+        (tester) async {
+      await _pumpDetail(
+        tester,
+        width: 360,
+        height: 800,
+        textScale: 1.8,
+      );
+
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text('References and scholarly evidence'),
+        300,
+        scrollable: scrollable,
+      );
+      final referenceTitle = find.text('مَرْجِعٌ تَجْرِيبِيٌّ');
+      await tester.scrollUntilVisible(
+        referenceTitle,
+        300,
+        scrollable: scrollable,
+      );
+      final referenceHeader = find.ancestor(
+        of: referenceTitle,
+        matching: find.byType(ListTile),
+      ).first;
+      await tester.ensureVisible(referenceHeader);
+      await tester.pumpAndSettle();
+
+      final targetSize = tester.getSize(referenceHeader);
+      expect(targetSize.height, greaterThanOrEqualTo(48));
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('renders without layout exceptions at tablet width',
         (tester) async {
       await _pumpDetail(
