@@ -195,6 +195,14 @@ class VariantDetailRepository {
           ),
         ),
     ];
+    final claimsByMeaningInsightId = <String, List<ScholarlyClaimDetail>>{};
+    for (final claim in claims) {
+      if (claim.subjectLabel == 'Meaning Insight') {
+        claimsByMeaningInsightId
+            .putIfAbsent(claim.subjectId, () => [])
+            .add(claim);
+      }
+    }
 
     return VariantDetail(
       id: variant.read<String>('id'),
@@ -213,11 +221,9 @@ class VariantDetailRepository {
             explanationAr: row.read<String?>('explanation_ar'),
             explanationEn: row.read<String?>('explanation_en'),
             interpretationStatus: row.read<String>('interpretation_status'),
-            claims: claims
-                .where((claim) =>
-                    claim.subjectLabel == 'Meaning Insight' &&
-                    claim.subjectId == row.read<String>('id'))
-                .toList(growable: false),
+            claims: List.unmodifiable(
+              claimsByMeaningInsightId[row.read<String>('id')] ?? const [],
+            ),
           ),
       ],
       rules: [
