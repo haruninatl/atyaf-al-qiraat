@@ -66,12 +66,18 @@ void main() {
       "VALUES ('claim-insight', 'linguistic_analysis', 'insight-1', 'Insight claim.', 'unreviewed', '2026-11-14')",
     );
     await database.customStatement(
-      "INSERT INTO \"references\" (id, title_ar, author_ar, page, created_at) "
-      "VALUES ('ref-1', 'الْمَبْسُوط', 'ابْنُ مِهْرَان', '٨٢', '2026-11-14')",
+      "INSERT INTO \"references\" "
+      "(id, title_ar, title_en, author_ar, author_en, edition, publisher, "
+      "publication_year, volume, page, source_locator, created_at) "
+      "VALUES ('ref-1', 'الْمَبْسُوط', 'Al-Mabsut', 'ابْنُ مِهْرَان', "
+      "'Ibn Mihran', 'First edition', 'Dar al-Kutub', '1989', '1', '٨٢', "
+      "'Printed edition, vol. 1', '2026-11-14')",
     );
     await database.customStatement(
-      "INSERT INTO claim_references (claim_id, reference_id, quotation_ar) "
-      "VALUES ('claim-reading', 'ref-1', 'قرأ ...')",
+      "INSERT INTO claim_references "
+      "(claim_id, reference_id, citation_detail, quotation_ar, quotation_en) "
+      "VALUES ('claim-reading', 'ref-1', 'Chapter on Fatiha readings', "
+      "'قرأ ...', 'The original reading quotation.')",
     );
     await database.customStatement(
       "INSERT INTO \"references\" (id, title_ar, author_ar, page, created_at) "
@@ -105,8 +111,17 @@ void main() {
     final readingClaim = detail.claims.singleWhere((claim) => claim.id == 'claim-reading');
     expect(readingClaim.references.single.titleAr, 'الْمَبْسُوط');
     expect(readingClaim.references.single.authorAr, 'ابْنُ مِهْرَان');
+    expect(readingClaim.references.single.titleEn, 'Al-Mabsut');
+    expect(readingClaim.references.single.authorEn, 'Ibn Mihran');
+    expect(readingClaim.references.single.edition, 'First edition');
+    expect(readingClaim.references.single.publisher, 'Dar al-Kutub');
+    expect(readingClaim.references.single.publicationYear, '1989');
+    expect(readingClaim.references.single.volume, '1');
     expect(readingClaim.references.single.page, '٨٢');
+    expect(readingClaim.references.single.sourceLocator, 'Printed edition, vol. 1');
+    expect(readingClaim.references.single.citationDetail, 'Chapter on Fatiha readings');
     expect(readingClaim.references.single.quotationAr, 'قرأ ...');
+    expect(readingClaim.references.single.quotationEn, 'The original reading quotation.');
 
     final insightClaim = detail.claims.singleWhere((claim) => claim.id == 'claim-insight');
     expect(insightClaim.references, hasLength(1));
