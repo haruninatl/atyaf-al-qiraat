@@ -698,3 +698,214 @@ class _ReferenceTile extends StatelessWidget {
             : TextDirection.ltr,
         style: Theme.of(context).textTheme.bodyMedium?.copyWith(
               fontWeight: FontWeight.w600,
+            ),
+      ),
+      subtitle: author == null
+          ? null
+          : Text(
+              author,
+              textDirection: reference.authorAr?.trim().isNotEmpty == true
+                  ? TextDirection.rtl
+                  : TextDirection.ltr,
+            ),
+      children: [
+        _ReferenceMetadata(reference: reference),
+      ],
+      ),
+    );
+  }
+}
+
+class _ReferenceMetadata extends StatelessWidget {
+  const _ReferenceMetadata({required this.reference});
+
+  final ScholarlyReferenceDetail reference;
+
+  @override
+  Widget build(BuildContext context) {
+    final details = <String>[
+      if (reference.edition?.isNotEmpty == true) 'Edition: ${reference.edition}',
+      if (reference.publisher?.isNotEmpty == true)
+        'Publisher: ${reference.publisher}',
+      if (reference.publicationYear?.isNotEmpty == true)
+        'Year: ${reference.publicationYear}',
+      if (reference.volume?.isNotEmpty == true) 'Volume: ${reference.volume}',
+      if (reference.page?.isNotEmpty == true) 'Page: ${reference.page}',
+      if (reference.sourceLocator?.isNotEmpty == true)
+        'Source locator: ${reference.sourceLocator}',
+      if (reference.citationDetail?.isNotEmpty == true)
+        'Citation: ${reference.citationDetail}',
+    ];
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final detail in details)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 5),
+            child: Text(
+              detail,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: AtyafColors.textSecondary,
+                  ),
+            ),
+          ),
+        if (reference.quotationAr?.trim().isNotEmpty == true) ...[
+          const SizedBox(height: 8),
+          const Text('Original quotation'),
+          const SizedBox(height: 5),
+          Directionality(
+            textDirection: TextDirection.rtl,
+            child: Text(
+              reference.quotationAr!,
+              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                    height: 1.8,
+                    color: AtyafColors.textPrimary,
+                  ),
+            ),
+          ),
+        ],
+        if (reference.quotationEn?.trim().isNotEmpty == true) ...[
+          const SizedBox(height: 8),
+          const Text('Translation / note'),
+          Text(reference.quotationEn!),
+        ],
+        if (details.isEmpty &&
+            reference.quotationAr == null &&
+            reference.quotationEn == null)
+          const _SectionEmpty(
+            message:
+                'Additional bibliographic details are not available in the current dataset.',
+          ),
+      ],
+    );
+  }
+}
+
+class _DetailSection extends StatelessWidget {
+  const _DetailSection({
+    required this.title,
+    required this.child,
+    this.subtitle,
+  });
+
+  final String title;
+  final String? subtitle;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(17),
+        decoration: BoxDecoration(
+          color: AtyafColors.backgroundElevated,
+          borderRadius: BorderRadius.circular(19),
+          border: Border.all(color: AtyafColors.dividerSubtle),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Semantics(
+              header: true,
+              child: Text(
+                title,
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: AtyafColors.textPrimary,
+                    ),
+              ),
+            ),
+            if (subtitle != null) ...[
+              const SizedBox(height: 4),
+              Text(
+                subtitle!,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: AtyafColors.textMuted,
+                    ),
+              ),
+            ],
+            const SizedBox(height: 15),
+            child,
+          ],
+        ),
+      );
+}
+
+class _SectionEmpty extends StatelessWidget {
+  const _SectionEmpty({required this.message});
+
+  final String message;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 5),
+        child: Text(
+          message,
+          style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                color: AtyafColors.textMuted,
+                height: 1.55,
+              ),
+        ),
+      );
+}
+
+class _MetadataPill extends StatelessWidget {
+  const _MetadataPill({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+        container: true,
+        label: label,
+        child: ExcludeSemantics(
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+            decoration: BoxDecoration(
+              color: AtyafColors.backgroundElevated,
+              borderRadius: BorderRadius.circular(30),
+            ),
+            child: Text(
+              label,
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: AtyafColors.textSecondary,
+                  ),
+            ),
+          ),
+        ),
+      );
+}
+
+class _DetailError extends StatelessWidget {
+  const _DetailError({required this.onRetry});
+
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) => Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.error_outline_rounded,
+                  color: AtyafColors.error, size: 32),
+              const SizedBox(height: 12),
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  'This Variant could not be loaded from the current dataset.',
+                textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+              const SizedBox(height: 12),
+              FilledButton.tonal(
+                onPressed: onRetry,
+                child: const Text('Retry'),
+              ),
+            ],
+          ),
+        ),
+      );
+}
