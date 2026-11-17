@@ -1293,4 +1293,43 @@ void main() {
   });
 
 
+  testWidgets('sets Variant card description direction from its source language',
+      (tester) async {
+    await pumpExplorer(
+      tester,
+      items: const [
+        VariantExplorerItem(
+          id: 'english-description',
+          variantCode: 'V-ENGLISH-DESCRIPTION',
+          surahNumber: 1,
+          ayahNumber: 4,
+          readingForms: ['مَالِكِ'],
+          hasMeaningInsights: false,
+          descriptionEn: 'English description.',
+        ),
+        VariantExplorerItem(
+          id: 'arabic-description',
+          variantCode: 'V-ARABIC-DESCRIPTION',
+          surahNumber: 2,
+          ayahNumber: 3,
+          readingForms: ['يَعْلَمُونَ'],
+          hasMeaningInsights: false,
+          descriptionAr: 'وَصْفٌ بِاللُّغَةِ الْعَرَبِيَّةِ.',
+        ),
+      ],
+    );
+
+    final englishDescription = tester.widget<Text>(
+      find.text('English description.'),
+    );
+    expect(englishDescription.textDirection, TextDirection.ltr);
+
+    final arabicFinder = find.text('وَصْفٌ بِاللُّغَةِ الْعَرَبِيَّةِ.');
+    await tester.ensureVisible(arabicFinder);
+    await tester.pumpAndSettle();
+    final arabicDescription = tester.widget<Text>(arabicFinder);
+    expect(arabicDescription.textDirection, TextDirection.rtl);
+  });
+
+
 }
