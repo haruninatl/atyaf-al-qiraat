@@ -372,6 +372,36 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('keeps reading forms explicitly right-to-left', (tester) async {
+      await _pumpDetail(
+        tester,
+        width: 800,
+        height: 1000,
+        textScale: 1.0,
+      );
+
+      await tester.scrollUntilVisible(
+        find.text('Reading forms'),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+
+      for (final reading in [
+        'مَالِكِ يَوْمِ الدِّينِ',
+        'مَلِكِ يَوْمِ الدِّينِ',
+      ]) {
+        final readingText = find.text(reading).last;
+        final directionality = tester.widget<Directionality>(
+          find.ancestor(
+            of: readingText,
+            matching: find.byType(Directionality),
+          ).first,
+        );
+        expect(directionality.textDirection, TextDirection.rtl);
+      }
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('keeps Arabic and English transmission names in their own text directions',
         (tester) async {
       await _pumpDetail(
