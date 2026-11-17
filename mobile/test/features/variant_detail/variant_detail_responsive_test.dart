@@ -89,7 +89,6 @@ final _detail = VariantDetail(
           id: 'reference-1',
           titleAr: 'مَرْجِعٌ تَجْرِيبِيٌّ',
           titleEn: 'Test reference',
-          authorAr: 'مُؤَلِّفٌ',
           authorEn: 'Test author',
           edition: 'Second edition',
           publisher: 'Test scholarly publisher',
@@ -285,6 +284,46 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Page: ١٢'), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('keeps Arabic and English scholarly author names in their own directions',
+        (tester) async {
+      await _pumpDetail(
+        tester,
+        width: 800,
+        height: 1000,
+        textScale: 1.0,
+      );
+
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text('Meaning Insights'),
+        300,
+        scrollable: scrollable,
+      );
+      final arabicSourceTitle = find.text('مَصْدَرٌ تَفْسِيرِيٌّ');
+      await tester.scrollUntilVisible(
+        arabicSourceTitle,
+        300,
+        scrollable: scrollable,
+      );
+      final arabicAuthor = tester.widget<Text>(find.text('مُفَسِّرٌ'));
+      expect(arabicAuthor.textDirection, TextDirection.rtl);
+
+      await tester.scrollUntilVisible(
+        find.text('References and scholarly evidence'),
+        300,
+        scrollable: scrollable,
+      );
+      final englishReferenceTitle = find.text('مَرْجِعٌ تَجْرِيبِيٌّ');
+      await tester.scrollUntilVisible(
+        englishReferenceTitle,
+        300,
+        scrollable: scrollable,
+      );
+      final englishAuthor = tester.widget<Text>(find.text('Test author'));
+      expect(englishAuthor.textDirection, TextDirection.ltr);
       expect(tester.takeException(), isNull);
     });
 
