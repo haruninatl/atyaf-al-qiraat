@@ -431,10 +431,13 @@ class _ExplorerError extends StatelessWidget {
                 size: 32,
               ),
               const SizedBox(height: 12),
-              Text(
-                'The local Variant data could not be loaded.',
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleMedium,
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  'The local Variant data could not be loaded.',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
               ),
               const SizedBox(height: 12),
               FilledButton.tonal(
