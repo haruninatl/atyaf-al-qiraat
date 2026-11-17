@@ -17,7 +17,13 @@ class VariantDetailScreen extends ConsumerWidget {
       appBar: AppBar(title: const Text('Variant Detail')),
       body: SafeArea(
         child: detail.when(
-          loading: () => const Center(child: CircularProgressIndicator()),
+          loading: () => Center(
+            child: Semantics(
+              liveRegion: true,
+              label: 'Loading Variant detail',
+              child: CircularProgressIndicator(),
+            ),
+          ),
           error: (error, stackTrace) => _DetailError(
             onRetry: () => ref.invalidate(variantDetailProvider(variantId)),
           ),
@@ -852,10 +858,13 @@ class _DetailError extends StatelessWidget {
               const Icon(Icons.error_outline_rounded,
                   color: AtyafColors.error, size: 32),
               const SizedBox(height: 12),
-              Text(
-                'This Variant could not be loaded from the current dataset.',
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  'This Variant could not be loaded from the current dataset.',
                 textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleMedium,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
               ),
               const SizedBox(height: 12),
               FilledButton.tonal(
