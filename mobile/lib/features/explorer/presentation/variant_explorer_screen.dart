@@ -216,17 +216,16 @@ class _VariantExplorerScreenState
                 ],
               ),
               const SizedBox(height: 12),
-              if (filteredItems.isNotEmpty)
-                Semantics(
-                  liveRegion: true,
-                  child: Text(
-                    '${filteredItems.length} ${filteredItems.length == 1 ? 'Variant' : 'Variants'}',
-                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                          color: AtyafColors.textMuted,
-                          fontWeight: FontWeight.w600,
-                        ),
-                  ),
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  '${filteredItems.length} ${filteredItems.length == 1 ? 'Variant' : 'Variants'}',
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                        color: AtyafColors.textMuted,
+                        fontWeight: FontWeight.w600,
+                      ),
                 ),
+              ),
               const SizedBox(height: 8),
             ],
           );
