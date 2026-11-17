@@ -1,4 +1,3 @@
-import 'package:drift/drift.dart' show Variable;
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:atyafalqiraat/data/database/app_database.dart';
@@ -120,10 +119,10 @@ void main() {
         'INSERT INTO variant_readings '
         '(id, variant_id, reading_text_ar, created_at) VALUES (?, ?, ?, ?)',
         [
-          Variable.withString('reading-large-$index'),
-          Variable.withString('variant-large'),
-          Variable.withString('نَصٌّ $index'),
-          Variable.withString('2026-11-14'),
+          'reading-large-$index',
+          'variant-large',
+          'نَصٌّ $index',
+          '2026-11-14',
         ],
       );
     }
