@@ -43,7 +43,27 @@ final _detail = VariantDetail(
       interpretationStatus: 'unreviewed',
       explanationAr: 'مُلْحَظَةٌ لُغَوِيَّةٌ تَجْرِيبِيَّةٌ.',
       explanationEn: 'A representative linguistic observation.',
-      claims: [],
+      claims: [
+        ScholarlyClaimDetail(
+          id: 'insight-claim-1',
+          claimType: 'tafsir_discussion',
+          subjectId: 'insight-1',
+          subjectLabel: 'Meaning Insight',
+          verificationStatus: 'source-linked',
+          textAr: 'نَقْلٌ تَفْسِيرِيٌّ مُرْتَبِطٌ بِهَذِهِ الْمُلَاحَظَةِ.',
+          textEn: 'A source-linked tafsir discussion for this insight.',
+          references: [
+            ScholarlyReferenceDetail(
+              id: 'insight-reference-1',
+              titleAr: 'مَصْدَرٌ تَفْسِيرِيٌّ',
+              titleEn: 'Tafsir source',
+              authorAr: 'مُفَسِّرٌ',
+              page: '١٠٧',
+              quotationAr: 'اقْتِبَاسٌ مُرْتَبِطٌ بِالْمُلَاحَظَةِ.',
+            ),
+          ],
+        ),
+      ],
     ),
   ],
   rules: const [],
@@ -156,6 +176,37 @@ void main() {
         find.bySemanticsLabel('Verification: unreviewed'),
         findsOneWidget,
       );
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('keeps Meaning Insight claims and their sources attached to the insight',
+        (tester) async {
+      await _pumpDetail(
+        tester,
+        width: 800,
+        height: 1000,
+        textScale: 1.0,
+      );
+
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text('Meaning Insights'),
+        300,
+        scrollable: scrollable,
+      );
+
+      expect(
+        find.text('A source-linked tafsir discussion for this insight.'),
+        findsOneWidget,
+      );
+      expect(find.text('مَصْدَرٌ تَفْسِيرِيٌّ'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('Page: ١٠٧'),
+        300,
+        scrollable: scrollable,
+      );
+      expect(find.text('Page: ١٠٧'), findsOneWidget);
+      expect(find.text('اقْتِبَاسٌ مُرْتَبِطٌ بِالْمُلَاحَظَةِ.'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
