@@ -457,4 +457,14 @@ class _ExplorerError extends StatelessWidget {
 /// Stored and displayed source text is never modified.
 String normalizeArabicForSearch(String value) => value
     .toLowerCase()
-    .replaceAll(RegExp(r'[\u064B-\u0652\u0670]'), '');
+    .replaceAll(RegExp(r'[\u064B-\u0652\u0670]'), '')
+    .replaceAllMapped(
+      RegExp(r'[\u0660-\u0669\u06F0-\u06F9]'),
+      (match) {
+        final digit = match.group(0)!.codeUnitAt(0);
+        final asciiDigit = digit >= 0x06F0
+            ? digit - 0x06F0 + 0x30
+            : digit - 0x0660 + 0x30;
+        return String.fromCharCode(asciiDigit);
+      },
+    );
