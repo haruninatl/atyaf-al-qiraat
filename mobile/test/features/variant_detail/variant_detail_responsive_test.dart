@@ -314,6 +314,7 @@ void main() {
       );
       await tester.pumpWidget(
         ProviderScope(
+          key: UniqueKey(),
           overrides: [
             variantDetailProvider(_variantId).overrideWith((ref) async => arabicDetail),
           ],
