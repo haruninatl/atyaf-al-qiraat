@@ -66,7 +66,15 @@ final _detail = VariantDetail(
       ],
     ),
   ],
-  rules: const [],
+  rules: const [
+    RuleDetail(
+      id: 'rule-1',
+      nameAr: 'حُكْمٌ تَجْوِيدِيٌّ',
+      nameEn: 'A recitation rule',
+      descriptionEn: 'An English rule description.',
+      descriptionAr: 'وَصْفٌ عَرَبِيٌّ لِلْقَاعِدَةِ.',
+    ),
+  ],
   claims: const [
     ScholarlyClaimDetail(
       id: 'claim-1',
@@ -302,6 +310,36 @@ void main() {
       expect(englishRiwayah.textDirection, TextDirection.ltr);
       expect(arabicTariq.textDirection, TextDirection.rtl);
       expect(englishTariq.textDirection, TextDirection.ltr);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('keeps Arabic and English Rule text in their own directions',
+        (tester) async {
+      await _pumpDetail(
+        tester,
+        width: 800,
+        height: 1000,
+        textScale: 1.0,
+      );
+
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text('Related Rules'),
+        300,
+        scrollable: scrollable,
+      );
+
+      final arabicName = tester.widget<Text>(find.text('حُكْمٌ تَجْوِيدِيٌّ'));
+      final englishName = tester.widget<Text>(find.text('A recitation rule'));
+      final englishDescription =
+          tester.widget<Text>(find.text('An English rule description.'));
+      final arabicDescription =
+          tester.widget<Text>(find.text('وَصْفٌ عَرَبِيٌّ لِلْقَاعِدَةِ.'));
+
+      expect(arabicName.textDirection, TextDirection.rtl);
+      expect(englishName.textDirection, TextDirection.ltr);
+      expect(englishDescription.textDirection, TextDirection.ltr);
+      expect(arabicDescription.textDirection, TextDirection.rtl);
       expect(tester.takeException(), isNull);
     });
 
