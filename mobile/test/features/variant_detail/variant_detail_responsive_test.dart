@@ -159,6 +159,37 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('expands and collapses claim-linked source details', (tester) async {
+      await _pumpDetail(
+        tester,
+        width: 800,
+        height: 1000,
+        textScale: 1.0,
+      );
+
+      final scrollable = find.byType(Scrollable).first;
+      final referenceTitle = find.text('مَرْجِعٌ تَجْرِيبِيٌّ');
+      await tester.scrollUntilVisible(
+        referenceTitle,
+        300,
+        scrollable: scrollable,
+      );
+
+      expect(find.text('Page: ١٢'), findsNothing);
+      await tester.tap(referenceTitle);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Page: ١٢'), findsOneWidget);
+      expect(find.text('اقْتِبَاسٌ عَرَبِيٌّ.'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      await tester.tap(referenceTitle);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Page: ١٢'), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('renders without layout exceptions at tablet width',
         (tester) async {
       await _pumpDetail(
