@@ -1370,4 +1370,44 @@ void main() {
   });
 
 
+  testWidgets('matches Qur’anic locations entered with Arabic and Persian digits',
+      (tester) async {
+    await pumpExplorer(
+      tester,
+      items: const [
+        VariantExplorerItem(
+          id: 'arabic-digit-location',
+          variantCode: 'V-ARABIC-DIGITS',
+          surahNumber: 1,
+          ayahNumber: 4,
+          readingForms: ['مَالِكِ'],
+          hasMeaningInsights: false,
+        ),
+        VariantExplorerItem(
+          id: 'other-location',
+          variantCode: 'V-OTHER-DIGITS',
+          surahNumber: 2,
+          ayahNumber: 3,
+          readingForms: ['يَعْلَمُونَ'],
+          hasMeaningInsights: false,
+        ),
+      ],
+    );
+
+    final search = find.byType(TextField);
+    for (final query in ['١:٤', 'الفاتحة ٤', 'سورة الفاتحة ۴']) {
+      await tester.enterText(search, query);
+      await tester.pumpAndSettle();
+
+      expect(find.text('V-ARABIC-DIGITS'), findsOneWidget,
+          reason: 'query: $query');
+      expect(find.text('V-OTHER-DIGITS'), findsNothing,
+          reason: 'query: $query');
+    }
+
+    // Search normalization must not rewrite the displayed source text.
+    expect(find.text('مَالِكِ'), findsOneWidget);
+  });
+
+
 }
