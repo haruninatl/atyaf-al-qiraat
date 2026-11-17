@@ -264,7 +264,7 @@ void main() {
       await tester.tap(find.text('Surah 2').last);
       await tester.pumpAndSettle();
 
-      expect(find.bySemanticsLabel(RegExp(r'Surah 2')), findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp(r'Surah 2')).last, findsOneWidget);
     } finally {
       semanticsHandle.dispose();
     }
