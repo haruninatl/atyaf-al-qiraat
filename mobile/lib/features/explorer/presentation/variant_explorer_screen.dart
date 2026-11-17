@@ -64,7 +64,7 @@ class _VariantExplorerScreenState
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 820),
             child: items.when(
-              loading: () => const Center(
+              loading: () => Center(
                 child: Semantics(
                   liveRegion: true,
                   label: 'Loading Variants',
