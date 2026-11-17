@@ -302,10 +302,14 @@ void main() {
         300,
         scrollable: find.byType(Scrollable).first,
       );
-      final transmissionReading = tester.widget<Text>(
-        find.text('مَالِكِ يَوْمِ الدِّينِ').last,
+      final transmissionReading = find.text('مَالِكِ يَوْمِ الدِّينِ').last;
+      final transmissionDirectionality = tester.widget<Directionality>(
+        find.ancestor(
+          of: transmissionReading,
+          matching: find.byType(Directionality),
+        ).first,
       );
-      expect(transmissionReading.textDirection, TextDirection.rtl);
+      expect(transmissionDirectionality.textDirection, TextDirection.rtl);
 
       final arabicName = tester.widget<Text>(find.text('نَافِعٌ'));
       final englishName = tester.widget<Text>(find.text('Nafi'));
