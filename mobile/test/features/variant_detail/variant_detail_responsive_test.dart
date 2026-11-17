@@ -553,6 +553,101 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('treats whitespace-only reference metadata as unavailable',
+        (tester) async {
+      final blankReferenceDetail = VariantDetail(
+        id: _detail.id,
+        variantCode: _detail.variantCode,
+        surahNumber: _detail.surahNumber,
+        ayahNumber: _detail.ayahNumber,
+        ayahTextAr: _detail.ayahTextAr,
+        readings: const [],
+        insights: const [],
+        rules: const [],
+        claims: const [
+          ScholarlyClaimDetail(
+            id: 'blank-metadata-claim',
+            claimType: 'reading_attribution',
+            subjectId: 'reading-1',
+            subjectLabel: 'Reading form',
+            verificationStatus: 'unreviewed',
+            textEn: 'A claim with incomplete bibliographic metadata.',
+            references: [
+              ScholarlyReferenceDetail(
+                id: 'blank-metadata-reference',
+                titleAr: '   ',
+                titleEn: ' ',
+                authorAr: ' ',
+                authorEn: '   ',
+                edition: ' ',
+                publisher: '   ',
+                publicationYear: ' ',
+                volume: ' ',
+                page: '   ',
+                sourceLocator: ' ',
+                citationDetail: '   ',
+                quotationAr: ' ',
+                quotationEn: '   ',
+              ),
+            ],
+          ),
+        ],
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            variantDetailProvider(_variantId)
+                .overrideWith((ref) async => blankReferenceDetail),
+          ],
+          child: const MaterialApp(
+            home: VariantDetailScreen(variantId: _variantId),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text('References and scholarly evidence'),
+        300,
+        scrollable: scrollable,
+      );
+      final referenceTitle = find.text('Untitled reference');
+      await tester.scrollUntilVisible(
+        referenceTitle,
+        300,
+        scrollable: scrollable,
+      );
+      final referenceHeader = find.ancestor(
+        of: referenceTitle,
+        matching: find.byType(ListTile),
+      ).first;
+      await tester.tap(referenceHeader);
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text(
+          'Additional bibliographic details are not available in the current dataset.',
+        ),
+        findsOneWidget,
+      );
+      for (final unavailableField in [
+        'Edition:',
+        'Publisher:',
+        'Year:',
+        'Volume:',
+        'Page:',
+        'Source locator:',
+        'Citation:',
+        'Original quotation',
+        'Translation / note',
+      ]) {
+        expect(find.textContaining(unavailableField), findsNothing);
+      }
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('renders without layout exceptions at tablet width',
         (tester) async {
       await _pumpDetail(
