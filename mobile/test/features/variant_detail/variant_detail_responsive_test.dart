@@ -210,6 +210,8 @@ void main() {
         of: sourceTitle,
         matching: find.byType(ListTile),
       ).first;
+      await tester.ensureVisible(sourceHeader);
+      await tester.pumpAndSettle();
       await tester.tap(sourceHeader);
       await tester.pumpAndSettle();
       expect(find.text('Page: ١٠٧'), findsOneWidget);
