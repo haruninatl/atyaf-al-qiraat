@@ -706,6 +706,57 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('keeps expanded scholarly references readable on a narrow phone',
+        (tester) async {
+      await _pumpDetail(
+        tester,
+        width: 360,
+        height: 800,
+        textScale: 1.8,
+      );
+
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text('References and scholarly evidence'),
+        300,
+        scrollable: scrollable,
+      );
+      final referenceTitle = find.text('مَرْجِعٌ تَجْرِيبِيٌّ');
+      await tester.scrollUntilVisible(
+        referenceTitle,
+        300,
+        scrollable: scrollable,
+      );
+      final referenceHeader = find.ancestor(
+        of: referenceTitle,
+        matching: find.byType(ListTile),
+      ).first;
+      await tester.ensureVisible(referenceHeader);
+      await tester.pumpAndSettle();
+      await tester.tap(referenceHeader);
+      await tester.pumpAndSettle();
+
+      for (final detail in [
+        'Edition: Second edition',
+        'Publisher: Test scholarly publisher',
+        'Year: 2001',
+        'Volume: 2',
+        'Page: ١٢',
+        'Source locator: Printed source locator',
+        'Citation: Chapter 3, section 2',
+        'اقْتِبَاسٌ عَرَبِيٌّ.',
+        'An English translation of the quotation.',
+      ]) {
+        await tester.scrollUntilVisible(
+          find.text(detail),
+          180,
+          scrollable: scrollable,
+        );
+        expect(find.text(detail), findsOneWidget, reason: detail);
+      }
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('renders without layout exceptions at tablet width',
         (tester) async {
       await _pumpDetail(
