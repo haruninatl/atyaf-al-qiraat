@@ -471,6 +471,27 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('keeps the Qur’anic ayah text explicitly right-to-left', (tester) async {
+      await _pumpDetail(
+        tester,
+        width: 800,
+        height: 1000,
+        textScale: 1.0,
+      );
+
+      final ayahText = find.text('مَالِكِ يَوْمِ الدِّينِ').first;
+      final directionality = tester.widget<Directionality>(
+        find.ancestor(
+          of: ayahText,
+          matching: find.byType(Directionality),
+        ).first,
+      );
+
+      expect(directionality.textDirection, TextDirection.rtl);
+      expect(find.text('سورة الفاتحة'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('renders without layout exceptions at tablet width',
         (tester) async {
       await _pumpDetail(
