@@ -674,13 +674,21 @@ class _ClaimEvidenceTile extends StatelessWidget {
       );
 }
 
-class _ReferenceTile extends StatelessWidget {
+class _ReferenceTile extends StatefulWidget {
   const _ReferenceTile({required this.reference});
 
   final ScholarlyReferenceDetail reference;
 
   @override
+  State<_ReferenceTile> createState() => _ReferenceTileState();
+}
+
+class _ReferenceTileState extends State<_ReferenceTile> {
+  bool _isExpanded = false;
+
+  @override
   Widget build(BuildContext context) {
+    final reference = widget.reference;
     final title = reference.titleAr?.trim().isNotEmpty == true
         ? reference.titleAr!
         : reference.titleEn?.trim().isNotEmpty == true
@@ -694,29 +702,37 @@ class _ReferenceTile extends StatelessWidget {
 
     return Material(
       color: Colors.transparent,
-      child: ExpansionTile(
-      tilePadding: EdgeInsets.zero,
-      childrenPadding: const EdgeInsets.only(bottom: 10),
-      title: Text(
-        title,
-        textDirection: reference.titleAr?.trim().isNotEmpty == true
-            ? TextDirection.rtl
-            : TextDirection.ltr,
-        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-              fontWeight: FontWeight.w600,
-            ),
-      ),
-      subtitle: author == null
-          ? null
-          : Text(
-              author,
-              textDirection: reference.authorAr?.trim().isNotEmpty == true
-                  ? TextDirection.rtl
-                  : TextDirection.ltr,
-            ),
-      children: [
-        _ReferenceMetadata(reference: reference),
-      ],
+      child: Semantics(
+        container: true,
+        label: title,
+        expanded: _isExpanded,
+        child: ExpansionTile(
+          tilePadding: EdgeInsets.zero,
+          childrenPadding: const EdgeInsets.only(bottom: 10),
+          onExpansionChanged: (expanded) {
+            setState(() => _isExpanded = expanded);
+          },
+          title: Text(
+            title,
+            textDirection: reference.titleAr?.trim().isNotEmpty == true
+                ? TextDirection.rtl
+                : TextDirection.ltr,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+          ),
+          subtitle: author == null
+              ? null
+              : Text(
+                  author,
+                  textDirection: reference.authorAr?.trim().isNotEmpty == true
+                      ? TextDirection.rtl
+                      : TextDirection.ltr,
+                ),
+          children: [
+            _ReferenceMetadata(reference: reference),
+          ],
+        ),
       ),
     );
   }
