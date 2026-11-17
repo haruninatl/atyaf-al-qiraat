@@ -103,6 +103,53 @@ void main() {
   });
 
 
+  test('associates Meaning Insight claims through a single indexed pass',
+      () async {
+    await database.customStatement(
+      "INSERT INTO ayahs (id, surah_number, ayah_number, arabic_text, created_at) "
+      "VALUES ('ayah-insights', 1, 1, 'بِسْمِ اللَّهِ', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO variants (id, ayah_id, variant_code, created_at, updated_at) "
+      "VALUES ('variant-insights', 'ayah-insights', 'V-INSIGHTS', '2026-11-14', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO meaning_insights "
+      "(id, variant_id, insight_type, explanation_en, interpretation_status, created_at, updated_at) "
+      "VALUES ('insight-first', 'variant-insights', 'linguistic_observation', "
+      "'First insight.', 'unreviewed', '2026-11-14', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO meaning_insights "
+      "(id, variant_id, insight_type, explanation_en, interpretation_status, created_at, updated_at) "
+      "VALUES ('insight-second', 'variant-insights', 'tafsir_implication', "
+      "'Second insight.', 'unreviewed', '2026-11-14', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, meaning_insight_id, claim_text_en, verification_status, created_at) "
+      "VALUES ('claim-first', 'linguistic_analysis', 'insight-first', "
+      "'First claim.', 'unreviewed', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, meaning_insight_id, claim_text_en, verification_status, created_at) "
+      "VALUES ('claim-second', 'tafsir_discussion', 'insight-second', "
+      "'Second claim.', 'unreviewed', '2026-11-14')",
+    );
+
+    final detail = await repository.load('variant-insights');
+
+    expect(detail, isNotNull);
+    expect(detail!.insights, hasLength(2));
+    final claimsByInsight = {
+      for (final insight in detail.insights)
+        insight.id: insight.claims.map((claim) => claim.id).toList(),
+    };
+    expect(claimsByInsight['insight-first'], ['claim-first']);
+    expect(claimsByInsight['insight-second'], ['claim-second']);
+  });
+
   test('loads large reading collections without SQLite bind-variable overflow',
       () async {
     await database.customStatement(
