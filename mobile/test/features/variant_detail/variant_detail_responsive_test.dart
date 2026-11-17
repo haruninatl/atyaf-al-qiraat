@@ -168,9 +168,16 @@ void main() {
       );
 
       final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text('References and scholarly evidence'),
+        300,
+        scrollable: scrollable,
+      );
+      await tester.pumpAndSettle();
+
       final expansionTile = find.byType(ExpansionTile).first;
       await tester.scrollUntilVisible(
-        expansionTile,
+        find.text('مَرْجِعٌ تَجْرِيبِيٌّ'),
         300,
         scrollable: scrollable,
       );
