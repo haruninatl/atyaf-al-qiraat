@@ -790,6 +790,62 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('announces scholarly reference expansion state to assistive technology',
+        (tester) async {
+      final semantics = tester.ensureSemantics();
+      addTearDown(semantics.dispose);
+
+      await _pumpDetail(
+        tester,
+        width: 360,
+        height: 800,
+        textScale: 1.0,
+      );
+
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text('References and scholarly evidence'),
+        300,
+        scrollable: scrollable,
+      );
+      final referenceTitle = find.text('مَرْجِعٌ تَجْرِيبِيٌّ');
+      await tester.scrollUntilVisible(
+        referenceTitle,
+        300,
+        scrollable: scrollable,
+      );
+      final referenceHeader = find.ancestor(
+        of: referenceTitle,
+        matching: find.byType(ListTile),
+      ).first;
+      await tester.ensureVisible(referenceHeader);
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.getSemantics(referenceHeader).hasFlag(
+              SemanticsFlag.hasExpandedState,
+            ),
+        isTrue,
+      );
+      expect(
+        tester.getSemantics(referenceHeader).hasFlag(
+              SemanticsFlag.isExpanded,
+            ),
+        isFalse,
+      );
+
+      await tester.tap(referenceHeader);
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.getSemantics(referenceHeader).hasFlag(
+              SemanticsFlag.isExpanded,
+            ),
+        isTrue,
+      );
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('renders without layout exceptions at tablet width',
         (tester) async {
       await _pumpDetail(
