@@ -339,6 +339,54 @@ void main() {
     );
   });
 
+  testWidgets('announces changing Explorer result counts to screen readers', (tester) async {
+    final semanticsHandle = tester.ensureSemantics();
+    try {
+      await pumpExplorer(
+        tester,
+        items: const [
+          VariantExplorerItem(
+            id: 'count-one',
+            variantCode: 'V-COUNT-1',
+            surahNumber: 1,
+            ayahNumber: 4,
+            readingForms: ['مَالِكِ'],
+            hasMeaningInsights: false,
+          ),
+          VariantExplorerItem(
+            id: 'count-two',
+            variantCode: 'V-COUNT-2',
+            surahNumber: 2,
+            ayahNumber: 3,
+            readingForms: ['يَعْلَمُونَ'],
+            hasMeaningInsights: false,
+          ),
+        ],
+      );
+
+      final initialCount = find.text('2 Variants');
+      expect(initialCount, findsOneWidget);
+      expect(
+        tester.getSemantics(initialCount).flagsCollection.isLiveRegion,
+        isTrue,
+      );
+
+      await tester.enterText(find.byType(TextField), 'مالك');
+      await tester.pumpAndSettle();
+
+      final updatedCount = find.text('1 Variant');
+      expect(updatedCount, findsOneWidget);
+      expect(
+        tester.getSemantics(updatedCount).flagsCollection.isLiveRegion,
+        isTrue,
+      );
+      expect(find.text('V-COUNT-1'), findsOneWidget);
+      expect(find.text('V-COUNT-2'), findsNothing);
+    } finally {
+      semanticsHandle.dispose();
+    }
+  });
+
   testWidgets('exposes the Variant search label to screen readers', (tester) async {
     final semanticsHandle = tester.ensureSemantics();
     try {
