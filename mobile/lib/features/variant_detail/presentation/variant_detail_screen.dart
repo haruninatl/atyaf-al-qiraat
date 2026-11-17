@@ -162,6 +162,9 @@ class _IdentitySection extends StatelessWidget {
               const SizedBox(height: 14),
               Text(
                 description!,
+                textDirection: detail.descriptionEn?.trim().isNotEmpty == true
+                    ? TextDirection.ltr
+                    : TextDirection.rtl,
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                       color: AtyafColors.textSecondary,
                       height: 1.6,
