@@ -823,7 +823,7 @@ void main() {
 
       expect(
         tester.getSemantics(referenceHeader).flagsCollection.isExpanded.toString(),
-        'Tristate.isFalse',
+        'Tristate.none',
       );
 
       await tester.tap(referenceHeader);
