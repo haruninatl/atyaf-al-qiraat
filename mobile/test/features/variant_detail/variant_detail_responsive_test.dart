@@ -818,19 +818,26 @@ void main() {
         of: referenceTitle,
         matching: find.byType(ListTile),
       ).first;
+      final expansionSemantics = find.byWidgetPredicate(
+        (widget) =>
+            widget is Semantics &&
+            widget.properties.label == 'مَرْجِعٌ تَجْرِيبِيٌّ' &&
+            widget.properties.expanded != null,
+      );
       await tester.ensureVisible(referenceHeader);
       await tester.pumpAndSettle();
 
+      expect(expansionSemantics, findsOneWidget);
       expect(
-        tester.getSemantics(referenceHeader).flagsCollection.isExpanded.toString(),
-        'Tristate.none',
+        tester.getSemantics(expansionSemantics).flagsCollection.isExpanded.toString(),
+        'Tristate.isFalse',
       );
 
       await tester.tap(referenceHeader);
       await tester.pumpAndSettle();
 
       expect(
-        tester.getSemantics(referenceHeader).flagsCollection.isExpanded.toString(),
+        tester.getSemantics(expansionSemantics).flagsCollection.isExpanded.toString(),
         'Tristate.isTrue',
       );
       expect(tester.takeException(), isNull);
