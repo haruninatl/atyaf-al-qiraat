@@ -64,7 +64,13 @@ class _VariantExplorerScreenState
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 820),
             child: items.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
+              loading: () => const Center(
+                child: Semantics(
+                  liveRegion: true,
+                  label: 'Loading Variants',
+                  child: CircularProgressIndicator(),
+                ),
+              ),
               error: (error, stackTrace) => _ExplorerError(
                 onRetry: () => ref.invalidate(variantExplorerItemsProvider),
               ),
