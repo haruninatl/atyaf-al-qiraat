@@ -724,16 +724,16 @@ class _ReferenceMetadata extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final details = <String>[
-      if (reference.edition?.isNotEmpty == true) 'Edition: ${reference.edition}',
-      if (reference.publisher?.isNotEmpty == true)
+      if (reference.edition?.trim().isNotEmpty == true) 'Edition: ${reference.edition}',
+      if (reference.publisher?.trim().isNotEmpty == true)
         'Publisher: ${reference.publisher}',
-      if (reference.publicationYear?.isNotEmpty == true)
+      if (reference.publicationYear?.trim().isNotEmpty == true)
         'Year: ${reference.publicationYear}',
-      if (reference.volume?.isNotEmpty == true) 'Volume: ${reference.volume}',
-      if (reference.page?.isNotEmpty == true) 'Page: ${reference.page}',
-      if (reference.sourceLocator?.isNotEmpty == true)
+      if (reference.volume?.trim().isNotEmpty == true) 'Volume: ${reference.volume}',
+      if (reference.page?.trim().isNotEmpty == true) 'Page: ${reference.page}',
+      if (reference.sourceLocator?.trim().isNotEmpty == true)
         'Source locator: ${reference.sourceLocator}',
-      if (reference.citationDetail?.isNotEmpty == true)
+      if (reference.citationDetail?.trim().isNotEmpty == true)
         'Citation: ${reference.citationDetail}',
     ];
 
@@ -771,8 +771,8 @@ class _ReferenceMetadata extends StatelessWidget {
           Text(reference.quotationEn!),
         ],
         if (details.isEmpty &&
-            reference.quotationAr == null &&
-            reference.quotationEn == null)
+            reference.quotationAr?.trim().isNotEmpty != true &&
+            reference.quotationEn?.trim().isNotEmpty != true)
           const _SectionEmpty(
             message:
                 'Additional bibliographic details are not available in the current dataset.',
