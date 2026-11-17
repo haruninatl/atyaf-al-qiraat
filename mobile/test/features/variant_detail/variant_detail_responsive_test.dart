@@ -492,6 +492,67 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('shows honest empty states when scholarly detail data is absent',
+        (tester) async {
+      final emptyDetail = VariantDetail(
+        id: _detail.id,
+        variantCode: _detail.variantCode,
+        surahNumber: _detail.surahNumber,
+        ayahNumber: _detail.ayahNumber,
+        ayahTextAr: '',
+        descriptionEn: null,
+        readings: const [],
+        insights: const [],
+        rules: const [],
+        claims: const [],
+      );
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            variantDetailProvider(_variantId)
+                .overrideWith((ref) async => emptyDetail),
+          ],
+          child: const MaterialApp(
+            home: VariantDetailScreen(variantId: _variantId),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text('Ayah text is not available in the current dataset.'),
+        findsOneWidget,
+      );
+      expect(
+        find.text(
+          'No reading forms are recorded for this Variant in the current dataset.',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining(
+          'No transmission associations are recorded for this Variant',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('No documented Meaning Insight is available'),
+        findsOneWidget,
+      );
+      expect(
+        find.text('No related Rule is recorded for this Variant in the current dataset.'),
+        findsOneWidget,
+      );
+      expect(
+        find.text(
+          'No additional scholarly claims are recorded outside the Meaning Insight sections.',
+        ),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('renders without layout exceptions at tablet width',
         (tester) async {
       await _pumpDetail(
