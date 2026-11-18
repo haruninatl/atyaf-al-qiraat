@@ -52,6 +52,25 @@ void main() {
 
         expect(find.text('AI-generated explanation'), findsNothing);
 
+        final claimGroup = find.byWidgetPredicate(
+          (widget) =>
+              widget is Semantics &&
+              widget.properties.label ==
+                  'Scholarly claim: Meaning Insight, tafsir_discussion',
+        );
+        expect(claimGroup, findsOneWidget);
+        expect(
+          tester.widget<Semantics>(claimGroup).explicitChildNodes,
+          isTrue,
+        );
+        expect(
+          find.descendant(
+            of: claimGroup,
+            matching: find.textContaining('يُفَرِّقُ الطَّبَرِيُّ'),
+          ),
+          findsOneWidget,
+        );
+
         final insightGroup = find.byWidgetPredicate(
           (widget) =>
               widget is Semantics &&
