@@ -362,6 +362,7 @@ class _SurahFilter extends StatelessWidget {
           container: true,
           explicitChildNodes: true,
           label: 'Filter by Surah',
+          value: selectedSurah == null ? 'All Surahs' : 'Surah $selectedSurah',
           child: DropdownButtonHideUnderline(
             child: DropdownButton<int?>(
               value: selectedSurah,
