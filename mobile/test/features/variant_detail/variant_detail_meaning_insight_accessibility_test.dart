@@ -1,0 +1,88 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:atyafalqiraat/features/explorer/data/development_variant_preview.dart';
+import 'package:atyafalqiraat/features/variant_detail/data/development_variant_detail_preview.dart';
+import 'package:atyafalqiraat/features/variant_detail/data/variant_detail_repository.dart';
+import 'package:atyafalqiraat/features/variant_detail/presentation/variant_detail_screen.dart';
+
+void main() {
+  testWidgets(
+    'exposes Meaning Insight classification and review status without implying AI authorship',
+    (tester) async {
+      final semanticsHandle = tester.ensureSemantics();
+
+      try {
+        final item = developmentVariantPreviewItems.firstWhere(
+          (candidate) => candidate.id == 'preview-al-fatihah-1-4-malik',
+        );
+        final detail = buildDevelopmentVariantDetailPreview(item);
+
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              variantDetailProvider(detail.id).overrideWith(
+                (ref) async => detail,
+              ),
+            ],
+            child: const MaterialApp(
+              home: _DetailHost(),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          find.text('Meaning Insights'),
+          500,
+        );
+        await tester.pumpAndSettle();
+
+        for (final label in ['tafsir_implication', 'unreviewed']) {
+          final semanticsFinder = find.byWidgetPredicate(
+            (widget) =>
+                widget is Semantics && widget.properties.label == label,
+          );
+          expect(semanticsFinder, findsOneWidget, reason: label);
+          expect(
+            tester.getSemantics(semanticsFinder).getSemanticsData().label,
+            label,
+          );
+        }
+
+        expect(find.text('AI-generated explanation'), findsNothing);
+
+        const arabicExplanation =
+            'في تفسير هذه الآية، يشرح الطبري الفرق بين الْمُلْكِ والْمِلْكِ: فقراءةُ مَلِكِ تُبرز معنى السلطان والتدبير، وقراءةُ مَالِكِ تُبرز معنى الاختصاص والملكية. وهذا عرضٌ لبحث الطبري التفسيري، لا دعوى بأن كل اختلاف قرائي يلزم أن ينتج معنى مستقلًّا.';
+        const englishExplanation =
+            'In his discussion of this verse, al-Tabari distinguishes sovereignty and dominion (al-mulk) from possession and ownership (al-milk). The two forms therefore carry related but distinguishable lexical emphases in his explanation. This is an attributed tafsir discussion, not a claim that every qira’ah difference necessarily produces a separate meaning. Al-Tabari’s stated preference for مَلِكِ is his exegetical judgment; it does not negate the canonical status of the other reading.';
+
+        final arabicFinder = find.text(arabicExplanation);
+        final englishFinder = find.text(englishExplanation);
+        expect(arabicFinder, findsOneWidget);
+        expect(englishFinder, findsOneWidget);
+        expect(
+          tester.widget<Text>(arabicFinder).textDirection,
+          TextDirection.rtl,
+        );
+        expect(
+          tester.widget<Text>(englishFinder).textDirection,
+          TextDirection.ltr,
+        );
+
+        expect(tester.takeException(), isNull);
+      } finally {
+        semanticsHandle.dispose();
+      }
+    },
+  );
+}
+
+class _DetailHost extends StatelessWidget {
+  const _DetailHost();
+
+  @override
+  Widget build(BuildContext context) => const VariantDetailScreen(
+        variantId: 'preview-al-fatihah-1-4-malik',
+      );
+}
