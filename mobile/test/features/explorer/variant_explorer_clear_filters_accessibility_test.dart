@@ -1,3 +1,5 @@
+import 'dart:ui' show SemanticsAction;
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -41,11 +43,20 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('0 Variants'), findsOneWidget);
 
-      await tester.tap(find.text('Clear search and filters'));
+      final clearControl = find.text('Clear search and filters');
+      expect(clearControl, findsOneWidget);
+      expect(
+        tester
+            .getSemantics(clearControl)
+            .getSemanticsData()
+            .hasAction(SemanticsAction.tap),
+        isTrue,
+      );
+
+      await tester.tap(clearControl);
       await tester.pumpAndSettle();
 
-      final clearControl = find.text('Clear search and filters');
-      expect(clearControl, findsNothing);
+      expect(find.text('Clear search and filters'), findsNothing);
       expect(find.text('2 Variants'), findsOneWidget);
       expect(find.text('FAT-001'), findsOneWidget);
       expect(find.text('BAQ-001'), findsOneWidget);
