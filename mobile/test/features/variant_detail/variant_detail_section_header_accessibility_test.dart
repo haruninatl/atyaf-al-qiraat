@@ -53,7 +53,7 @@ void main() {
       );
       final node = tester.getSemantics(find.text(title));
       expect(
-        node.hasFlag(SemanticsFlag.isHeader),
+        node.getSemanticsData().flagsCollection.isHeader,
         isTrue,
         reason: '$title should be announced as a section header',
       );
