@@ -36,7 +36,7 @@ void main() {
 
       final cardSemantics = tester.getSemantics(find.byType(InkWell));
       expect(
-        cardSemantics.getSemanticsData().hasTapAction,
+        cardSemantics.getSemanticsData().hasAction(SemanticsAction.tap),
         isTrue,
         reason: 'A Variant card should be announced as an actionable item',
       );
