@@ -51,4 +51,43 @@ void main() {
       semanticsHandle.dispose();
     }
   });
+
+  testWidgets('announces the unavailable reading-form state without inventing a form',
+      (tester) async {
+    final semanticsHandle = tester.ensureSemantics();
+
+    try {
+      const item = VariantExplorerItem(
+        id: 'variant-card-empty-readings',
+        variantCode: 'EMPTY-001',
+        surahNumber: 1,
+        ayahNumber: 1,
+        readingForms: [],
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: VariantCard(
+              item: item,
+              onTap: () {},
+            ),
+          ),
+        ),
+      );
+
+      final cardSemantics = tester.getSemantics(find.byType(InkWell));
+      final accessibleLabel = cardSemantics.getSemanticsData().label;
+      expect(
+        accessibleLabel,
+        contains('Reading forms are not available in this dataset.'),
+      );
+      expect(accessibleLabel, isNot(contains('مَالِكِ')));
+      expect(accessibleLabel, isNot(contains('مَلِكِ')));
+      expect(tester.takeException(), isNull);
+    } finally {
+      semanticsHandle.dispose();
+    }
+  });
+
 }
