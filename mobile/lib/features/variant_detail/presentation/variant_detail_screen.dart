@@ -422,17 +422,17 @@ class _MeaningInsightsSection extends StatelessWidget {
               )
             : Column(
                 children: [
-                  for (var index = 0; index < insights.length; index++)
+                  for (final entry in insights.indexed)
                     Semantics(
                       container: true,
                       explicitChildNodes: true,
-                      label: 'Meaning Insight ${index + 1}',
+                      label: 'Meaning Insight ${entry.$1 + 1}',
                       child: Container(
                       width: double.infinity,
                       margin: const EdgeInsets.only(bottom: 12),
                       padding: const EdgeInsets.all(14),
                       decoration: BoxDecoration(
-                        color: insight.isAiGenerated
+                        color: entry.$2.isAiGenerated
                             ? AtyafColors.aiGeneratedSurface
                             : AtyafColors.meaningSurface,
                         borderRadius: BorderRadius.circular(14),
@@ -445,21 +445,21 @@ class _MeaningInsightsSection extends StatelessWidget {
                             spacing: 8,
                             runSpacing: 6,
                             children: [
-                              _MetadataPill(label: insight.type),
+                              _MetadataPill(label: entry.$2.type),
                               _MetadataPill(
-                                  label: insight.interpretationStatus),
-                              if (insight.isAiGenerated)
+                                  label: entry.$2.interpretationStatus),
+                              if (entry.$2.isAiGenerated)
                                 const _MetadataPill(
                                     label: 'AI-generated explanation'),
                             ],
                           ),
-                          if (insight.explanationAr?.trim().isNotEmpty ==
+                          if (entry.$2.explanationAr?.trim().isNotEmpty ==
                               true) ...[
                             const SizedBox(height: 12),
                             Directionality(
                               textDirection: TextDirection.rtl,
                               child: Text(
-                                insight.explanationAr!,
+                                entry.$2.explanationAr!,
                                 style: Theme.of(context)
                                     .textTheme
                                     .bodyLarge
@@ -470,11 +470,11 @@ class _MeaningInsightsSection extends StatelessWidget {
                               ),
                             ),
                           ],
-                          if (insight.explanationEn?.trim().isNotEmpty ==
+                          if (entry.$2.explanationEn?.trim().isNotEmpty ==
                               true) ...[
                             const SizedBox(height: 8),
                             Text(
-                              insight.explanationEn!,
+                              entry.$2.explanationEn!,
                               textDirection: TextDirection.ltr,
                               style: Theme.of(context)
                                   .textTheme
@@ -485,18 +485,18 @@ class _MeaningInsightsSection extends StatelessWidget {
                                   ),
                             ),
                           ],
-                          if (insight.claims.isNotEmpty) ...[
+                          if (entry.$2.claims.isNotEmpty) ...[
                             const SizedBox(height: 14),
                             Text(
                               'Supporting scholarly claims',
                               style: Theme.of(context).textTheme.labelLarge,
                             ),
                             const SizedBox(height: 8),
-                            for (final claim in insight.claims)
+                            for (final claim in entry.$2.claims)
                               _ClaimEvidenceTile(claim: claim),
                           ],
-                          if (insight.explanationAr?.trim().isNotEmpty != true &&
-                              insight.explanationEn?.trim().isNotEmpty != true)
+                          if (entry.$2.explanationAr?.trim().isNotEmpty != true &&
+                              entry.$2.explanationEn?.trim().isNotEmpty != true)
                             const _SectionEmpty(
                               message:
                                   'No explanation text is available for this insight in the current dataset.',
