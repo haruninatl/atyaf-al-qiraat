@@ -100,11 +100,15 @@ void main() {
         for (var index = 0; index < detail.readings.length; index++) {
           final label = 'Reading form ${index + 1}';
           final group = find.byWidgetPredicate(
-            (widget) => widget is Semantics &&
-                widget.properties.label == label &&
-                widget.properties.explicitChildNodes,
+            (widget) =>
+                widget is Semantics && widget.properties.label == label,
           );
           expect(group, findsOneWidget, reason: label);
+          expect(
+            tester.widget<Semantics>(group).explicitChildNodes,
+            isTrue,
+            reason: '$label must expose its child reading text',
+          );
           expect(
             tester.getSemantics(group).getSemanticsData().label,
             label,
