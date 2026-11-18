@@ -422,8 +422,12 @@ class _MeaningInsightsSection extends StatelessWidget {
               )
             : Column(
                 children: [
-                  for (final insight in insights)
-                    Container(
+                  for (var index = 0; index < insights.length; index++)
+                    Semantics(
+                      container: true,
+                      explicitChildNodes: true,
+                      label: 'Meaning Insight ${index + 1}',
+                      child: Container(
                       width: double.infinity,
                       margin: const EdgeInsets.only(bottom: 12),
                       padding: const EdgeInsets.all(14),
@@ -499,6 +503,7 @@ class _MeaningInsightsSection extends StatelessWidget {
                             ),
                         ],
                       ),
+                    ),
                     ),
                 ],
               ),
