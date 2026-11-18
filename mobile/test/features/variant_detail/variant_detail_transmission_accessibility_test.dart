@@ -32,6 +32,11 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          find.text('Transmission context'),
+          500,
+        );
+        await tester.pumpAndSettle();
 
         const transmissionNames = <(String, TextDirection)>[
           ('نَافِعٌ', TextDirection.rtl),
