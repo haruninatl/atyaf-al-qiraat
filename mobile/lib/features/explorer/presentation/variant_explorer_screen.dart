@@ -179,13 +179,18 @@ class _VariantExplorerScreenState
                   prefixIcon: const Icon(Icons.search_rounded),
                   suffixIcon: _query.isEmpty
                       ? null
-                      : IconButton(
-                          tooltip: 'Clear search',
-                          onPressed: () {
-                            _searchController.clear();
-                            setState(() => _query = '');
-                          },
-                          icon: const Icon(Icons.close_rounded),
+                      : Semantics(
+                          container: true,
+                          label: 'Clear search',
+                          button: true,
+                          onTap: _clearSearch,
+                          child: ExcludeSemantics(
+                            child: IconButton(
+                              tooltip: 'Clear search',
+                              onPressed: _clearSearch,
+                              icon: const Icon(Icons.close_rounded),
+                            ),
+                          ),
                         ),
                 ),
               ),
@@ -263,6 +268,11 @@ class _VariantExplorerScreenState
         );
       },
     );
+  }
+
+  void _clearSearch() {
+    _searchController.clear();
+    setState(() => _query = '');
   }
 
   void _clearFilters() {
