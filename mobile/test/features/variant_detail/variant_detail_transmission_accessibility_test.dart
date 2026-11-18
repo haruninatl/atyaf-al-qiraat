@@ -78,10 +78,6 @@ void main() {
         final qalun = displayedText.indexOf('Qalun');
         final abuNashit =
             displayedText.indexOf('Tariq Abi Nashit (through Ibn Buwyan)');
-        expect(
-          [firstQari, warsh, azraq, secondQari, qalun, abuNashit],
-          orderedEquals([firstQari, warsh, azraq, secondQari, qalun, abuNashit]),
-        );
         expect(firstQari, greaterThanOrEqualTo(0));
         expect(warsh, greaterThan(firstQari));
         expect(azraq, greaterThan(warsh));
