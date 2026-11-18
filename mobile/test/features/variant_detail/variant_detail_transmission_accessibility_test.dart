@@ -66,6 +66,29 @@ void main() {
           expect(find.text(label), findsWidgets);
         }
 
+        final displayedText = tester
+            .widgetList<Text>(find.byType(Text))
+            .map((widget) => widget.data)
+            .whereType<String>()
+            .toList();
+        final firstQari = displayedText.indexOf('Nafi‘');
+        final warsh = displayedText.indexOf('Warsh');
+        final azraq = displayedText.indexOf('Tariq al-Azraq');
+        final secondQari = displayedText.lastIndexOf('Nafi‘');
+        final qalun = displayedText.indexOf('Qalun');
+        final abuNashit =
+            displayedText.indexOf('Tariq Abi Nashit (through Ibn Buwyan)');
+        expect(
+          [firstQari, warsh, azraq, secondQari, qalun, abuNashit],
+          orderedEquals([firstQari, warsh, azraq, secondQari, qalun, abuNashit]),
+        );
+        expect(firstQari, greaterThanOrEqualTo(0));
+        expect(warsh, greaterThan(firstQari));
+        expect(azraq, greaterThan(warsh));
+        expect(secondQari, greaterThan(azraq));
+        expect(qalun, greaterThan(secondQari));
+        expect(abuNashit, greaterThan(qalun));
+
         expect(tester.takeException(), isNull);
       } finally {
         semanticsHandle.dispose();
