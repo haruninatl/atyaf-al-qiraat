@@ -71,6 +71,15 @@ void main() {
           findsOneWidget,
         );
 
+        expect(
+          find.descendant(
+            of: claimGroup,
+            matching: find.text('جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ'),
+          ),
+          findsOneWidget,
+          reason: 'The claim must retain its directly linked scholarly reference',
+        );
+
         final insightGroup = find.byWidgetPredicate(
           (widget) =>
               widget is Semantics &&
