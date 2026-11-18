@@ -297,35 +297,40 @@ class _TransmissionSection extends StatelessWidget {
                     ),
                     const SizedBox(height: 8),
                     for (final association in reading.transmissions)
-                      Container(
-                        width: double.infinity,
-                        margin: const EdgeInsets.only(bottom: 10),
-                        padding: const EdgeInsets.all(13),
-                        decoration: BoxDecoration(
-                          color: AtyafColors.backgroundSecondary,
-                          borderRadius: BorderRadius.circular(13),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            _HierarchyLine(
-                              label: 'Qāriʾ',
-                              arabic: association.qariNameAr,
-                              english: association.qariNameEn,
-                            ),
-                            const _HierarchyConnector(),
-                            _HierarchyLine(
-                              label: 'Riwayah',
-                              arabic: association.riwayahNameAr,
-                              english: association.riwayahNameEn,
-                            ),
-                            const _HierarchyConnector(),
-                            _HierarchyLine(
-                              label: 'Tariq',
-                              arabic: association.tariqNameAr,
-                              english: association.tariqNameEn,
-                            ),
-                          ],
+                      Semantics(
+                        container: true,
+                        explicitChildNodes: true,
+                        label: 'Transmission association: ${association.qariNameEn}, ${association.riwayahNameEn}, ${association.tariqNameEn}',
+                        child: Container(
+                          width: double.infinity,
+                          margin: const EdgeInsets.only(bottom: 10),
+                          padding: const EdgeInsets.all(13),
+                          decoration: BoxDecoration(
+                            color: AtyafColors.backgroundSecondary,
+                            borderRadius: BorderRadius.circular(13),
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              _HierarchyLine(
+                                label: 'Qāriʾ',
+                                arabic: association.qariNameAr,
+                                english: association.qariNameEn,
+                              ),
+                              const _HierarchyConnector(),
+                              _HierarchyLine(
+                                label: 'Riwayah',
+                                arabic: association.riwayahNameAr,
+                                english: association.riwayahNameEn,
+                              ),
+                              const _HierarchyConnector(),
+                              _HierarchyLine(
+                                label: 'Tariq',
+                                arabic: association.tariqNameAr,
+                                english: association.tariqNameEn,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                   ],
