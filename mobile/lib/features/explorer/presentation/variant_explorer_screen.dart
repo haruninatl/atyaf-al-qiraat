@@ -165,7 +165,10 @@ class _VariantExplorerScreenState
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              TextField(
+              Semantics(
+                container: true,
+                hint: 'Search locations, reading forms, or descriptions',
+                child: TextField(
                 controller: _searchController,
                 autofocus: widget.searchMode,
                 textDirection: RegExp(r'[\u0600-\u06FF]').hasMatch(_query)
@@ -192,6 +195,7 @@ class _VariantExplorerScreenState
                             ),
                           ),
                         ),
+                ),
                 ),
               ),
               const SizedBox(height: 14),
