@@ -630,7 +630,11 @@ class _ClaimEvidenceTile extends StatelessWidget {
   final ScholarlyClaimDetail claim;
 
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context) => Semantics(
+        container: true,
+        explicitChildNodes: true,
+        label: 'Scholarly claim: ${claim.subjectLabel}, ${claim.claimType}',
+        child: Container(
         width: double.infinity,
         margin: const EdgeInsets.only(bottom: 10),
         padding: const EdgeInsets.all(13),
@@ -685,6 +689,7 @@ class _ClaimEvidenceTile extends StatelessWidget {
               for (final reference in claim.references)
                 _ReferenceTile(reference: reference),
           ],
+        ),
         ),
       );
 }
