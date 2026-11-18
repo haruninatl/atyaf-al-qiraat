@@ -41,7 +41,7 @@ void main() {
       expect(
         find.byWidgetPredicate(
           (widget) =>
-              widget is Semantics && widget.properties.liveRegion,
+              widget is Semantics && widget.properties.liveRegion == true,
         ),
         findsOneWidget,
         reason: 'The load failure must be announced as a live update',
