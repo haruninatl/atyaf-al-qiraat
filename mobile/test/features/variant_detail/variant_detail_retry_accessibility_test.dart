@@ -38,6 +38,14 @@ void main() {
         isTrue,
         reason: 'Retry must be exposed as an actionable control',
       );
+      expect(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is Semantics && widget.properties.liveRegion,
+        ),
+        findsOneWidget,
+        reason: 'The load failure must be announced as a live update',
+      );
 
       await tester.tap(find.byType(FilledButton));
       await tester.pumpAndSettle();
