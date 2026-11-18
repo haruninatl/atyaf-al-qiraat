@@ -33,10 +33,10 @@ void main() {
         ),
       );
 
-      expect(find.bySemanticsLabel('مَالِكِ'), findsOneWidget);
-      expect(find.bySemanticsLabel('مَلِكِ'), findsOneWidget);
-
       final cardSemantics = tester.getSemantics(find.byType(InkWell));
+      final accessibleLabel = cardSemantics.getSemanticsData().label;
+      expect(accessibleLabel, contains('مَالِكِ'));
+      expect(accessibleLabel, contains('مَلِكِ'));
       expect(
         cardSemantics.getSemanticsData().hasAction(SemanticsAction.tap),
         isTrue,
