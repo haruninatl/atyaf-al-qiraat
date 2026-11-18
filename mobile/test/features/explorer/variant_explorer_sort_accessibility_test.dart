@@ -16,7 +16,7 @@ void main() {
             variantExplorerItemsProvider.overrideWith((ref) async => const [
                   VariantExplorerItem(
                     id: 'later',
-                    variantCode: 'Z-001',
+                    variantCode: 'A-001',
                     surahNumber: 2,
                     ayahNumber: 3,
                     readingForms: ['يَعْلَمُونَ'],
@@ -24,7 +24,7 @@ void main() {
                   ),
                   VariantExplorerItem(
                     id: 'earlier',
-                    variantCode: 'A-001',
+                    variantCode: 'Z-001',
                     surahNumber: 1,
                     ayahNumber: 4,
                     readingForms: ['مَالِكِ'],
