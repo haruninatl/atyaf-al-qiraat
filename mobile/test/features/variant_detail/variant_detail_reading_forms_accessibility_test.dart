@@ -41,7 +41,7 @@ void main() {
         );
 
         for (final form in readingForms) {
-          final textFinder = find.text(form);
+          final textFinder = find.text(form).last;
           expect(
             textFinder,
             findsOneWidget,
