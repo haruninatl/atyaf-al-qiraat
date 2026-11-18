@@ -63,6 +63,7 @@ void main() {
         surahNumber: 1,
         ayahNumber: 1,
         readingForms: [],
+        hasMeaningInsights: false,
       );
 
       await tester.pumpWidget(
@@ -89,5 +90,4 @@ void main() {
       semanticsHandle.dispose();
     }
   });
-
 }
