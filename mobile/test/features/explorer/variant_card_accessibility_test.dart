@@ -90,4 +90,41 @@ void main() {
       semanticsHandle.dispose();
     }
   });
+
+  testWidgets('announces Qur’anic location, Variant code, and only documented insight availability',
+      (tester) async {
+    final semanticsHandle = tester.ensureSemantics();
+
+    try {
+      const item = VariantExplorerItem(
+        id: 'variant-card-context-accessibility',
+        variantCode: 'FAT-001',
+        surahNumber: 1,
+        ayahNumber: 4,
+        readingForms: ['مَالِكِ', 'مَلِكِ'],
+        hasMeaningInsights: true,
+      );
+
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: VariantCard(
+              item: item,
+              onTap: () {},
+            ),
+          ),
+        ),
+      );
+
+      final cardSemantics = tester.getSemantics(find.byType(InkWell));
+      final accessibleLabel = cardSemantics.getSemanticsData().label;
+      expect(accessibleLabel, contains('سورة الفاتحة'));
+      expect(accessibleLabel, contains('Surah 1 · Ayah 4'));
+      expect(accessibleLabel, contains('FAT-001'));
+      expect(accessibleLabel, contains('Meaning insights'));
+      expect(tester.takeException(), isNull);
+    } finally {
+      semanticsHandle.dispose();
+    }
+  });
 }
