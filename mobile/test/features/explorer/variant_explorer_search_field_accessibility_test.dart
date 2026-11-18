@@ -34,11 +34,18 @@ void main() {
 
       final searchField = tester.getSemantics(find.byType(TextField));
       final data = searchField.getSemanticsData();
+      final guidance = find.byWidgetPredicate(
+        (widget) =>
+            widget is Semantics &&
+            widget.properties.hint ==
+                'Search locations, reading forms, or descriptions',
+      );
 
       expect(data.label, contains('Search Variants'));
+      expect(guidance, findsOneWidget);
       expect(
-        data.hint,
-        contains('Search locations, reading forms, or descriptions'),
+        tester.getSemantics(guidance).getSemanticsData().hint,
+        'Search locations, reading forms, or descriptions',
       );
       expect(tester.takeException(), isNull);
     } finally {
