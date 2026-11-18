@@ -85,6 +85,45 @@ void main() {
         expect(qalun, greaterThan(secondQari));
         expect(abuNashit, greaterThan(qalun));
 
+        const associationLabels = [
+          'Transmission association: Nafi‘, Warsh, Tariq al-Azraq',
+          'Transmission association: Nafi‘, Qalun, Tariq Abi Nashit (through Ibn Buwyan)',
+        ];
+        for (var index = 0; index < associationLabels.length; index++) {
+          final label = associationLabels[index];
+          final group = find.byWidgetPredicate(
+            (widget) => widget is Semantics && widget.properties.label == label,
+          );
+          expect(group, findsOneWidget, reason: label);
+          expect(
+            tester.widget<Semantics>(group).explicitChildNodes,
+            isTrue,
+            reason: '$label must preserve its hierarchy as child semantics',
+          );
+          expect(
+            find.descendant(
+              of: group,
+              matching: find.text(
+                index == 0 ? 'Nafi‘' : 'Qalun',
+              ),
+            ),
+            findsOneWidget,
+            reason: 'The Qāriʾ must remain inside its recorded association',
+          );
+          expect(
+            find.descendant(
+              of: group,
+              matching: find.text(
+                index == 0
+                    ? 'Tariq al-Azraq'
+                    : 'Tariq Abi Nashit (through Ibn Buwyan)',
+              ),
+            ),
+            findsOneWidget,
+            reason: 'The Ṭarīq must remain inside its recorded association',
+          );
+        }
+
         expect(tester.takeException(), isNull);
       } finally {
         semanticsHandle.dispose();
