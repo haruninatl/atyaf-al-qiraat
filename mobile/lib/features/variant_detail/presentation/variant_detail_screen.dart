@@ -205,15 +205,19 @@ class _ReadingFormsSection extends StatelessWidget {
                 children: [
                   for (var index = 0; index < readings.length; index++) ...[
                     if (index > 0) const SizedBox(height: 12),
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 17),
-                      decoration: BoxDecoration(
-                        color: AtyafColors.backgroundSecondary,
-                        borderRadius: BorderRadius.circular(15),
-                      ),
-                      child: Column(
+                    Semantics(
+                      container: true,
+                      explicitChildNodes: true,
+                      label: 'Reading form ${index + 1}',
+                      child: Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 17),
+                        decoration: BoxDecoration(
+                          color: AtyafColors.backgroundSecondary,
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                        child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Directionality(
@@ -246,6 +250,7 @@ class _ReadingFormsSection extends StatelessWidget {
                             ),
                           ],
                         ],
+                        ),
                       ),
                     ),
                   ],
