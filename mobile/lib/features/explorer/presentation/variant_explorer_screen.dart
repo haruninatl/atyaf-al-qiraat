@@ -318,6 +318,9 @@ class _SortFilter extends StatelessWidget {
             container: true,
             explicitChildNodes: true,
             label: 'Sort Variants',
+            value: selectedSortOrder == _VariantSortOrder.quranicLocation
+                ? 'Qur’anic order'
+                : 'Variant code',
             child: DropdownButtonHideUnderline(
               child: DropdownButton<_VariantSortOrder>(
                 value: selectedSortOrder,
