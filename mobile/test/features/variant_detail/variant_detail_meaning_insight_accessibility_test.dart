@@ -52,6 +52,24 @@ void main() {
 
         expect(find.text('AI-generated explanation'), findsNothing);
 
+        final insightGroup = find.byWidgetPredicate(
+          (widget) =>
+              widget is Semantics &&
+              widget.properties.label == 'Meaning Insight 1',
+        );
+        expect(insightGroup, findsOneWidget);
+        expect(
+          tester.widget<Semantics>(insightGroup).explicitChildNodes,
+          isTrue,
+        );
+        expect(
+          find.descendant(
+            of: insightGroup,
+            matching: find.textContaining('الطبري'),
+          ),
+          findsOneWidget,
+        );
+
         const arabicExplanation =
             'في تفسير هذه الآية، يشرح الطبري الفرق بين الْمُلْكِ والْمِلْكِ: فقراءةُ مَلِكِ تُبرز معنى السلطان والتدبير، وقراءةُ مَالِكِ تُبرز معنى الاختصاص والملكية. وهذا عرضٌ لبحث الطبري التفسيري، لا دعوى بأن كل اختلاف قرائي يلزم أن ينتج معنى مستقلًّا.';
         const englishExplanation =
