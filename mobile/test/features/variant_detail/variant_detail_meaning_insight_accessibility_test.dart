@@ -62,12 +62,22 @@ void main() {
         expect(arabicFinder, findsOneWidget);
         expect(englishFinder, findsOneWidget);
         expect(
-          tester.widget<Text>(arabicFinder).textDirection,
-          TextDirection.rtl,
+          tester.widgetList<Directionality>(
+              find.ancestor(
+                of: arabicFinder,
+                matching: find.byType(Directionality),
+              ),
+            ).any((widget) => widget.textDirection == TextDirection.rtl),
+          isTrue,
         );
         expect(
-          tester.widget<Text>(englishFinder).textDirection,
-          TextDirection.ltr,
+          tester.widgetList<Directionality>(
+              find.ancestor(
+                of: englishFinder,
+                matching: find.byType(Directionality),
+              ),
+            ).any((widget) => widget.textDirection == TextDirection.ltr),
+          isTrue,
         );
 
         expect(tester.takeException(), isNull);
