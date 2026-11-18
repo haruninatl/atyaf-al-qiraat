@@ -71,6 +71,59 @@ void main() {
       }
     },
   );
+
+  testWidgets(
+    'announces each reading form as a separately labelled semantic group',
+    (tester) async {
+      final semanticsHandle = tester.ensureSemantics();
+
+      try {
+        final item = developmentVariantPreviewItems.firstWhere(
+          (candidate) => candidate.id == 'preview-al-fatihah-1-4-malik',
+        );
+        final detail = buildDevelopmentVariantDetailPreview(item);
+
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [
+              variantDetailProvider(detail.id).overrideWith(
+                (ref) async => detail,
+              ),
+            ],
+            child: const MaterialApp(home: _DetailHost()),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(find.text('Reading forms'), 500);
+        await tester.pumpAndSettle();
+
+        for (var index = 0; index < detail.readings.length; index++) {
+          final label = 'Reading form ${index + 1}';
+          final group = find.byWidgetPredicate(
+            (widget) => widget is Semantics &&
+                widget.properties.label == label &&
+                widget.properties.explicitChildNodes,
+          );
+          expect(group, findsOneWidget, reason: label);
+          expect(
+            tester.getSemantics(group).getSemanticsData().label,
+            label,
+          );
+          expect(
+            find.descendant(
+              of: group,
+              matching: find.text(detail.readings[index].textAr),
+            ),
+            findsOneWidget,
+          );
+        }
+
+        expect(tester.takeException(), isNull);
+      } finally {
+        semanticsHandle.dispose();
+      }
+    },
+  );
 }
 
 class _DetailHost extends StatelessWidget {
