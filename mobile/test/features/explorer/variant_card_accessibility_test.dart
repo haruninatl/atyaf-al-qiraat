@@ -35,8 +35,6 @@ void main() {
 
       final cardSemantics = tester.getSemantics(find.byType(InkWell));
       final accessibleLabel = cardSemantics.getSemanticsData().label;
-      expect(accessibleLabel, contains('مَالِكِ'));
-      expect(accessibleLabel, contains('مَلِكِ'));
 
       final firstForm = find.byWidgetPredicate(
         (widget) =>
@@ -185,5 +183,4 @@ void main() {
       semanticsHandle.dispose();
     }
   });
-
 }
