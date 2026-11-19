@@ -68,8 +68,16 @@ void main() {
         of: group,
         matching: find.text('مَالِكِ يَوْمِ الدِّينِ'),
       );
-      expect(tester.widget<Text>(surahName).textDirection, TextDirection.rtl);
-      expect(tester.widget<Text>(ayahText).textDirection, TextDirection.rtl);
+      for (final arabicText in [surahName, ayahText]) {
+        final directionality = find.ancestor(
+          of: arabicText,
+          matching: find.byType(Directionality),
+        ).first;
+        expect(
+          tester.widget<Directionality>(directionality).textDirection,
+          TextDirection.rtl,
+        );
+      }
 
       expect(tester.takeException(), isNull);
     } finally {
