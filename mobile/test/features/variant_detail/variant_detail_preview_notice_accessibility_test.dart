@@ -42,6 +42,40 @@ void main() {
         expect(semantics.label, contains('Development preview'));
         expect(semantics.label, contains('not part of an approved production dataset'));
 
+        final sourceGroup = find.byWidgetPredicate(
+          (widget) =>
+              widget is Semantics &&
+              widget.properties.label == 'Development example source citation',
+        );
+        await tester.scrollUntilVisible(sourceGroup, 400);
+        await tester.pumpAndSettle();
+        expect(sourceGroup, findsOneWidget);
+        expect(tester.widget<Semantics>(sourceGroup).explicitChildNodes, isTrue);
+        expect(
+          find.descendant(
+            of: sourceGroup,
+            matching: find.text('Source for this development example'),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(
+            of: sourceGroup,
+            matching: find.text(detail.previewSourceCitation!),
+          ),
+          findsOneWidget,
+          reason: 'The original Arabic source citation must remain within its accessible group',
+        );
+        if (detail.previewSourceUrl?.trim().isNotEmpty == true) {
+          expect(
+            find.descendant(
+              of: sourceGroup,
+              matching: find.text(detail.previewSourceUrl!),
+            ),
+            findsOneWidget,
+          );
+        }
+
         expect(tester.takeException(), isNull);
       } finally {
         semanticsHandle.dispose();
