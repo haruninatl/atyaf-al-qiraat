@@ -37,6 +37,27 @@ void main() {
       final accessibleLabel = cardSemantics.getSemanticsData().label;
       expect(accessibleLabel, contains('مَالِكِ'));
       expect(accessibleLabel, contains('مَلِكِ'));
+
+      final firstForm = find.byWidgetPredicate(
+        (widget) =>
+            widget is Semantics && widget.properties.label == 'Reading form 1',
+      );
+      final secondForm = find.byWidgetPredicate(
+        (widget) =>
+            widget is Semantics && widget.properties.label == 'Reading form 2',
+      );
+      expect(firstForm, findsOneWidget);
+      expect(secondForm, findsOneWidget);
+      expect(tester.widget<Semantics>(firstForm).explicitChildNodes, isTrue);
+      expect(tester.widget<Semantics>(secondForm).explicitChildNodes, isTrue);
+      expect(
+        tester.getSemantics(firstForm).getSemanticsData().label,
+        contains('مَالِكِ'),
+      );
+      expect(
+        tester.getSemantics(secondForm).getSemanticsData().label,
+        contains('مَلِكِ'),
+      );
       expect(
         cardSemantics.getSemanticsData().hasAction(SemanticsAction.tap),
         isTrue,
