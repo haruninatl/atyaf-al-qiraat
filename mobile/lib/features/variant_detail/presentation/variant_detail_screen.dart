@@ -593,32 +593,42 @@ class _EvidenceSection extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (previewCitation?.trim().isNotEmpty == true) ...[
-              Text(
-                'Source for this development example',
-                style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      color: AtyafColors.textSecondary,
+              Semantics(
+                container: true,
+                explicitChildNodes: true,
+                label: 'Development example source citation',
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Source for this development example',
+                      style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                            color: AtyafColors.textSecondary,
+                          ),
                     ),
-              ),
-              const SizedBox(height: 8),
-              Directionality(
-                textDirection: TextDirection.rtl,
-                child: Text(
-                  previewCitation!,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        height: 1.8,
-                        color: AtyafColors.textPrimary,
+                    const SizedBox(height: 8),
+                    Directionality(
+                      textDirection: TextDirection.rtl,
+                      child: Text(
+                        previewCitation!,
+                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                              height: 1.8,
+                              color: AtyafColors.textPrimary,
+                            ),
                       ),
+                    ),
+                    if (previewUrl?.trim().isNotEmpty == true) ...[
+                      const SizedBox(height: 6),
+                      SelectableText(
+                        previewUrl!,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: AtyafColors.accentPrimary,
+                            ),
+                      ),
+                    ],
+                  ],
                 ),
               ),
-              if (previewUrl?.trim().isNotEmpty == true) ...[
-                const SizedBox(height: 6),
-                SelectableText(
-                  previewUrl!,
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: AtyafColors.accentPrimary,
-                      ),
-                ),
-              ],
               const SizedBox(height: 16),
             ],
             if (claims.isEmpty)
