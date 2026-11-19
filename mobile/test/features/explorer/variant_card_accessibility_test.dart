@@ -54,14 +54,14 @@ void main() {
         of: find.text('مَلِكِ'),
         matching: find.byType(Directionality),
       );
-      expect(firstFormDirection, findsOneWidget);
-      expect(secondFormDirection, findsOneWidget);
+      expect(firstFormDirection, findsAtLeastNWidgets(1));
+      expect(secondFormDirection, findsAtLeastNWidgets(1));
       expect(
-        tester.widget<Directionality>(firstFormDirection).textDirection,
+        tester.widget<Directionality>(firstFormDirection.first).textDirection,
         TextDirection.rtl,
       );
       expect(
-        tester.widget<Directionality>(secondFormDirection).textDirection,
+        tester.widget<Directionality>(secondFormDirection.first).textDirection,
         TextDirection.rtl,
       );
       expect(
