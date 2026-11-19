@@ -35,28 +35,35 @@ class VariantCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (item.isDevelopmentPreview) ...[
-            Row(
-              children: [
-                const Icon(
-                  Icons.science_outlined,
-                  size: 14,
-                  color: AtyafColors.textMuted,
+            Semantics(
+              container: true,
+              label:
+                  'Development preview. Not part of an approved production dataset.',
+              child: ExcludeSemantics(
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.science_outlined,
+                      size: 14,
+                      color: AtyafColors.textMuted,
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      'Development preview',
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            color: AtyafColors.textMuted,
+                            fontWeight: FontWeight.w600,
+                          ),
+                    ),
+                    const Spacer(),
+                    const Icon(
+                      Icons.open_in_new_rounded,
+                      size: 16,
+                      color: AtyafColors.textMuted,
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 6),
-                Text(
-                  'Development preview',
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: AtyafColors.textMuted,
-                        fontWeight: FontWeight.w600,
-                      ),
-                ),
-                const Spacer(),
-                const Icon(
-                  Icons.open_in_new_rounded,
-                  size: 16,
-                  color: AtyafColors.textMuted,
-                ),
-              ],
+              ),
             ),
             const SizedBox(height: 14),
           ],
