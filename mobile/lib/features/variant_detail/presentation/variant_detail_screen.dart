@@ -118,13 +118,17 @@ class _IdentitySection extends StatelessWidget {
   Widget build(BuildContext context) => _DetailSection(
         title: 'Variant and Qur’anic context',
         subtitle: 'Surah ${detail.surahNumber} · Ayah ${detail.ayahNumber}',
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Directionality(
-              textDirection: TextDirection.rtl,
-              child: Text(
-                'سورة ${arabicSurahNameForNumber(detail.surahNumber) ?? detail.surahNumber}',
+        child: Semantics(
+          container: true,
+          explicitChildNodes: true,
+          label: 'Variant ${detail.variantCode}, Surah ${detail.surahNumber}, Ayah ${detail.ayahNumber}',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Directionality(
+                textDirection: TextDirection.rtl,
+                child: Text(
+                  'سورة ${arabicSurahNameForNumber(detail.surahNumber) ?? detail.surahNumber}',
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                       color: AtyafColors.textPrimary,
                       fontWeight: FontWeight.w600,
@@ -182,7 +186,8 @@ class _IdentitySection extends StatelessWidget {
                     ),
               ),
             ),
-          ],
+            ],
+          ),
         ),
       );
 }
