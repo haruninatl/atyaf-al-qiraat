@@ -98,12 +98,13 @@ void main() {
           reason: 'English claim text must retain left-to-right direction',
         );
 
-        await tester.tap(
-          find.descendant(
-            of: claimGroup,
-            matching: find.text('جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ'),
-          ),
+        final referenceTitle = find.descendant(
+          of: claimGroup,
+          matching: find.text('جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ'),
         );
+        await tester.scrollUntilVisible(referenceTitle, 400);
+        await tester.pumpAndSettle();
+        await tester.tap(referenceTitle);
         await tester.pumpAndSettle();
         expect(
           find.descendant(
