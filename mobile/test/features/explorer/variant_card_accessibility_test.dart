@@ -231,6 +231,12 @@ void main() {
 
       expect(find.text('Development preview'), findsOneWidget);
       expect(
+        find.bySemanticsLabel(
+          'Development preview. Not part of an approved production dataset.',
+        ),
+        findsOneWidget,
+      );
+      expect(
         find.byWidgetPredicate(
           (widget) =>
               widget is Semantics &&
