@@ -46,6 +46,24 @@ void main() {
       expect(secondForm, findsOneWidget);
       expect(tester.widget<Semantics>(firstForm).explicitChildNodes, isTrue);
       expect(tester.widget<Semantics>(secondForm).explicitChildNodes, isTrue);
+      final firstFormDirection = find.ancestor(
+        of: find.text('مَالِكِ'),
+        matching: find.byType(Directionality),
+      );
+      final secondFormDirection = find.ancestor(
+        of: find.text('مَلِكِ'),
+        matching: find.byType(Directionality),
+      );
+      expect(firstFormDirection, findsOneWidget);
+      expect(secondFormDirection, findsOneWidget);
+      expect(
+        tester.widget<Directionality>(firstFormDirection).textDirection,
+        TextDirection.rtl,
+      );
+      expect(
+        tester.widget<Directionality>(secondFormDirection).textDirection,
+        TextDirection.rtl,
+      );
       expect(
         tester.getSemantics(find.text('مَالِكِ')).getSemanticsData().label,
         contains('مَالِكِ'),
