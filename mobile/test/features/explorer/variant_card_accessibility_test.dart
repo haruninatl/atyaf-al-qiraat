@@ -189,6 +189,14 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Meaning insights'), findsOneWidget);
+      expect(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is Semantics &&
+              widget.properties.label == 'Meaning insights available',
+        ),
+        findsOneWidget,
+      );
       expect(tester.takeException(), isNull);
     } finally {
       semanticsHandle.dispose();
@@ -232,6 +240,14 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('Meaning insights'), findsNothing);
+      expect(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is Semantics &&
+              widget.properties.label == 'Meaning insights available',
+        ),
+        findsNothing,
+      );
       expect(tester.takeException(), isNull);
     } finally {
       semanticsHandle.dispose();
