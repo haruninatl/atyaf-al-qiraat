@@ -60,6 +60,23 @@ void main() {
         );
       }
 
+      final englishDescription = find.descendant(
+        of: group,
+        matching: find.text('A documented reading difference.'),
+      );
+      final variantCode = find.descendant(
+        of: group,
+        matching: find.text('CONTEXT-001'),
+      );
+      expect(
+        tester.widget<Text>(englishDescription).textDirection,
+        TextDirection.ltr,
+      );
+      expect(
+        tester.widget<Text>(variantCode).textDirection,
+        TextDirection.ltr,
+      );
+
       final surahName = find.descendant(
         of: group,
         matching: find.text('سورة الفاتحة'),
