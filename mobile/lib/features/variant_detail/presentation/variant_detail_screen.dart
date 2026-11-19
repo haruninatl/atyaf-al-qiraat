@@ -734,6 +734,7 @@ class _ReferenceTileState extends State<_ReferenceTile> {
       color: Colors.transparent,
       child: Semantics(
         container: true,
+        explicitChildNodes: true,
         label: title,
         expanded: _isExpanded,
         child: ExpansionTile(
