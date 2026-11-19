@@ -98,16 +98,12 @@ void main() {
           matching: find.text(entry.englishDescription),
         );
         expect(
-          tester.widgetList<Directionality>(
-            find.ancestor(of: arabicNameFinder, matching: find.byType(Directionality)),
-          ).any((widget) => widget.textDirection == TextDirection.rtl),
-          isTrue,
+          tester.widget<Text>(arabicNameFinder).textDirection,
+          TextDirection.rtl,
         );
         expect(
-          tester.widgetList<Directionality>(
-            find.ancestor(of: englishDescriptionFinder, matching: find.byType(Directionality)),
-          ).any((widget) => widget.textDirection == TextDirection.ltr),
-          isTrue,
+          tester.widget<Text>(englishDescriptionFinder).textDirection,
+          TextDirection.ltr,
         );
       }
 
