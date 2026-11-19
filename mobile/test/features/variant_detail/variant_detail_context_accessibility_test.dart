@@ -48,7 +48,7 @@ void main() {
       expect(tester.widget<Semantics>(group).explicitChildNodes, isTrue);
 
       for (final value in [
-        'سورة الْفَاتِحَةِ',
+        'سورة الفاتحة',
         'مَالِكِ يَوْمِ الدِّينِ',
         'A documented reading difference.',
         'CONTEXT-001',
@@ -62,7 +62,7 @@ void main() {
 
       final surahName = find.descendant(
         of: group,
-        matching: find.text('سورة الْفَاتِحَةِ'),
+        matching: find.text('سورة الفاتحة'),
       );
       final ayahText = find.descendant(
         of: group,
