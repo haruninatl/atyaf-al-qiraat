@@ -157,6 +157,38 @@ void main() {
       expect(accessibleLabel, contains('Surah 1 · Ayah 4'));
       expect(accessibleLabel, contains('FAT-001'));
       expect(accessibleLabel, contains('Meaning insights'));
+
+      final locationGroup = find.byWidgetPredicate(
+        (widget) =>
+            widget is Semantics &&
+            widget.properties.label ==
+                'Qur’anic location: Surah 1, Ayah 4',
+      );
+      expect(locationGroup, findsOneWidget);
+      expect(tester.widget<Semantics>(locationGroup).explicitChildNodes, isTrue);
+      expect(
+        find.descendant(of: locationGroup, matching: find.text('سورة الفاتحة')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: locationGroup,
+          matching: find.text('Surah 1 · Ayah 4'),
+        ),
+        findsOneWidget,
+      );
+
+      final identifierGroup = find.byWidgetPredicate(
+        (widget) =>
+            widget is Semantics &&
+            widget.properties.label == 'Variant identifier: FAT-001',
+      );
+      expect(identifierGroup, findsOneWidget);
+      expect(tester.widget<Semantics>(identifierGroup).explicitChildNodes, isTrue);
+      expect(
+        find.descendant(of: identifierGroup, matching: find.text('FAT-001')),
+        findsOneWidget,
+      );
       expect(tester.takeException(), isNull);
     } finally {
       semanticsHandle.dispose();
