@@ -175,23 +175,29 @@ class VariantCard extends StatelessWidget {
                 ),
               ),
               if (item.hasMeaningInsights)
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(
-                      Icons.lightbulb_outline_rounded,
-                      size: 15,
-                      color: AtyafColors.meaningPrimary,
+                Semantics(
+                  container: true,
+                  label: 'Meaning insights available',
+                  child: ExcludeSemantics(
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        const Icon(
+                          Icons.lightbulb_outline_rounded,
+                          size: 15,
+                          color: AtyafColors.meaningPrimary,
+                        ),
+                        const SizedBox(width: 5),
+                        Text(
+                          'Meaning insights',
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                                color: AtyafColors.meaningPrimary,
+                                fontWeight: FontWeight.w600,
+                              ),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 5),
-                    Text(
-                      'Meaning insights',
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                            color: AtyafColors.meaningPrimary,
-                            fontWeight: FontWeight.w600,
-                          ),
-                    ),
-                  ],
+                  ),
                 ),
               Semantics(
                 container: true,
