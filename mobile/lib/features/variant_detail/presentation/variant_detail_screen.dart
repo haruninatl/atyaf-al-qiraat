@@ -527,37 +527,42 @@ class _RulesSection extends StatelessWidget {
             : Column(
                 children: [
                   for (final rule in rules)
-                    ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: Text(
-                        rule.nameAr,
-                        textDirection: TextDirection.rtl,
-                        style: Theme.of(context).textTheme.titleMedium,
+                    Semantics(
+                      container: true,
+                      explicitChildNodes: true,
+                      label: 'Related Rule: ${rule.nameEn?.trim().isNotEmpty == true ? rule.nameEn : rule.nameAr}',
+                      child: ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: Text(
+                          rule.nameAr,
+                          textDirection: TextDirection.rtl,
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
+                        subtitle: (rule.nameEn?.trim().isNotEmpty == true ||
+                                rule.descriptionEn?.trim().isNotEmpty == true ||
+                                rule.descriptionAr?.trim().isNotEmpty == true)
+                            ? Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  if (rule.nameEn?.trim().isNotEmpty == true)
+                                    Text(
+                                      rule.nameEn!,
+                                      textDirection: TextDirection.ltr,
+                                    ),
+                                  if (rule.descriptionEn?.trim().isNotEmpty == true)
+                                    Text(
+                                      rule.descriptionEn!,
+                                      textDirection: TextDirection.ltr,
+                                    ),
+                                  if (rule.descriptionAr?.trim().isNotEmpty == true)
+                                    Text(
+                                      rule.descriptionAr!,
+                                      textDirection: TextDirection.rtl,
+                                    ),
+                                ],
+                              )
+                            : null,
                       ),
-                      subtitle: (rule.nameEn?.trim().isNotEmpty == true ||
-                              rule.descriptionEn?.trim().isNotEmpty == true ||
-                              rule.descriptionAr?.trim().isNotEmpty == true)
-                          ? Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                if (rule.nameEn?.trim().isNotEmpty == true)
-                                  Text(
-                                    rule.nameEn!,
-                                    textDirection: TextDirection.ltr,
-                                  ),
-                                if (rule.descriptionEn?.trim().isNotEmpty == true)
-                                  Text(
-                                    rule.descriptionEn!,
-                                    textDirection: TextDirection.ltr,
-                                  ),
-                                if (rule.descriptionAr?.trim().isNotEmpty == true)
-                                  Text(
-                                    rule.descriptionAr!,
-                                    textDirection: TextDirection.rtl,
-                                  ),
-                              ],
-                            )
-                          : null,
                     ),
                 ],
               ),
