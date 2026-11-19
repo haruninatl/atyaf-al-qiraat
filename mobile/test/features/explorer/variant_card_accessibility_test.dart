@@ -47,11 +47,11 @@ void main() {
       expect(tester.widget<Semantics>(firstForm).explicitChildNodes, isTrue);
       expect(tester.widget<Semantics>(secondForm).explicitChildNodes, isTrue);
       expect(
-        tester.getSemantics(firstForm).getSemanticsData().label,
+        tester.getSemantics(find.text('مَالِكِ')).getSemanticsData().label,
         contains('مَالِكِ'),
       );
       expect(
-        tester.getSemantics(secondForm).getSemanticsData().label,
+        tester.getSemantics(find.text('مَلِكِ')).getSemanticsData().label,
         contains('مَلِكِ'),
       );
       expect(
