@@ -34,8 +34,6 @@ void main() {
       );
 
       final cardSemantics = tester.getSemantics(find.byType(InkWell));
-      final accessibleLabel = cardSemantics.getSemanticsData().label;
-
       final firstForm = find.byWidgetPredicate(
         (widget) =>
             widget is Semantics && widget.properties.label == 'Reading form 1',
