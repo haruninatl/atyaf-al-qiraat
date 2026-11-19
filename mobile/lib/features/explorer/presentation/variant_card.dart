@@ -84,26 +84,33 @@ class VariantCard extends StatelessWidget {
                     spacing: 18,
                     runSpacing: 12,
                     children: [
-                      for (final form in item.readingForms)
-                        Directionality(
-                          textDirection: TextDirection.rtl,
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 5,
-                              vertical: 3,
-                            ),
-                            child: Text(
-                              form,
-                              textAlign: TextAlign.center,
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .headlineSmall
-                                  ?.copyWith(
-                                    fontSize: 32,
-                                    height: 1.8,
-                                    fontWeight: FontWeight.w500,
-                                    color: AtyafColors.textPrimary,
-                                  ),
+                      for (var index = 0;
+                          index < item.readingForms.length;
+                          index++)
+                        Semantics(
+                          container: true,
+                          explicitChildNodes: true,
+                          label: 'Reading form ${index + 1}',
+                          child: Directionality(
+                            textDirection: TextDirection.rtl,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 5,
+                                vertical: 3,
+                              ),
+                              child: Text(
+                                item.readingForms[index],
+                                textAlign: TextAlign.center,
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .headlineSmall
+                                    ?.copyWith(
+                                      fontSize: 32,
+                                      height: 1.8,
+                                      fontWeight: FontWeight.w500,
+                                      color: AtyafColors.textPrimary,
+                                    ),
+                              ),
                             ),
                           ),
                         ),
