@@ -80,6 +80,40 @@ void main() {
           reason: 'The claim must retain its directly linked scholarly reference',
         );
 
+        const englishClaim =
+            'Al-Tabari distinguishes sovereignty (al-mulk) from ownership (al-milk): kingship entails ownership, but ownership does not necessarily entail kingship.';
+        final englishClaimFinder = find.text(englishClaim);
+        expect(
+          find.descendant(of: claimGroup, matching: englishClaimFinder),
+          findsOneWidget,
+        );
+        expect(
+          tester.widgetList<Directionality>(
+            find.ancestor(
+              of: englishClaimFinder,
+              matching: find.byType(Directionality),
+            ),
+          ).any((widget) => widget.textDirection == TextDirection.ltr),
+          isTrue,
+          reason: 'English claim text must retain left-to-right direction',
+        );
+
+        await tester.tap(
+          find.descendant(
+            of: claimGroup,
+            matching: find.text('جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ'),
+          ),
+        );
+        await tester.pumpAndSettle();
+        expect(
+          find.descendant(
+            of: claimGroup,
+            matching: find.text('لا مَلِكَ إلا وهو مالك، وقد يكون المالكُ لا مَلِكًا.'),
+          ),
+          findsOneWidget,
+          reason: 'Expanding the source must expose its Arabic quotation within the claim group',
+        );
+
         final insightGroup = find.byWidgetPredicate(
           (widget) =>
               widget is Semantics &&
