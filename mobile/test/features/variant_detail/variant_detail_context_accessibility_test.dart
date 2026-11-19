@@ -68,14 +68,16 @@ void main() {
         of: group,
         matching: find.text('CONTEXT-001'),
       );
-      expect(
-        tester.widget<Text>(englishDescription).textDirection,
-        TextDirection.ltr,
-      );
-      expect(
-        tester.widget<Text>(variantCode).textDirection,
-        TextDirection.ltr,
-      );
+      for (final englishText in [englishDescription, variantCode]) {
+        final directionality = find.ancestor(
+          of: englishText,
+          matching: find.byType(Directionality),
+        ).first;
+        expect(
+          tester.widget<Directionality>(directionality).textDirection,
+          TextDirection.ltr,
+        );
+      }
 
       final surahName = find.descendant(
         of: group,
