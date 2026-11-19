@@ -145,29 +145,34 @@ class VariantCard extends StatelessWidget {
             runSpacing: 8,
             crossAxisAlignment: WrapCrossAlignment.center,
             children: [
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Directionality(
-                    textDirection: TextDirection.rtl,
-                    child: Text(
-                      'سورة ${arabicSurahNameForNumber(item.surahNumber) ?? item.surahNumber}',
+              Semantics(
+                container: true,
+                explicitChildNodes: true,
+                label: 'Qur’anic location: Surah ${item.surahNumber}, Ayah ${item.ayahNumber}',
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Directionality(
+                      textDirection: TextDirection.rtl,
+                      child: Text(
+                        'سورة ${arabicSurahNameForNumber(item.surahNumber) ?? item.surahNumber}',
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                              color: AtyafColors.textSecondary,
+                              fontWeight: FontWeight.w600,
+                            ),
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Surah ${item.surahNumber} · Ayah ${item.ayahNumber}',
+                      textDirection: TextDirection.ltr,
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                            color: AtyafColors.textSecondary,
-                            fontWeight: FontWeight.w600,
+                            color: AtyafColors.textMuted,
+                            fontWeight: FontWeight.w500,
                           ),
                     ),
-                  ),
-                  const SizedBox(height: 2),
-                  Text(
-                    'Surah ${item.surahNumber} · Ayah ${item.ayahNumber}',
-                    textDirection: TextDirection.ltr,
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: AtyafColors.textMuted,
-                          fontWeight: FontWeight.w500,
-                        ),
-                  ),
-                ],
+                  ],
+                ),
               ),
               if (item.hasMeaningInsights)
                 Row(
@@ -188,23 +193,28 @@ class VariantCard extends StatelessWidget {
                     ),
                   ],
                 ),
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    item.variantCode,
-                    style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                          color: AtyafColors.textMuted,
-                          fontWeight: FontWeight.w600,
-                        ),
-                  ),
-                  const SizedBox(width: 4),
-                  const Icon(
-                    Icons.chevron_right_rounded,
-                    size: 18,
-                    color: AtyafColors.textMuted,
-                  ),
-                ],
+              Semantics(
+                container: true,
+                explicitChildNodes: true,
+                label: 'Variant identifier: ${item.variantCode}',
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      item.variantCode,
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            color: AtyafColors.textMuted,
+                            fontWeight: FontWeight.w600,
+                          ),
+                    ),
+                    const SizedBox(width: 4),
+                    const Icon(
+                      Icons.chevron_right_rounded,
+                      size: 18,
+                      color: AtyafColors.textMuted,
+                    ),
+                  ],
+                ),
               ),
             ],
           ),
