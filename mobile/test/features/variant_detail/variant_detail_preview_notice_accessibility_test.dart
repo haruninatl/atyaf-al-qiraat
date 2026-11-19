@@ -37,6 +37,12 @@ void main() {
             'Development preview — this example is source-traceable but is not part of an approved production dataset.';
         final noticeFinder = find.text(notice);
         expect(noticeFinder, findsOneWidget);
+        expect(
+          find.bySemanticsLabel(
+            'Development preview. This example is source-traceable but is not part of an approved production dataset.',
+          ),
+          findsOneWidget,
+        );
 
         final semantics = tester.getSemantics(noticeFinder).getSemanticsData();
         expect(semantics.label, contains('Development preview'));
