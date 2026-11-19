@@ -102,6 +102,22 @@ void main() {
           of: claimGroup,
           matching: find.text('جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ'),
         );
+        final referenceGroup = find.byWidgetPredicate(
+          (widget) =>
+              widget is Semantics &&
+              widget.properties.label ==
+                  'جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ',
+        );
+        expect(referenceGroup, findsOneWidget);
+        expect(
+          tester.widget<Semantics>(referenceGroup).explicitChildNodes,
+          isTrue,
+          reason: 'A reference should expose its title and expanded evidence as separate accessible descendants',
+        );
+        expect(
+          find.descendant(of: referenceGroup, matching: referenceTitle),
+          findsOneWidget,
+        );
         await tester.scrollUntilVisible(referenceTitle, 400);
         await tester.pumpAndSettle();
         await tester.tap(referenceTitle);
