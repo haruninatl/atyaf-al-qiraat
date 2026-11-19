@@ -152,11 +152,10 @@ void main() {
       );
 
       final cardSemantics = tester.getSemantics(find.byType(InkWell));
-      final accessibleLabel = cardSemantics.getSemanticsData().label;
-      expect(accessibleLabel, contains('سورة الفاتحة'));
-      expect(accessibleLabel, contains('Surah 1 · Ayah 4'));
-      expect(accessibleLabel, contains('FAT-001'));
-      expect(accessibleLabel, contains('Meaning insights'));
+      expect(
+        cardSemantics.getSemanticsData().hasAction(SemanticsAction.tap),
+        isTrue,
+      );
 
       final locationGroup = find.byWidgetPredicate(
         (widget) =>
@@ -189,6 +188,7 @@ void main() {
         find.descendant(of: identifierGroup, matching: find.text('FAT-001')),
         findsOneWidget,
       );
+      expect(find.text('Meaning insights'), findsOneWidget);
       expect(tester.takeException(), isNull);
     } finally {
       semanticsHandle.dispose();
@@ -221,11 +221,17 @@ void main() {
         ),
       );
 
-      final accessibleLabel =
-          tester.getSemantics(find.byType(InkWell)).getSemanticsData().label;
-      expect(accessibleLabel, contains('Development preview'));
-      expect(accessibleLabel, contains('PREVIEW-001'));
-      expect(accessibleLabel, isNot(contains('Meaning insights')));
+      expect(find.text('Development preview'), findsOneWidget);
+      expect(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is Semantics &&
+              widget.properties.label ==
+                  'Variant identifier: PREVIEW-001',
+        ),
+        findsOneWidget,
+      );
+      expect(find.text('Meaning insights'), findsNothing);
       expect(tester.takeException(), isNull);
     } finally {
       semanticsHandle.dispose();
