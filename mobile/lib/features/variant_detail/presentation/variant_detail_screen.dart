@@ -81,29 +81,36 @@ class _DetailContent extends StatelessWidget {
 
 class _DevelopmentNotice extends StatelessWidget {
   @override
-  Widget build(BuildContext context) => Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          color: AtyafColors.accentSoft,
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AtyafColors.dividerSubtle),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Icon(Icons.science_outlined,
-                color: AtyafColors.textMuted, size: 19),
-            const SizedBox(width: 10),
-            Expanded(
-              child: Text(
-                'Development preview — this example is source-traceable but is not part of an approved production dataset.',
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AtyafColors.textSecondary,
-                      height: 1.5,
-                    ),
-              ),
+  Widget build(BuildContext context) => Semantics(
+        container: true,
+        label:
+            'Development preview. This example is source-traceable but is not part of an approved production dataset.',
+        child: ExcludeSemantics(
+          child: Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: AtyafColors.accentSoft,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: AtyafColors.dividerSubtle),
             ),
-          ],
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Icon(Icons.science_outlined,
+                    color: AtyafColors.textMuted, size: 19),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Development preview — this example is source-traceable but is not part of an approved production dataset.',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: AtyafColors.textSecondary,
+                          height: 1.5,
+                        ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         ),
       );
 }
