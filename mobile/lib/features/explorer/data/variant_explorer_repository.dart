@@ -117,130 +117,136 @@ class VariantExplorerRepository {
       );
     }
 
-    final variantPlaceholders =
-        List.filled(variantIds.length, '?').join(', ');
-    final variantVariables = [
-      for (final id in variantIds) Variable.withString(id),
-    ];
+    // Keep each raw SQL batch comfortably below SQLite's bind-variable
+    // limit while retaining exact variant scoping for large datasets.
+    const metadataBatchSize = 500;
+    final variantsWithTransmission = <String>{};
 
-    final transmissionRows = await _database.customSelect(
-      'SELECT vr.variant_id, q.id AS qari_id, q.name_ar AS qari_name_ar, '
-      'q.name_en AS qari_name_en, r.id AS riwayah_id, '
-      'r.name_ar AS riwayah_name_ar, r.name_en AS riwayah_name_en, '
-      't.id AS tariq_id, t.name_ar AS tariq_name_ar, '
-      't.name_en AS tariq_name_en '
-      'FROM transmission_associations ta '
-      'INNER JOIN variant_readings vr ON vr.id = ta.variant_reading_id '
-      'INNER JOIN variants v ON v.id = vr.variant_id '
-      'INNER JOIN turuq t ON t.id = ta.tariq_id '
-      'INNER JOIN riwayat r ON r.id = t.riwayah_id '
-      'INNER JOIN qaris q ON q.id = r.qari_id '
-      'WHERE vr.variant_id IN ($variantPlaceholders)',
-      variables: variantVariables,
-    ).get();
-    final variantsWithTransmission = transmissionRows
-        .map((row) => row.read<String>('variant_id'))
-        .toSet();
-    for (final row in transmissionRows) {
-      addSearchMetadata(row.read<String>('variant_id'), [
-        row.read<String>('qari_id'),
-        row.read<String>('qari_name_ar'),
-        row.read<String?>('qari_name_en'),
-        row.read<String>('riwayah_id'),
-        row.read<String>('riwayah_name_ar'),
-        row.read<String?>('riwayah_name_en'),
-        row.read<String>('tariq_id'),
-        row.read<String>('tariq_name_ar'),
-        row.read<String?>('tariq_name_en'),
-      ]);
-    }
+    for (var offset = 0; offset < variantIds.length; offset += metadataBatchSize) {
+      final batch = variantIds.skip(offset).take(metadataBatchSize).toList();
+      final placeholders = List.filled(batch.length, '?').join(', ');
+      final variables = [
+        for (final id in batch) Variable.withString(id),
+      ];
 
-    final ruleRows = await _database.customSelect(
-      'SELECT vr.variant_id, r.id, r.name_ar, r.name_en '
-      'FROM variant_rules vr '
-      'INNER JOIN variants v ON v.id = vr.variant_id '
-      'INNER JOIN rules r ON r.id = vr.rule_id '
-      'WHERE vr.variant_id IN ($variantPlaceholders)',
-      variables: variantVariables,
-    ).get();
-    for (final row in ruleRows) {
-      addSearchMetadata(row.read<String>('variant_id'), [
-        row.read<String>('id'),
-        row.read<String>('name_ar'),
-        row.read<String?>('name_en'),
-      ]);
-    }
+      final transmissionRows = await _database.customSelect(
+        'SELECT vr.variant_id, q.id AS qari_id, q.name_ar AS qari_name_ar, '
+        'q.name_en AS qari_name_en, r.id AS riwayah_id, '
+        'r.name_ar AS riwayah_name_ar, r.name_en AS riwayah_name_en, '
+        't.id AS tariq_id, t.name_ar AS tariq_name_ar, '
+        't.name_en AS tariq_name_en '
+        'FROM transmission_associations ta '
+        'INNER JOIN variant_readings vr ON vr.id = ta.variant_reading_id '
+        'INNER JOIN variants v ON v.id = vr.variant_id '
+        'INNER JOIN turuq t ON t.id = ta.tariq_id '
+        'INNER JOIN riwayat r ON r.id = t.riwayah_id '
+        'INNER JOIN qaris q ON q.id = r.qari_id '
+        'WHERE vr.variant_id IN ($placeholders)',
+        variables: variables,
+      ).get();
+      for (final row in transmissionRows) {
+        final variantId = row.read<String>('variant_id');
+        variantsWithTransmission.add(variantId);
+        addSearchMetadata(variantId, [
+          row.read<String>('qari_id'),
+          row.read<String>('qari_name_ar'),
+          row.read<String?>('qari_name_en'),
+          row.read<String>('riwayah_id'),
+          row.read<String>('riwayah_name_ar'),
+          row.read<String?>('riwayah_name_en'),
+          row.read<String>('tariq_id'),
+          row.read<String>('tariq_name_ar'),
+          row.read<String?>('tariq_name_en'),
+        ]);
+      }
 
-    final scopedClaimSql = '''
-      WITH variant_scope AS (
-        SELECT sc.id AS claim_id, v.id AS variant_id
-        FROM scholarly_claims sc
-        INNER JOIN variants v ON v.id = sc.variant_id
-        UNION
-        SELECT sc.id, v.id
-        FROM scholarly_claims sc
-        INNER JOIN variants v ON v.ayah_id = sc.ayah_id
-        UNION
-        SELECT sc.id, vr.variant_id
-        FROM scholarly_claims sc
-        INNER JOIN variant_readings vr ON vr.id = sc.variant_reading_id
-        INNER JOIN variants v ON v.id = vr.variant_id
-        UNION
-        SELECT sc.id, vr.variant_id
-        FROM scholarly_claims sc
-        INNER JOIN transmission_associations ta
-          ON ta.id = sc.transmission_association_id
-        INNER JOIN variant_readings vr ON vr.id = ta.variant_reading_id
-        INNER JOIN variants v ON v.id = vr.variant_id
-        UNION
-        SELECT sc.id, mi.variant_id
-        FROM scholarly_claims sc
-        INNER JOIN meaning_insights mi ON mi.id = sc.meaning_insight_id
-        INNER JOIN variants v ON v.id = mi.variant_id
-        UNION
-        SELECT sc.id, vru.variant_id
-        FROM scholarly_claims sc
-        INNER JOIN variant_rules vru ON vru.rule_id = sc.rule_id
-        INNER JOIN variants v ON v.id = vru.variant_id
-        UNION
-        SELECT sc.id, vr.variant_id
-        FROM scholarly_claims sc
-        INNER JOIN qaris q ON q.id = sc.qari_id
-        INNER JOIN riwayat r ON r.qari_id = q.id
-        INNER JOIN turuq t ON t.riwayah_id = r.id
-        INNER JOIN transmission_associations ta ON ta.tariq_id = t.id
-        INNER JOIN variant_readings vr ON vr.id = ta.variant_reading_id
-        INNER JOIN variants v ON v.id = vr.variant_id
-      )
-      SELECT DISTINCT vs.variant_id, ref.title_ar, ref.title_en,
-        ref.author_ar, ref.author_en, ref.work_type, ref.edition,
-        ref.publisher, ref.publication_year, ref.volume, ref.page,
-        ref.source_locator, ref.source_notes, cr.citation_detail
-      FROM variant_scope vs
-      INNER JOIN claim_references cr ON cr.claim_id = vs.claim_id
-      INNER JOIN "references" ref ON ref.id = cr.reference_id
-      WHERE vs.variant_id IN ($variantPlaceholders)
-    ''';
-    final referenceRows = await _database.customSelect(
-      scopedClaimSql,
-      variables: variantVariables,
-    ).get();
-    for (final row in referenceRows) {
-      addSearchMetadata(row.read<String>('variant_id'), [
-        row.read<String?>('title_ar'),
-        row.read<String?>('title_en'),
-        row.read<String?>('author_ar'),
-        row.read<String?>('author_en'),
-        row.read<String?>('work_type'),
-        row.read<String?>('edition'),
-        row.read<String?>('publisher'),
-        row.read<String?>('publication_year'),
-        row.read<String?>('volume'),
-        row.read<String?>('page'),
-        row.read<String?>('source_locator'),
-        row.read<String?>('source_notes'),
-        row.read<String?>('citation_detail'),
-      ]);
+      final ruleRows = await _database.customSelect(
+        'SELECT vr.variant_id, r.id, r.name_ar, r.name_en '
+        'FROM variant_rules vr '
+        'INNER JOIN variants v ON v.id = vr.variant_id '
+        'INNER JOIN rules r ON r.id = vr.rule_id '
+        'WHERE vr.variant_id IN ($placeholders)',
+        variables: variables,
+      ).get();
+      for (final row in ruleRows) {
+        addSearchMetadata(row.read<String>('variant_id'), [
+          row.read<String>('id'),
+          row.read<String>('name_ar'),
+          row.read<String?>('name_en'),
+        ]);
+      }
+
+      final scopedClaimSql = '''
+        WITH variant_scope AS (
+          SELECT sc.id AS claim_id, v.id AS variant_id
+          FROM scholarly_claims sc
+          INNER JOIN variants v ON v.id = sc.variant_id
+          UNION
+          SELECT sc.id, v.id
+          FROM scholarly_claims sc
+          INNER JOIN variants v ON v.ayah_id = sc.ayah_id
+          UNION
+          SELECT sc.id, vr.variant_id
+          FROM scholarly_claims sc
+          INNER JOIN variant_readings vr ON vr.id = sc.variant_reading_id
+          INNER JOIN variants v ON v.id = vr.variant_id
+          UNION
+          SELECT sc.id, vr.variant_id
+          FROM scholarly_claims sc
+          INNER JOIN transmission_associations ta
+            ON ta.id = sc.transmission_association_id
+          INNER JOIN variant_readings vr ON vr.id = ta.variant_reading_id
+          INNER JOIN variants v ON v.id = vr.variant_id
+          UNION
+          SELECT sc.id, mi.variant_id
+          FROM scholarly_claims sc
+          INNER JOIN meaning_insights mi ON mi.id = sc.meaning_insight_id
+          INNER JOIN variants v ON v.id = mi.variant_id
+          UNION
+          SELECT sc.id, vru.variant_id
+          FROM scholarly_claims sc
+          INNER JOIN variant_rules vru ON vru.rule_id = sc.rule_id
+          INNER JOIN variants v ON v.id = vru.variant_id
+          UNION
+          SELECT sc.id, vr.variant_id
+          FROM scholarly_claims sc
+          INNER JOIN qaris q ON q.id = sc.qari_id
+          INNER JOIN riwayat r ON r.qari_id = q.id
+          INNER JOIN turuq t ON t.riwayah_id = r.id
+          INNER JOIN transmission_associations ta ON ta.tariq_id = t.id
+          INNER JOIN variant_readings vr ON vr.id = ta.variant_reading_id
+          INNER JOIN variants v ON v.id = vr.variant_id
+        )
+        SELECT DISTINCT vs.variant_id, ref.title_ar, ref.title_en,
+          ref.author_ar, ref.author_en, ref.work_type, ref.edition,
+          ref.publisher, ref.publication_year, ref.volume, ref.page,
+          ref.source_locator, ref.source_notes, cr.citation_detail
+        FROM variant_scope vs
+        INNER JOIN claim_references cr ON cr.claim_id = vs.claim_id
+        INNER JOIN "references" ref ON ref.id = cr.reference_id
+        WHERE vs.variant_id IN ($placeholders)
+      ''';
+      final referenceRows = await _database.customSelect(
+        scopedClaimSql,
+        variables: variables,
+      ).get();
+      for (final row in referenceRows) {
+        addSearchMetadata(row.read<String>('variant_id'), [
+          row.read<String?>('title_ar'),
+          row.read<String?>('title_en'),
+          row.read<String?>('author_ar'),
+          row.read<String?>('author_en'),
+          row.read<String?>('work_type'),
+          row.read<String?>('edition'),
+          row.read<String?>('publisher'),
+          row.read<String?>('publication_year'),
+          row.read<String?>('volume'),
+          row.read<String?>('page'),
+          row.read<String?>('source_locator'),
+          row.read<String?>('source_notes'),
+          row.read<String?>('citation_detail'),
+        ]);
+      }
     }
 
     final insights = await (_database.select(_database.meaningInsights)
