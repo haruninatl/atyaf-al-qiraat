@@ -93,6 +93,7 @@ class VariantExplorerRepository {
         row.readTable(_database.variants).id: row.readTable(_database.ayahs),
     };
     final readings = await (_database.select(_database.variantReadings)
+          ..where((reading) => reading.variantId.isIn(variantIds))
           ..orderBy([
             (reading) => OrderingTerm.asc(reading.createdAt),
             (reading) => OrderingTerm.asc(reading.id),
@@ -228,7 +229,9 @@ class VariantExplorerRepository {
       ]);
     }
 
-    final insights = await _database.select(_database.meaningInsights).get();
+    final insights = await (_database.select(_database.meaningInsights)
+          ..where((insight) => insight.variantId.isIn(variantIds)))
+        .get();
     final variantsWithInsights =
         insights.map((insight) => insight.variantId).toSet();
 
