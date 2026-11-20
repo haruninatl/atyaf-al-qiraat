@@ -141,9 +141,9 @@ void main() {
     );
   });
 
-  test('loads Explorer metadata for datasets larger than SQLite bind limits',
+  test('loads Explorer metadata beyond SQLite bind-variable limits',
       () async {
-    const variantCount = 150;
+    const variantCount = 1200;
     final ayahValues = List.generate(
       variantCount,
       (index) =>
