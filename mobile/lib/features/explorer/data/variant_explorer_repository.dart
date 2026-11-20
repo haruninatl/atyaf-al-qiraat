@@ -117,6 +117,12 @@ class VariantExplorerRepository {
       );
     }
 
+    final variantPlaceholders =
+        List.filled(variantIds.length, '?').join(', ');
+    final variantVariables = [
+      for (final id in variantIds) Variable.withString(id),
+    ];
+
     final transmissionRows = await _database.customSelect(
       'SELECT vr.variant_id, q.id AS qari_id, q.name_ar AS qari_name_ar, '
       'q.name_en AS qari_name_en, r.id AS riwayah_id, '
@@ -128,7 +134,9 @@ class VariantExplorerRepository {
       'INNER JOIN variants v ON v.id = vr.variant_id '
       'INNER JOIN turuq t ON t.id = ta.tariq_id '
       'INNER JOIN riwayat r ON r.id = t.riwayah_id '
-      'INNER JOIN qaris q ON q.id = r.qari_id',
+      'INNER JOIN qaris q ON q.id = r.qari_id '
+      'WHERE vr.variant_id IN ($variantPlaceholders)',
+      variables: variantVariables,
     ).get();
     final variantsWithTransmission = transmissionRows
         .map((row) => row.read<String>('variant_id'))
@@ -151,7 +159,9 @@ class VariantExplorerRepository {
       'SELECT vr.variant_id, r.id, r.name_ar, r.name_en '
       'FROM variant_rules vr '
       'INNER JOIN variants v ON v.id = vr.variant_id '
-      'INNER JOIN rules r ON r.id = vr.rule_id',
+      'INNER JOIN rules r ON r.id = vr.rule_id '
+      'WHERE vr.variant_id IN ($variantPlaceholders)',
+      variables: variantVariables,
     ).get();
     for (final row in ruleRows) {
       addSearchMetadata(row.read<String>('variant_id'), [
@@ -209,8 +219,12 @@ class VariantExplorerRepository {
       FROM variant_scope vs
       INNER JOIN claim_references cr ON cr.claim_id = vs.claim_id
       INNER JOIN "references" ref ON ref.id = cr.reference_id
+      WHERE vs.variant_id IN ($variantPlaceholders)
     ''';
-    final referenceRows = await _database.customSelect(scopedClaimSql).get();
+    final referenceRows = await _database.customSelect(
+      scopedClaimSql,
+      variables: variantVariables,
+    ).get();
     for (final row in referenceRows) {
       addSearchMetadata(row.read<String>('variant_id'), [
         row.read<String?>('title_ar'),
