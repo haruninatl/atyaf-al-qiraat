@@ -92,19 +92,22 @@ class VariantExplorerRepository {
       for (final row in variantRows)
         row.readTable(_database.variants).id: row.readTable(_database.ayahs),
     };
-    final readings = await (_database.select(_database.variantReadings)
-          ..where((reading) => reading.variantId.isIn(variantIds))
-          ..orderBy([
-            (reading) => OrderingTerm.asc(reading.createdAt),
-            (reading) => OrderingTerm.asc(reading.id),
-          ]))
-        .get();
-
+    const metadataBatchSize = 500;
     final readingsByVariantId = <String, List<String>>{};
-    for (final reading in readings) {
-      readingsByVariantId
-          .putIfAbsent(reading.variantId, () => [])
-          .add(reading.readingTextAr);
+    for (var offset = 0; offset < variantIds.length; offset += metadataBatchSize) {
+      final batch = variantIds.skip(offset).take(metadataBatchSize).toList();
+      final readings = await (_database.select(_database.variantReadings)
+            ..where((reading) => reading.variantId.isIn(batch))
+            ..orderBy([
+              (reading) => OrderingTerm.asc(reading.createdAt),
+              (reading) => OrderingTerm.asc(reading.id),
+            ]))
+          .get();
+      for (final reading in readings) {
+        readingsByVariantId
+            .putIfAbsent(reading.variantId, () => [])
+            .add(reading.readingTextAr);
+      }
     }
 
     final searchableMetadataByVariantId = <String, List<String>>{
@@ -119,7 +122,6 @@ class VariantExplorerRepository {
 
     // Keep each raw SQL batch comfortably below SQLite's bind-variable
     // limit while retaining exact variant scoping for large datasets.
-    const metadataBatchSize = 500;
     final variantsWithTransmission = <String>{};
 
     for (var offset = 0; offset < variantIds.length; offset += metadataBatchSize) {
@@ -249,11 +251,16 @@ class VariantExplorerRepository {
       }
     }
 
-    final insights = await (_database.select(_database.meaningInsights)
-          ..where((insight) => insight.variantId.isIn(variantIds)))
-        .get();
-    final variantsWithInsights =
-        insights.map((insight) => insight.variantId).toSet();
+    final variantsWithInsights = <String>{};
+    for (var offset = 0; offset < variantIds.length; offset += metadataBatchSize) {
+      final batch = variantIds.skip(offset).take(metadataBatchSize).toList();
+      final insights = await (_database.select(_database.meaningInsights)
+            ..where((insight) => insight.variantId.isIn(batch)))
+          .get();
+      variantsWithInsights.addAll(
+        insights.map((insight) => insight.variantId),
+      );
+    }
 
     return [
       for (final variant in variants)
