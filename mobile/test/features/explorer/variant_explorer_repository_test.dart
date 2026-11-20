@@ -171,7 +171,6 @@ void main() {
 
     expect(items, hasLength(variantCount));
     expect(items.first.id, 'variant-0');
-    expect(items.last.id, 'variant-149');
+    expect(items.last.id, 'variant-1199');
   });
-
 }
