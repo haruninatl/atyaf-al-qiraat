@@ -13,6 +13,7 @@ Future<void> pumpExplorer(
   required List<VariantExplorerItem> items,
   Future<VariantDetail> Function(String variantId)? detailLoader,
   double textScaleFactor = 1.0,
+  bool searchMode = false,
 }) async {
   final overrides = [
     variantExplorerItemsProvider.overrideWith((ref) async => items),
@@ -26,7 +27,7 @@ Future<void> pumpExplorer(
     ProviderScope(
       overrides: overrides,
       child: MaterialApp(
-        home: const VariantExplorerScreen(),
+        home: VariantExplorerScreen(searchMode: searchMode),
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(context).copyWith(
             textScaler: TextScaler.linear(textScaleFactor),
@@ -62,6 +63,44 @@ Future<void> scrollToDetailSection(
 }
 
 void main() {
+  testWidgets('dedicated Search mode presents Arabic context and focuses the query field',
+      (tester) async {
+    await pumpExplorer(
+      tester,
+      searchMode: true,
+      items: const [
+        VariantExplorerItem(
+          id: 'search-mode-match',
+          variantCode: 'SEARCH-001',
+          surahNumber: 1,
+          ayahNumber: 4,
+          readingForms: ['مَالِكِ', 'مَلِكِ'],
+          hasMeaningInsights: false,
+        ),
+        VariantExplorerItem(
+          id: 'search-mode-other',
+          variantCode: 'SEARCH-002',
+          surahNumber: 2,
+          ayahNumber: 3,
+          readingForms: ['يَعْلَمُونَ'],
+          hasMeaningInsights: false,
+        ),
+      ],
+    );
+
+    expect(find.text('Search'), findsOneWidget);
+    expect(find.text('البحث في الاختلافات القرائية'), findsOneWidget);
+    expect(tester.widget<TextField>(find.byType(TextField)).autofocus, isTrue);
+
+    await tester.enterText(find.byType(TextField), 'مالك');
+    await tester.pumpAndSettle();
+
+    expect(find.text('SEARCH-001'), findsOneWidget);
+    expect(find.text('SEARCH-002'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+
   testWidgets('shows the honest empty-dataset state', (tester) async {
     await pumpExplorer(tester, items: const []);
 
