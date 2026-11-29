@@ -537,4 +537,65 @@ void main() {
     expect(secondMetadata, isNot(contains('باب الإدغام')));
   });
 
+
+  test('scopes Meaning Insight-subject claim references to their Variant',
+      () async {
+    await database.customStatement(
+      "INSERT INTO ayahs (id, surah_number, ayah_number, arabic_text, created_at) "
+      "VALUES ('ayah-insight-a', 3, 1, 'الم', '2026-11-15'), "
+      "('ayah-insight-b', 3, 2, 'اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO variants (id, ayah_id, variant_code, created_at, updated_at) "
+      "VALUES ('variant-insight-a', 'ayah-insight-a', 'V-MA', '2026-11-15', '2026-11-15'), "
+      "('variant-insight-b', 'ayah-insight-b', 'V-MB', '2026-11-15', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO meaning_insights "
+      "(id, variant_id, insight_type, interpretation_status, created_at, updated_at) "
+      "VALUES ('insight-a', 'variant-insight-a', 'linguistic_observation', "
+      "'unreviewed', '2026-11-15', '2026-11-15'), "
+      "('insight-b', 'variant-insight-b', 'tafsir_implication', "
+      "'unreviewed', '2026-11-15', '2026-11-15')",
+    );
+    await database.customStatement(
+      'INSERT INTO "references" (id, title_ar, author_ar, created_at) '
+      "VALUES ('reference-insight-a', 'معاني القرآن', 'الفراء', '2026-11-15'), "
+      "('reference-insight-b', 'تأويل مشكل القرآن', 'ابن قتيبة', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, meaning_insight_id, verification_status, created_at) "
+      "VALUES ('claim-insight-a', 'linguistic_observation', 'insight-a', "
+      "'unreviewed', '2026-11-15'), "
+      "('claim-insight-b', 'tafsir_discussion', 'insight-b', "
+      "'unreviewed', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO claim_references (claim_id, reference_id, citation_detail) "
+      "VALUES ('claim-insight-a', 'reference-insight-a', 'ج ١، ص ٤٥'), "
+      "('claim-insight-b', 'reference-insight-b', 'ص ١٢')",
+    );
+
+    final items = await VariantExplorerRepository(database).loadItems();
+    final firstMetadata = items
+        .singleWhere((item) => item.id == 'variant-insight-a')
+        .searchableMetadata;
+    final secondMetadata = items
+        .singleWhere((item) => item.id == 'variant-insight-b')
+        .searchableMetadata;
+
+    expect(firstMetadata, contains('معاني القرآن'));
+    expect(firstMetadata, contains('الفراء'));
+    expect(firstMetadata, contains('ج ١، ص ٤٥'));
+    expect(firstMetadata, isNot(contains('تأويل مشكل القرآن')));
+    expect(firstMetadata, isNot(contains('ص ١٢')));
+
+    expect(secondMetadata, contains('تأويل مشكل القرآن'));
+    expect(secondMetadata, contains('ابن قتيبة'));
+    expect(secondMetadata, contains('ص ١٢'));
+    expect(secondMetadata, isNot(contains('معاني القرآن')));
+    expect(secondMetadata, isNot(contains('ج ١، ص ٤٥')));
+  });
+
 }
