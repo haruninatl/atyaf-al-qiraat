@@ -7,6 +7,18 @@ import 'package:atyafalqiraat/features/variant_detail/data/development_variant_d
 import 'package:atyafalqiraat/features/variant_detail/data/variant_detail_repository.dart';
 import 'package:atyafalqiraat/features/variant_detail/presentation/variant_detail_screen.dart';
 
+String _claimSemanticsLabel(ScholarlyClaimDetail claim) {
+  final claimText = claim.textAr?.trim().isNotEmpty == true
+      ? claim.textAr!.trim()
+      : claim.textEn?.trim().isNotEmpty == true
+          ? claim.textEn!.trim()
+          : claim.id;
+  final accessibleClaimText = claimText.length > 120
+      ? '${claimText.substring(0, 120)}…'
+      : claimText;
+  return 'Scholarly claim: ${claim.subjectLabel}, ${claim.claimType}, $accessibleClaimText';
+}
+
 void main() {
   testWidgets(
     'routes each scholarly claim to its subject section exactly once',
@@ -57,8 +69,16 @@ void main() {
         );
 
         final expectedGroupsByLabel = <String, int>{};
+        final accessibleClaimLabels =
+            detail.claims.map(_claimSemanticsLabel).toList();
+        expect(
+          accessibleClaimLabels.toSet(),
+          hasLength(accessibleClaimLabels.length),
+          reason: 'Distinct scholarly claims must not collapse into identical screen-reader group labels',
+        );
+
         for (final claim in detail.claims) {
-          final label = 'Scholarly claim: ${claim.subjectLabel}, ${claim.claimType}';
+          final label = _claimSemanticsLabel(claim);
           expectedGroupsByLabel.update(
             label,
             (count) => count + 1,
