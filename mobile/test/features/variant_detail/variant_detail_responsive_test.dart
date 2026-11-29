@@ -888,6 +888,58 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('keeps the scholarly reading flow usable in phone landscape',
+        (tester) async {
+      await _pumpDetail(
+        tester,
+        width: 800,
+        height: 360,
+        textScale: 1.3,
+      );
+
+      final scrollable = find.byType(Scrollable).first;
+      expect(find.text('Variant and Qur’anic context'), findsOneWidget);
+      expect(find.text('مَالِكِ يَوْمِ الدِّينِ'), findsWidgets);
+      expect(tester.takeException(), isNull);
+
+      for (final section in [
+        'Reading forms',
+        'Transmission context',
+        'Meaning Insights',
+        'References and scholarly evidence',
+      ]) {
+        await tester.scrollUntilVisible(
+          find.text(section),
+          220,
+          scrollable: scrollable,
+        );
+        expect(find.text(section), findsOneWidget, reason: section);
+        expect(tester.takeException(), isNull);
+      }
+
+      final referenceTitle = find.text('مَرْجِعٌ تَجْرِيبِيٌّ');
+      await tester.scrollUntilVisible(
+        referenceTitle,
+        220,
+        scrollable: scrollable,
+      );
+      final referenceHeader = find.ancestor(
+        of: referenceTitle,
+        matching: find.byType(ListTile),
+      ).first;
+      await tester.ensureVisible(referenceHeader);
+      await tester.pumpAndSettle();
+      await tester.tap(referenceHeader);
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('An English translation of the quotation.'),
+        180,
+        scrollable: scrollable,
+      );
+      expect(find.text('An English translation of the quotation.'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('renders without layout exceptions at tablet width',
         (tester) async {
       await _pumpDetail(
