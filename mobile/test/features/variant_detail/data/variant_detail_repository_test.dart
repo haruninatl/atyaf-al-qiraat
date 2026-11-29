@@ -360,6 +360,53 @@ void main() {
     expect(claim.references.single.id, 'ref-transmission-subject');
     expect(claim.references.single.titleAr, 'النشر في القراءات العشر');
     expect(claim.references.single.citationDetail, 'ج ١، ص ١٠٧');
+
+    await database.customStatement(
+      "INSERT INTO variants (id, ayah_id, variant_code, created_at, updated_at) "
+      "VALUES ('variant-unrelated-transmission', 'ayah-transmission-claim', "
+      "'V-UNRELATED-TRANSMISSION', '2026-11-14', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO variant_readings (id, variant_id, reading_text_ar, created_at) "
+      "VALUES ('reading-unrelated-transmission', 'variant-unrelated-transmission', "
+      "'مَلِكِ', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO transmission_associations "
+      "(id, variant_reading_id, tariq_id, created_at) "
+      "VALUES ('association-unrelated-transmission', "
+      "'reading-unrelated-transmission', 'tariq-transmission-claim', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, transmission_association_id, claim_text_ar, "
+      "verification_status, created_at) "
+      "VALUES ('claim-unrelated-transmission', 'transmission_fact', "
+      "'association-unrelated-transmission', 'نسبة طريق آخر', "
+      "'unreviewed', '2026-11-14')",
+    );
+    await database.customStatement(
+      'INSERT INTO "references" (id, title_ar, created_at) '
+      "VALUES ('ref-unrelated-transmission', 'مرجع الطريق الآخر', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO claim_references (claim_id, reference_id) "
+      "VALUES ('claim-unrelated-transmission', 'ref-unrelated-transmission')",
+    );
+
+    final unrelatedDetail =
+        await repository.load('variant-unrelated-transmission');
+    expect(unrelatedDetail, isNotNull);
+    expect(unrelatedDetail!.claims, hasLength(1));
+    expect(unrelatedDetail.claims.single.id, 'claim-unrelated-transmission');
+    expect(
+      unrelatedDetail.claims.single.references.single.id,
+      'ref-unrelated-transmission',
+    );
+    expect(
+      unrelatedDetail.claims.any((item) => item.id == 'claim-transmission-subject'),
+      isFalse,
+    );
   });
 
   test('returns null when a Variant is not in the local database', () async {
