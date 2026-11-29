@@ -167,10 +167,79 @@ void main() {
       'VALUES $variantValues',
     );
 
+    // Put linked scholarly data on a Variant in the third metadata batch.
+    await database.customStatement(
+      "INSERT INTO variant_readings "
+      "(id, variant_id, reading_text_ar, created_at) "
+      "VALUES ('reading-last', 'variant-1199', 'يَخْدَعُونَ', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO qaris (id, name_ar, name_en, canonical_order, created_at) "
+      "VALUES ('qari-last', 'نَافِع', 'Nafi', 1, '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO riwayat (id, qari_id, name_ar, name_en, created_at) "
+      "VALUES ('riwayah-last', 'qari-last', 'وَرْش', 'Warsh', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO turuq (id, riwayah_id, name_ar, name_en, created_at) "
+      "VALUES ('tariq-last', 'riwayah-last', 'طَرِيقُ الْأَزْرَقِ', "
+      "'al-Azraq', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO transmission_associations "
+      "(id, variant_reading_id, tariq_id, created_at) "
+      "VALUES ('association-last', 'reading-last', 'tariq-last', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO rules (id, name_ar, name_en, created_at) "
+      "VALUES ('rule-last', 'الإِدْغَامُ', 'Idgham', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO variant_rules (variant_id, rule_id) "
+      "VALUES ('variant-1199', 'rule-last')",
+    );
+    await database.customStatement(
+      "INSERT INTO meaning_insights "
+      "(id, variant_id, insight_type, interpretation_status, created_at, updated_at) "
+      "VALUES ('insight-last', 'variant-1199', 'linguistic_observation', "
+      "'unreviewed', '2026-11-15', '2026-11-15')",
+    );
+    await database.customStatement(
+      'INSERT INTO "references" (id, title_ar, author_ar, created_at) '
+      "VALUES ('reference-last', 'النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ', "
+      "'ابْنُ الْجَزَرِيِّ', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, variant_id, verification_status, created_at) "
+      "VALUES ('claim-last', 'tafsir_discussion', 'variant-1199', "
+      "'unreviewed', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO claim_references (claim_id, reference_id, citation_detail) "
+      "VALUES ('claim-last', 'reference-last', 'المجلد الثاني، ص ٢٠٧')",
+    );
+
     final items = await VariantExplorerRepository(database).loadItems();
 
     expect(items, hasLength(variantCount));
     expect(items.first.id, 'variant-0');
     expect(items.last.id, 'variant-1199');
+    final lastVariant = items.last;
+    expect(lastVariant.hasTransmissionInfo, isTrue);
+    expect(lastVariant.hasMeaningInsights, isTrue);
+    expect(lastVariant.readingForms, ['يَخْدَعُونَ']);
+    expect(lastVariant.searchableMetadata, contains('نَافِع'));
+    expect(lastVariant.searchableMetadata, contains('وَرْش'));
+    expect(lastVariant.searchableMetadata, contains('طَرِيقُ الْأَزْرَقِ'));
+    expect(lastVariant.searchableMetadata, contains('rule-last'));
+    expect(lastVariant.searchableMetadata, contains('الإِدْغَامُ'));
+    expect(
+      lastVariant.searchableMetadata,
+      contains('النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ'),
+    );
+    expect(lastVariant.searchableMetadata, contains('ابْنُ الْجَزَرِيِّ'));
+    expect(lastVariant.searchableMetadata, contains('المجلد الثاني، ص ٢٠٧'));
   });
 }
