@@ -851,6 +851,21 @@ void main() {
       semantics.dispose();
     });
 
+    testWidgets('constrains the scholarly reading column on wide tablets',
+        (tester) async {
+      await _pumpDetail(
+        tester,
+        width: 1200,
+        height: 900,
+        textScale: 1.0,
+      );
+
+      final readingColumn = tester.getSize(find.byType(ListView).first);
+      expect(readingColumn.width, lessThanOrEqualTo(820));
+      expect(readingColumn.width, greaterThan(700));
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('renders without layout exceptions at tablet width',
         (tester) async {
       await _pumpDetail(
