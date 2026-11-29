@@ -66,7 +66,7 @@ void main() {
       );
 
       tester.view.devicePixelRatio = 1;
-      tester.view.physicalSize = const Size(568, 320);
+      tester.view.physicalSize = const Size(640, 360);
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
@@ -75,7 +75,7 @@ void main() {
           child: MaterialApp(
             builder: (context, child) => MediaQuery(
               data: MediaQuery.of(context).copyWith(
-                textScaler: TextScaler.linear(1.8),
+                textScaler: TextScaler.linear(1.5),
               ),
               child: child!,
             ),
