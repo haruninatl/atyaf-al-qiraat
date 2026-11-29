@@ -43,8 +43,8 @@ void main() {
               ScholarlyClaimDetail(
                 id: 'claim-1',
                 claimType: 'tafsir_discussion',
-                subjectId: 'insight-1',
-                subjectLabel: 'Meaning Insight',
+                subjectId: variantId,
+                subjectLabel: 'Variant',
                 verificationStatus: 'unreviewed',
                 textEn: 'A provisional source-linked discussion.',
                 references: [
@@ -62,7 +62,26 @@ void main() {
           ),
         ],
         rules: const [],
-        claims: const [],
+        claims: const [
+          ScholarlyClaimDetail(
+            id: 'claim-1',
+            claimType: 'tafsir_discussion',
+            subjectId: variantId,
+            subjectLabel: 'Variant',
+            verificationStatus: 'unreviewed',
+            textEn: 'A provisional source-linked discussion.',
+            references: [
+              ScholarlyReferenceDetail(
+                id: 'reference-1',
+                titleAr: 'مَصْدَرٌ تَفْسِيرِيٌّ',
+                titleEn: 'Tafsir source',
+                page: '١٠٧',
+                quotationAr: 'اقْتِبَاسٌ عَرَبِيٌّ.',
+                quotationEn: 'An English translation of the quotation.',
+              ),
+            ],
+          ),
+        ],
       );
 
       tester.view.devicePixelRatio = 1;
