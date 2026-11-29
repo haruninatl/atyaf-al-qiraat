@@ -657,10 +657,20 @@ class _ClaimEvidenceTile extends StatelessWidget {
   final ScholarlyClaimDetail claim;
 
   @override
-  Widget build(BuildContext context) => Semantics(
+  Widget build(BuildContext context) {
+    final claimText = claim.textAr?.trim().isNotEmpty == true
+        ? claim.textAr!.trim()
+        : claim.textEn?.trim().isNotEmpty == true
+            ? claim.textEn!.trim()
+            : claim.id;
+    final accessibleClaimText = claimText.length > 120
+        ? '${claimText.substring(0, 120)}…'
+        : claimText;
+
+    return Semantics(
         container: true,
         explicitChildNodes: true,
-        label: 'Scholarly claim: ${claim.subjectLabel}, ${claim.claimType}',
+        label: 'Scholarly claim: ${claim.subjectLabel}, ${claim.claimType}, $accessibleClaimText',
         child: Container(
         width: double.infinity,
         margin: const EdgeInsets.only(bottom: 10),
@@ -719,6 +729,7 @@ class _ClaimEvidenceTile extends StatelessWidget {
         ),
         ),
       );
+  }
 }
 
 class _ReferenceTile extends StatefulWidget {
