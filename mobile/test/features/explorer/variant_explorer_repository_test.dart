@@ -474,4 +474,67 @@ void main() {
     expect(transmissionMetadata, isNot(contains('الحجة في القراءات')));
     expect(transmissionMetadata, isNot(contains('ج ١، ص ١٢٣')));
   });
+
+  test('scopes Rule-subject claim references to Variants linked to that Rule',
+      () async {
+    await database.customStatement(
+      "INSERT INTO ayahs (id, surah_number, ayah_number, arabic_text, created_at) "
+      "VALUES ('ayah-rule-a', 2, 1, 'الم', '2026-11-15'), "
+      "('ayah-rule-b', 2, 2, 'ذَٰلِكَ الْكِتَابُ', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO variants (id, ayah_id, variant_code, created_at, updated_at) "
+      "VALUES ('variant-rule-a', 'ayah-rule-a', 'V-RA', '2026-11-15', '2026-11-15'), "
+      "('variant-rule-b', 'ayah-rule-b', 'V-RB', '2026-11-15', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO rules (id, name_ar, name_en, created_at) "
+      "VALUES ('rule-shared-a', 'إِدْغَامٌ', 'Idgham', '2026-11-15'), "
+      "('rule-shared-b', 'إِخْفَاءٌ', 'Ikhfa', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO variant_rules (variant_id, rule_id) "
+      "VALUES ('variant-rule-a', 'rule-shared-a'), "
+      "('variant-rule-b', 'rule-shared-b')",
+    );
+    await database.customStatement(
+      'INSERT INTO "references" (id, title_ar, author_ar, created_at) '
+      "VALUES ('reference-rule-a', 'التيسير في القراءات', 'الداني', '2026-11-15'), "
+      "('reference-rule-b', 'جامع البيان', 'الطبري', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, rule_id, verification_status, created_at) "
+      "VALUES ('claim-rule-a', 'rule_statement', 'rule-shared-a', "
+      "'unreviewed', '2026-11-15'), "
+      "('claim-rule-b', 'rule_statement', 'rule-shared-b', "
+      "'unreviewed', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO claim_references (claim_id, reference_id, citation_detail) "
+      "VALUES ('claim-rule-a', 'reference-rule-a', 'باب الإدغام'), "
+      "('claim-rule-b', 'reference-rule-b', 'موضع الإخفاء')",
+    );
+
+    final items = await VariantExplorerRepository(database).loadItems();
+    final firstMetadata = items
+        .singleWhere((item) => item.id == 'variant-rule-a')
+        .searchableMetadata;
+    final secondMetadata = items
+        .singleWhere((item) => item.id == 'variant-rule-b')
+        .searchableMetadata;
+
+    expect(firstMetadata, contains('التيسير في القراءات'));
+    expect(firstMetadata, contains('الداني'));
+    expect(firstMetadata, contains('باب الإدغام'));
+    expect(firstMetadata, isNot(contains('جامع البيان')));
+    expect(firstMetadata, isNot(contains('موضع الإخفاء')));
+
+    expect(secondMetadata, contains('جامع البيان'));
+    expect(secondMetadata, contains('الطبري'));
+    expect(secondMetadata, contains('موضع الإخفاء'));
+    expect(secondMetadata, isNot(contains('التيسير في القراءات')));
+    expect(secondMetadata, isNot(contains('باب الإدغام')));
+  });
+
 }
