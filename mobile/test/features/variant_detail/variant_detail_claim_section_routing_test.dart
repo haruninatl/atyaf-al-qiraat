@@ -61,6 +61,8 @@ void main() {
           final group = find.byWidgetPredicate(
             (widget) => widget is Semantics && widget.properties.label == label,
           );
+          await tester.scrollUntilVisible(group, 500);
+          await tester.pumpAndSettle();
           expect(group, findsOneWidget, reason: claim.id);
           expect(
             tester.widget<Semantics>(group).explicitChildNodes,
