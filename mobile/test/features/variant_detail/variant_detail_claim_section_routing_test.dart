@@ -87,7 +87,7 @@ void main() {
         }
 
         for (final claim in detail.claims) {
-          final label = 'Scholarly claim: ${claim.subjectLabel}, ${claim.claimType}';
+          final label = _claimSemanticsLabel(claim);
           final groups = find.byWidgetPredicate(
             (widget) => widget is Semantics && widget.properties.label == label,
           );
