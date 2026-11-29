@@ -105,11 +105,9 @@ void main() {
       }
 
       final sourceTitle = find.text('مَصْدَرٌ تَفْسِيرِيٌّ');
-      await tester.scrollUntilVisible(
-        sourceTitle,
-        160,
-        scrollable: scrollable,
-      );
+      expect(sourceTitle, findsOneWidget);
+      await tester.ensureVisible(sourceTitle);
+      await tester.pumpAndSettle();
       final sourceHeader = find.ancestor(
         of: sourceTitle,
         matching: find.byType(ListTile),
@@ -124,11 +122,8 @@ void main() {
         'اقْتِبَاسٌ عَرَبِيٌّ.',
         'An English translation of the quotation.',
       ]) {
-        await tester.scrollUntilVisible(
-          find.text(evidence),
-          140,
-          scrollable: scrollable,
-        );
+        await tester.ensureVisible(find.text(evidence));
+        await tester.pumpAndSettle();
         expect(find.text(evidence), findsOneWidget, reason: evidence);
       }
       expect(tester.takeException(), isNull);
