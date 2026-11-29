@@ -394,4 +394,84 @@ void main() {
     expect(secondMetadata, isNot(contains('معرفة القراء الكبار')));
     expect(secondMetadata, isNot(contains('ترجمة نافع')));
   });
+
+  test('scopes reading- and transmission-claim references to their Variants',
+      () async {
+    await database.customStatement(
+      "INSERT INTO ayahs (id, surah_number, ayah_number, arabic_text, created_at) "
+      "VALUES ('ayah-reading', 1, 3, 'الرَّحْمَٰنِ', '2026-11-15'), "
+      "('ayah-transmission', 1, 4, 'مَالِكِ', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO variants (id, ayah_id, variant_code, created_at, updated_at) "
+      "VALUES ('variant-reading', 'ayah-reading', 'V-R', '2026-11-15', '2026-11-15'), "
+      "('variant-transmission', 'ayah-transmission', 'V-T', '2026-11-15', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO variant_readings "
+      "(id, variant_id, reading_text_ar, created_at) "
+      "VALUES ('reading-r', 'variant-reading', 'الرَّحْمَٰنِ', '2026-11-15'), "
+      "('reading-t', 'variant-transmission', 'مَالِكِ', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO qaris (id, name_ar, name_en, canonical_order, created_at) "
+      "VALUES ('qari-test', 'نَافِع', 'Nafi', 1, '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO riwayat (id, qari_id, name_ar, name_en, created_at) "
+      "VALUES ('riwayah-test', 'qari-test', 'وَرْش', 'Warsh', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO turuq (id, riwayah_id, name_ar, name_en, created_at) "
+      "VALUES ('tariq-test', 'riwayah-test', 'طَرِيقُ الْأَزْرَقِ', "
+      "'al-Azraq', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO transmission_associations "
+      "(id, variant_reading_id, tariq_id, created_at) "
+      "VALUES ('association-test', 'reading-t', 'tariq-test', '2026-11-15')",
+    );
+    await database.customStatement(
+      'INSERT INTO "references" (id, title_ar, author_ar, created_at) '
+      "VALUES ('reference-reading', 'الحجة في القراءات', 'أبو علي الفارسي', '2026-11-15'), "
+      "('reference-transmission', 'النشر', 'ابن الجزري', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, variant_reading_id, verification_status, created_at) "
+      "VALUES ('claim-reading', 'phonological_observation', 'reading-r', "
+      "'unreviewed', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, transmission_association_id, verification_status, created_at) "
+      "VALUES ('claim-transmission', 'transmission_fact', 'association-test', "
+      "'unreviewed', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO claim_references (claim_id, reference_id, citation_detail) "
+      "VALUES ('claim-reading', 'reference-reading', 'ج ١، ص ١٢٣'), "
+      "('claim-transmission', 'reference-transmission', 'ج ١، ص ١٠٧')",
+    );
+
+    final items = await VariantExplorerRepository(database).loadItems();
+    final readingMetadata = items
+        .singleWhere((item) => item.id == 'variant-reading')
+        .searchableMetadata;
+    final transmissionMetadata = items
+        .singleWhere((item) => item.id == 'variant-transmission')
+        .searchableMetadata;
+
+    expect(readingMetadata, contains('الحجة في القراءات'));
+    expect(readingMetadata, contains('أبو علي الفارسي'));
+    expect(readingMetadata, contains('ج ١، ص ١٢٣'));
+    expect(readingMetadata, isNot(contains('النشر')));
+    expect(readingMetadata, isNot(contains('ج ١، ص ١٠٧')));
+
+    expect(transmissionMetadata, contains('النشر'));
+    expect(transmissionMetadata, contains('ابن الجزري'));
+    expect(transmissionMetadata, contains('ج ١، ص ١٠٧'));
+    expect(transmissionMetadata, isNot(contains('الحجة في القراءات')));
+    expect(transmissionMetadata, isNot(contains('ج ١، ص ١٢٣')));
+  });
 }
