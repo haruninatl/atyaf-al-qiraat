@@ -851,6 +851,28 @@ void main() {
       semantics.dispose();
     });
 
+    testWidgets('keeps the reading flow usable on a 320-pixel phone',
+        (tester) async {
+      await _pumpDetail(
+        tester,
+        width: 320,
+        height: 720,
+        textScale: 1.8,
+      );
+
+      expect(find.text('Variant and Qur’anic context'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text('Reading forms'),
+        240,
+        scrollable: scrollable,
+      );
+      expect(find.text('مَلِكِ يَوْمِ الدِّينِ'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('constrains the scholarly reading column on wide tablets',
         (tester) async {
       await _pumpDetail(
