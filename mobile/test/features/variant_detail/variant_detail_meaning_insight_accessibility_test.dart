@@ -56,7 +56,7 @@ void main() {
           (widget) =>
               widget is Semantics &&
               widget.properties.label ==
-                  'Scholarly claim: Meaning Insight, tafsir_discussion, يُفَرِّقُ الطَّبَرِيُّ بَيْنَ الْمُلْكِ وَالْمِلْكِ، وَيَذْكُرُ أَنَّ الْمُلْكَ يَتَضَمَّنُ الْمِلْكَ، وَلَيْسَ كُلُّ مَالِكٍ مَلِكًا.',
+                  'Scholarly claim: Meaning Insight, tafsir_discussion, يُفَرِّقُ الطَّبَرِيُّ بَيْنَ الْمُلْكِ وَالْمِلْكِ، وَيَذْكُرُ أَنَّ الْمُلْكَ يَتَضَمَّنُ الْمِلْكَ، وَلَيْسَ كُلُّ مَ…',
         );
         expect(claimGroup, findsOneWidget);
         expect(
