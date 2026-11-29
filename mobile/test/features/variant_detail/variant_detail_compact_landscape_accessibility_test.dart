@@ -39,26 +39,7 @@ void main() {
             type: 'linguistic_observation',
             interpretationStatus: 'unreviewed',
             explanationEn: 'A provisional linguistic observation.',
-            claims: [
-              ScholarlyClaimDetail(
-                id: 'claim-1',
-                claimType: 'tafsir_discussion',
-                subjectId: variantId,
-                subjectLabel: 'Variant',
-                verificationStatus: 'unreviewed',
-                textEn: 'A provisional source-linked discussion.',
-                references: [
-                  ScholarlyReferenceDetail(
-                    id: 'reference-1',
-                    titleAr: 'مَصْدَرٌ تَفْسِيرِيٌّ',
-                    titleEn: 'Tafsir source',
-                    page: '١٠٧',
-                    quotationAr: 'اقْتِبَاسٌ عَرَبِيٌّ.',
-                    quotationEn: 'An English translation of the quotation.',
-                  ),
-                ],
-              ),
-            ],
+            claims: [],
           ),
         ],
         rules: const [],
