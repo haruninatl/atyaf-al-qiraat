@@ -598,4 +598,88 @@ void main() {
     expect(secondMetadata, isNot(contains('ج ١، ص ٤٥')));
   });
 
+
+  test('shares Qari-claim reference metadata only with Variants linked to that Qari',
+      () async {
+    await database.customStatement(
+      "INSERT INTO ayahs (id, surah_number, ayah_number, arabic_text, created_at) "
+      "VALUES ('ayah-nafi-a', 1, 1, 'بِسْمِ اللَّهِ', '2026-11-15'), "
+      "('ayah-nafi-b', 1, 2, 'الْحَمْدُ لِلَّهِ', '2026-11-15'), "
+      "('ayah-other-qari', 2, 1, 'الم', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO variants (id, ayah_id, variant_code, created_at, updated_at) "
+      "VALUES ('variant-nafi-a', 'ayah-nafi-a', 'V-NA', '2026-11-15', '2026-11-15'), "
+      "('variant-nafi-b', 'ayah-nafi-b', 'V-NB', '2026-11-15', '2026-11-15'), "
+      "('variant-other-qari', 'ayah-other-qari', 'V-OTHER', '2026-11-15', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO variant_readings "
+      "(id, variant_id, reading_text_ar, created_at) "
+      "VALUES ('reading-nafi-a', 'variant-nafi-a', 'مَالِكِ', '2026-11-15'), "
+      "('reading-nafi-b', 'variant-nafi-b', 'مَلِكِ', '2026-11-15'), "
+      "('reading-other-qari', 'variant-other-qari', 'يَعْلَمُونَ', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO qaris (id, name_ar, name_en, canonical_order, created_at) "
+      "VALUES ('qari-nafi-shared', 'نَافِع', 'Nafi', 1, '2026-11-15'), "
+      "('qari-ibn-kathir', 'ابْنُ كَثِير', 'Ibn Kathir', 2, '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO riwayat (id, qari_id, name_ar, name_en, created_at) "
+      "VALUES ('riwayah-warsh-shared', 'qari-nafi-shared', 'وَرْش', 'Warsh', '2026-11-15'), "
+      "('riwayah-qalun-shared', 'qari-nafi-shared', 'قَالُون', 'Qalun', '2026-11-15'), "
+      "('riwayah-bazzi-other', 'qari-ibn-kathir', 'الْبَزِّي', 'Al-Bazzi', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO turuq (id, riwayah_id, name_ar, name_en, created_at) "
+      "VALUES ('tariq-warsh-shared', 'riwayah-warsh-shared', 'طَرِيقُ الْأَزْرَقِ', "
+      "'al-Azraq', '2026-11-15'), "
+      "('tariq-qalun-shared', 'riwayah-qalun-shared', 'طَرِيقُ أَبِي نَشِيطٍ', "
+      "'Abi Nashit', '2026-11-15'), "
+      "('tariq-bazzi-other', 'riwayah-bazzi-other', 'طَرِيقُ أَبِي رَبِيعَةَ', "
+      "'Abi Rabiah', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO transmission_associations "
+      "(id, variant_reading_id, tariq_id, created_at) "
+      "VALUES ('association-nafi-a', 'reading-nafi-a', 'tariq-warsh-shared', '2026-11-15'), "
+      "('association-nafi-b', 'reading-nafi-b', 'tariq-qalun-shared', '2026-11-15'), "
+      "('association-other-qari', 'reading-other-qari', 'tariq-bazzi-other', '2026-11-15')",
+    );
+    await database.customStatement(
+      'INSERT INTO "references" (id, title_ar, author_ar, created_at) '
+      "VALUES ('reference-nafi-history', 'معرفة القراء الكبار', 'الذهبي', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, qari_id, verification_status, created_at) "
+      "VALUES ('claim-nafi-history', 'reciter_history', 'qari-nafi-shared', "
+      "'unreviewed', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO claim_references (claim_id, reference_id, citation_detail) "
+      "VALUES ('claim-nafi-history', 'reference-nafi-history', 'ترجمة الإمام نافع')",
+    );
+
+    final items = await VariantExplorerRepository(database).loadItems();
+    final nafiA = items
+        .singleWhere((item) => item.id == 'variant-nafi-a')
+        .searchableMetadata;
+    final nafiB = items
+        .singleWhere((item) => item.id == 'variant-nafi-b')
+        .searchableMetadata;
+    final otherQari = items
+        .singleWhere((item) => item.id == 'variant-other-qari')
+        .searchableMetadata;
+
+    for (final metadata in [nafiA, nafiB]) {
+      expect(metadata, contains('معرفة القراء الكبار'));
+      expect(metadata, contains('الذهبي'));
+      expect(metadata, contains('ترجمة الإمام نافع'));
+    }
+    expect(otherQari, isNot(contains('معرفة القراء الكبار')));
+    expect(otherQari, isNot(contains('ترجمة الإمام نافع')));
+  });
+
 }
