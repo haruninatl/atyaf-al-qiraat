@@ -219,6 +219,82 @@ void main() {
     );
   });
 
+  test('loads Ayah-level and Qari-level claims with their own provenance',
+      () async {
+    await database.customStatement(
+      "INSERT INTO ayahs (id, surah_number, ayah_number, arabic_text, created_at) "
+      "VALUES ('ayah-subjects', 1, 4, 'مَالِكِ يَوْمِ الدِّينِ', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO variants (id, ayah_id, variant_code, created_at, updated_at) "
+      "VALUES ('variant-subjects', 'ayah-subjects', 'V-SUBJECTS', '2026-11-14', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO variant_readings (id, variant_id, reading_text_ar, created_at) "
+      "VALUES ('reading-subjects', 'variant-subjects', 'مَالِكِ', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO qaris (id, name_ar, name_en, canonical_order, created_at) "
+      "VALUES ('qari-subjects', 'نَافِع', 'Nafiʿ', 1, '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO riwayat (id, qari_id, name_ar, name_en, created_at) "
+      "VALUES ('riwayah-subjects', 'qari-subjects', 'وَرْش', 'Warsh', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO turuq (id, riwayah_id, name_ar, name_en, created_at) "
+      "VALUES ('tariq-subjects', 'riwayah-subjects', 'طَرِيقُ الْأَزْرَقِ', "
+      "'Tariq al-Azraq', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO transmission_associations "
+      "(id, variant_reading_id, tariq_id, created_at) "
+      "VALUES ('association-subjects', 'reading-subjects', 'tariq-subjects', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, ayah_id, claim_text_ar, verification_status, created_at) "
+      "VALUES ('claim-ayah-subject', 'revelation_context', 'ayah-subjects', "
+      "'سياق الآية', 'unreviewed', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, qari_id, claim_text_en, verification_status, created_at) "
+      "VALUES ('claim-qari-subject', 'reciter_history', 'qari-subjects', "
+      "'A historical claim about the Qari.', 'unreviewed', '2026-11-14')",
+    );
+    await database.customStatement(
+      'INSERT INTO "references" (id, title_ar, created_at) '
+      "VALUES ('ref-ayah-subject', 'تفسير الآية', '2026-11-14'), "
+      "('ref-qari-subject', 'ترجمة القارئ', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO claim_references (claim_id, reference_id, citation_detail) "
+      "VALUES ('claim-ayah-subject', 'ref-ayah-subject', 'موضع الآية'), "
+      "('claim-qari-subject', 'ref-qari-subject', 'ترجمة نافع')",
+    );
+
+    final detail = await repository.load('variant-subjects');
+
+    expect(detail, isNotNull);
+    final ayahClaim =
+        detail!.claims.singleWhere((claim) => claim.id == 'claim-ayah-subject');
+    expect(ayahClaim.subjectId, 'ayah-subjects');
+    expect(ayahClaim.subjectLabel, 'Ayah');
+    expect(ayahClaim.textAr, 'سياق الآية');
+    expect(ayahClaim.references.single.id, 'ref-ayah-subject');
+    expect(ayahClaim.references.single.citationDetail, 'موضع الآية');
+
+    final qariClaim =
+        detail.claims.singleWhere((claim) => claim.id == 'claim-qari-subject');
+    expect(qariClaim.subjectId, 'qari-subjects');
+    expect(qariClaim.subjectLabel, 'Qāriʾ');
+    expect(qariClaim.textEn, 'A historical claim about the Qari.');
+    expect(qariClaim.references.single.id, 'ref-qari-subject');
+    expect(qariClaim.references.single.citationDetail, 'ترجمة نافع');
+    expect(detail.claims, hasLength(2));
+  });
+
   test('returns null when a Variant is not in the local database', () async {
     expect(await repository.load('missing-variant'), isNull);
   });
