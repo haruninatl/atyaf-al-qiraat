@@ -242,4 +242,73 @@ void main() {
     expect(lastVariant.searchableMetadata, contains('ابْنُ الْجَزَرِيِّ'));
     expect(lastVariant.searchableMetadata, contains('المجلد الثاني، ص ٢٠٧'));
   });
+
+  test('keeps searchable scholarly metadata isolated to its related Variant',
+      () async {
+    await database.customStatement(
+      "INSERT INTO ayahs (id, surah_number, ayah_number, arabic_text, created_at) "
+      "VALUES ('ayah-a', 1, 1, 'بِسْمِ اللَّهِ', '2026-11-15'), "
+      "('ayah-b', 1, 2, 'الْحَمْدُ لِلَّهِ', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO variants (id, ayah_id, variant_code, created_at, updated_at) "
+      "VALUES ('variant-a', 'ayah-a', 'V-A', '2026-11-15', '2026-11-15'), "
+      "('variant-b', 'ayah-b', 'V-B', '2026-11-15', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO rules (id, name_ar, name_en, created_at) "
+      "VALUES ('rule-a', 'إِظْهَارٌ', 'Izhar', '2026-11-15'), "
+      "('rule-b', 'إِخْفَاءٌ', 'Ikhfa', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO variant_rules (variant_id, rule_id) "
+      "VALUES ('variant-a', 'rule-a'), ('variant-b', 'rule-b')",
+    );
+    await database.customStatement(
+      'INSERT INTO "references" (id, title_ar, author_ar, created_at) '
+      "VALUES ('reference-a', 'المبسوط', 'ابن مهران', '2026-11-15'), "
+      "('reference-b', 'النشر', 'ابن الجزري', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, variant_id, verification_status, created_at) "
+      "VALUES ('claim-a', 'transmission_fact', 'variant-a', "
+      "'unreviewed', '2026-11-15'), "
+      "('claim-b', 'transmission_fact', 'variant-b', "
+      "'unreviewed', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO claim_references (claim_id, reference_id, citation_detail) "
+      "VALUES ('claim-a', 'reference-a', 'ص ٨٢'), "
+      "('claim-b', 'reference-b', 'ج ١، ص ١٠٧')",
+    );
+
+    final items = await VariantExplorerRepository(database).loadItems();
+    final firstMetadata = items.singleWhere((item) => item.id == 'variant-a')
+        .searchableMetadata;
+    final secondMetadata = items.singleWhere((item) => item.id == 'variant-b')
+        .searchableMetadata;
+
+    expect(firstMetadata, contains('rule-a'));
+    expect(firstMetadata, contains('إِظْهَارٌ'));
+    expect(firstMetadata, contains('المبسوط'));
+    expect(firstMetadata, contains('ابن مهران'));
+    expect(firstMetadata, contains('ص ٨٢'));
+    expect(firstMetadata, isNot(contains('rule-b')));
+    expect(firstMetadata, isNot(contains('إِخْفَاءٌ')));
+    expect(firstMetadata, isNot(contains('النشر')));
+    expect(firstMetadata, isNot(contains('ابن الجزري')));
+    expect(firstMetadata, isNot(contains('ج ١، ص ١٠٧')));
+
+    expect(secondMetadata, contains('rule-b'));
+    expect(secondMetadata, contains('إِخْفَاءٌ'));
+    expect(secondMetadata, contains('النشر'));
+    expect(secondMetadata, contains('ابن الجزري'));
+    expect(secondMetadata, contains('ج ١، ص ١٠٧'));
+    expect(secondMetadata, isNot(contains('rule-a')));
+    expect(secondMetadata, isNot(contains('إِظْهَارٌ')));
+    expect(secondMetadata, isNot(contains('المبسوط')));
+    expect(secondMetadata, isNot(contains('ابن مهران')));
+    expect(secondMetadata, isNot(contains('ص ٨٢')));
+  });
 }
