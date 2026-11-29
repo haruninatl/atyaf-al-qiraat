@@ -66,13 +66,19 @@ void main() {
           );
         }
 
-        for (final entry in expectedGroupsByLabel.entries) {
-          final groups = find.byWidgetPredicate(
-            (widget) => widget is Semantics && widget.properties.label == entry.key,
-          );
-          await tester.scrollUntilVisible(groups.first, 500);
+        for (final claim in detail.claims) {
+          final sectionTitle = claim.subjectLabel == 'Meaning Insight'
+              ? 'Meaning Insights'
+              : 'References and scholarly evidence';
+          await tester.scrollUntilVisible(find.text(sectionTitle), 500);
           await tester.pumpAndSettle();
-          expect(groups, findsNWidgets(entry.value), reason: entry.key);
+
+          final label = 'Scholarly claim: ${claim.subjectLabel}, ${claim.claimType}';
+          final groups = find.byWidgetPredicate(
+            (widget) => widget is Semantics && widget.properties.label == label,
+          );
+          final expectedCount = expectedGroupsByLabel[label]!;
+          expect(groups, findsNWidgets(expectedCount), reason: label);
           expect(
             tester.widget<Semantics>(groups.first).explicitChildNodes,
             isTrue,
