@@ -311,4 +311,87 @@ void main() {
     expect(secondMetadata, isNot(contains('ابن مهران')));
     expect(secondMetadata, isNot(contains('ص ٨٢')));
   });
+
+  test('includes Ayah- and Qari-subject claim references only in their scope',
+      () async {
+    await database.customStatement(
+      "INSERT INTO ayahs (id, surah_number, ayah_number, arabic_text, created_at) "
+      "VALUES ('ayah-a', 1, 1, 'بِسْمِ اللَّهِ', '2026-11-15'), "
+      "('ayah-b', 1, 2, 'الْحَمْدُ لِلَّهِ', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO variants (id, ayah_id, variant_code, created_at, updated_at) "
+      "VALUES ('variant-a', 'ayah-a', 'V-A', '2026-11-15', '2026-11-15'), "
+      "('variant-b', 'ayah-b', 'V-B', '2026-11-15', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO variant_readings "
+      "(id, variant_id, reading_text_ar, created_at) "
+      "VALUES ('reading-a', 'variant-a', 'مَالِكِ', '2026-11-15'), "
+      "('reading-b', 'variant-b', 'مَلِكِ', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO qaris (id, name_ar, name_en, canonical_order, created_at) "
+      "VALUES ('qari-a', 'نَافِع', 'Nafi', 1, '2026-11-15'), "
+      "('qari-b', 'ابْنُ كَثِير', 'Ibn Kathir', 2, '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO riwayat (id, qari_id, name_ar, name_en, created_at) "
+      "VALUES ('riwayah-a', 'qari-a', 'وَرْش', 'Warsh', '2026-11-15'), "
+      "('riwayah-b', 'qari-b', 'الْبَزِّي', 'Al-Bazzi', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO turuq (id, riwayah_id, name_ar, name_en, created_at) "
+      "VALUES ('tariq-a', 'riwayah-a', 'طَرِيقُ الْأَزْرَقِ', "
+      "'al-Azraq', '2026-11-15'), "
+      "('tariq-b', 'riwayah-b', 'طَرِيقُ أَبِي رَبِيعَةَ', "
+      "'Tariq Abi Rabiah', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO transmission_associations "
+      "(id, variant_reading_id, tariq_id, created_at) "
+      "VALUES ('association-a', 'reading-a', 'tariq-a', '2026-11-15'), "
+      "('association-b', 'reading-b', 'tariq-b', '2026-11-15')",
+    );
+    await database.customStatement(
+      'INSERT INTO "references" (id, title_ar, author_ar, created_at) '
+      "VALUES ('reference-ayah', 'تفسير الطبري', 'الطبري', '2026-11-15'), "
+      "('reference-qari', 'معرفة القراء الكبار', 'الذهبي', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, ayah_id, verification_status, created_at) "
+      "VALUES ('claim-ayah', 'revelation_context', 'ayah-a', "
+      "'unreviewed', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, qari_id, verification_status, created_at) "
+      "VALUES ('claim-qari', 'reciter_history', 'qari-a', "
+      "'unreviewed', '2026-11-15')",
+    );
+    await database.customStatement(
+      "INSERT INTO claim_references (claim_id, reference_id, citation_detail) "
+      "VALUES ('claim-ayah', 'reference-ayah', 'الفاتحة، الآية ١'), "
+      "('claim-qari', 'reference-qari', 'ترجمة نافع')",
+    );
+
+    final items = await VariantExplorerRepository(database).loadItems();
+    final firstMetadata = items.singleWhere((item) => item.id == 'variant-a')
+        .searchableMetadata;
+    final secondMetadata = items.singleWhere((item) => item.id == 'variant-b')
+        .searchableMetadata;
+
+    expect(firstMetadata, contains('تفسير الطبري'));
+    expect(firstMetadata, contains('الطبري'));
+    expect(firstMetadata, contains('الفاتحة، الآية ١'));
+    expect(firstMetadata, contains('معرفة القراء الكبار'));
+    expect(firstMetadata, contains('الذهبي'));
+    expect(firstMetadata, contains('ترجمة نافع'));
+
+    expect(secondMetadata, isNot(contains('تفسير الطبري')));
+    expect(secondMetadata, isNot(contains('الفاتحة، الآية ١')));
+    expect(secondMetadata, isNot(contains('معرفة القراء الكبار')));
+    expect(secondMetadata, isNot(contains('ترجمة نافع')));
+  });
 }
