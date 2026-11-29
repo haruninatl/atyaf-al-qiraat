@@ -483,6 +483,112 @@ void main() {
     );
   });
 
+  test('shares Ayah and Qari claims only with Variants linked to those subjects', () async {
+    await database.customStatement(
+      "INSERT INTO ayahs (id, surah_number, ayah_number, arabic_text, created_at) "
+      "VALUES ('ayah-shared-subjects', 1, 4, 'مَالِكِ يَوْمِ الدِّينِ', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO variants (id, ayah_id, variant_code, created_at, updated_at) "
+      "VALUES ('variant-subject-a', 'ayah-shared-subjects', 'V-SUBJECT-A', '2026-11-14', '2026-11-14'), "
+      "('variant-subject-b', 'ayah-shared-subjects', 'V-SUBJECT-B', '2026-11-14', '2026-11-14'), "
+      "('variant-subject-unrelated', 'ayah-shared-subjects', 'V-SUBJECT-X', '2026-11-14', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO variant_readings (id, variant_id, reading_text_ar, created_at) "
+      "VALUES ('reading-subject-a', 'variant-subject-a', 'مَالِكِ', '2026-11-14'), "
+      "('reading-subject-b', 'variant-subject-b', 'مَلِكِ', '2026-11-14'), "
+      "('reading-subject-x', 'variant-subject-unrelated', 'مَلِكِ', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO qaris (id, name_ar, name_en, canonical_order, created_at) "
+      "VALUES ('qari-shared-subject', 'نَافِع', 'Nafiʿ', 1, '2026-11-14'), "
+      "('qari-unrelated-subject', 'عَاصِم', 'Asim', 7, '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO riwayat (id, qari_id, name_ar, name_en, created_at) "
+      "VALUES ('riwayah-shared-subject', 'qari-shared-subject', 'وَرْش', 'Warsh', '2026-11-14'), "
+      "('riwayah-unrelated-subject', 'qari-unrelated-subject', 'حَفْص', 'Hafs', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO turuq (id, riwayah_id, name_ar, name_en, created_at) "
+      "VALUES ('tariq-shared-subject', 'riwayah-shared-subject', 'طَرِيقُ الْأَزْرَقِ', "
+      "'Tariq al-Azraq', '2026-11-14'), "
+      "('tariq-unrelated-subject', 'riwayah-unrelated-subject', 'طَرِيقُ عُبَيْدِ بْنِ الصَّبَّاحِ', "
+      "'Tariq Ubayd ibn al-Sabbah', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO transmission_associations (id, variant_reading_id, tariq_id, created_at) "
+      "VALUES ('association-subject-a', 'reading-subject-a', 'tariq-shared-subject', '2026-11-14'), "
+      "('association-subject-b', 'reading-subject-b', 'tariq-shared-subject', '2026-11-14'), "
+      "('association-subject-x', 'reading-subject-x', 'tariq-unrelated-subject', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, ayah_id, claim_text_ar, verification_status, created_at) "
+      "VALUES ('claim-shared-ayah', 'revelation_context', 'ayah-shared-subjects', "
+      "'سياق مشترك للآية', 'unreviewed', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, qari_id, claim_text_en, verification_status, created_at) "
+      "VALUES ('claim-shared-qari', 'reciter_history', 'qari-shared-subject', "
+      "'A documented biographical claim about Nafiʿ.', 'unreviewed', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, qari_id, claim_text_en, verification_status, created_at) "
+      "VALUES ('claim-unrelated-qari', 'reciter_history', 'qari-unrelated-subject', "
+      "'A claim about a Qari not linked to this Variant.', 'unreviewed', '2026-11-14')",
+    );
+    await database.customStatement(
+      'INSERT INTO "references" (id, title_ar, created_at) '
+      "VALUES ('ref-shared-ayah', 'مرجع سياق الآية', '2026-11-14'), "
+      "('ref-shared-qari', 'ترجمة نافع', '2026-11-14'), "
+      "('ref-unrelated-qari', 'ترجمة عاصم', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO claim_references (claim_id, reference_id) "
+      "VALUES ('claim-shared-ayah', 'ref-shared-ayah'), "
+      "('claim-shared-qari', 'ref-shared-qari'), "
+      "('claim-unrelated-qari', 'ref-unrelated-qari')",
+    );
+
+    final first = await repository.load('variant-subject-a');
+    final second = await repository.load('variant-subject-b');
+    final unrelated = await repository.load('variant-subject-unrelated');
+
+    expect(first, isNotNull);
+    expect(second, isNotNull);
+    expect(unrelated, isNotNull);
+    for (final detail in [first!, second!]) {
+      expect(
+        detail.claims.map((claim) => claim.id).toSet(),
+        {'claim-shared-ayah', 'claim-shared-qari'},
+      );
+      expect(
+        detail.claims.singleWhere((claim) => claim.id == 'claim-shared-ayah')
+            .references.single.id,
+        'ref-shared-ayah',
+      );
+      final qariClaim =
+          detail.claims.singleWhere((claim) => claim.id == 'claim-shared-qari');
+      expect(qariClaim.subjectId, 'qari-shared-subject');
+      expect(qariClaim.subjectLabel, 'Qāriʾ');
+      expect(qariClaim.references.single.id, 'ref-shared-qari');
+    }
+    expect(
+      unrelated!.claims.map((claim) => claim.id).toSet(),
+      {'claim-shared-ayah', 'claim-unrelated-qari'},
+    );
+    expect(
+      unrelated.claims.any((claim) => claim.references.any(
+            (reference) => reference.id == 'ref-shared-qari',
+          )),
+      isFalse,
+    );
+  });
+
   test('returns null when a Variant is not in the local database', () async {
     expect(await repository.load('missing-variant'), isNull);
   });
