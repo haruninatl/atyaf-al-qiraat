@@ -589,6 +589,52 @@ void main() {
     );
   });
 
+  test('keeps reading-form claims and their references within the owning Variant', () async {
+    await database.customStatement(
+      "INSERT INTO ayahs (id, surah_number, ayah_number, arabic_text, created_at) "
+      "VALUES ('ayah-reading-claim-scope', 1, 4, 'مَالِكِ يَوْمِ الدِّينِ', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO variants (id, ayah_id, variant_code, created_at, updated_at) "
+      "VALUES ('variant-reading-claim-owner', 'ayah-reading-claim-scope', 'V-READING-A', '2026-11-14', '2026-11-14'), "
+      "('variant-reading-claim-peer', 'ayah-reading-claim-scope', 'V-READING-B', '2026-11-14', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO variant_readings (id, variant_id, reading_text_ar, created_at) "
+      "VALUES ('reading-claim-owner', 'variant-reading-claim-owner', 'مَالِكِ', '2026-11-14'), "
+      "('reading-claim-peer', 'variant-reading-claim-peer', 'مَلِكِ', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, variant_reading_id, claim_text_ar, verification_status, created_at) "
+      "VALUES ('claim-reading-specific', 'reading_attribution', 'reading-claim-owner', "
+      "'نص متعلق بوجه القراءة المحدد', 'unreviewed', '2026-11-14')",
+    );
+    await database.customStatement(
+      'INSERT INTO "references" (id, title_ar, created_at) '
+      "VALUES ('ref-reading-specific', 'مرجع وجه القراءة', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO claim_references (claim_id, reference_id, citation_detail) "
+      "VALUES ('claim-reading-specific', 'ref-reading-specific', 'ص ٨٢')",
+    );
+
+    final owner = await repository.load('variant-reading-claim-owner');
+    final peer = await repository.load('variant-reading-claim-peer');
+
+    expect(owner, isNotNull);
+    expect(peer, isNotNull);
+    expect(owner!.claims, hasLength(1));
+    final claim = owner.claims.single;
+    expect(claim.id, 'claim-reading-specific');
+    expect(claim.subjectId, 'reading-claim-owner');
+    expect(claim.subjectLabel, 'Reading form');
+    expect(claim.references, hasLength(1));
+    expect(claim.references.single.id, 'ref-reading-specific');
+    expect(claim.references.single.citationDetail, 'ص ٨٢');
+    expect(peer!.claims, isEmpty);
+  });
+
   test('returns null when a Variant is not in the local database', () async {
     expect(await repository.load('missing-variant'), isNull);
   });
