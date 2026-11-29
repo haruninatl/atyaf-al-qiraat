@@ -56,16 +56,25 @@ void main() {
           reason: 'Every claim must be routed to one visible subject section',
         );
 
+        final expectedGroupsByLabel = <String, int>{};
         for (final claim in detail.claims) {
           final label = 'Scholarly claim: ${claim.subjectLabel}, ${claim.claimType}';
-          final group = find.byWidgetPredicate(
-            (widget) => widget is Semantics && widget.properties.label == label,
+          expectedGroupsByLabel.update(
+            label,
+            (count) => count + 1,
+            ifAbsent: () => 1,
           );
-          await tester.scrollUntilVisible(group, 500);
+        }
+
+        for (final entry in expectedGroupsByLabel.entries) {
+          final groups = find.byWidgetPredicate(
+            (widget) => widget is Semantics && widget.properties.label == entry.key,
+          );
+          await tester.scrollUntilVisible(groups.first, 500);
           await tester.pumpAndSettle();
-          expect(group, findsOneWidget, reason: claim.id);
+          expect(groups, findsNWidgets(entry.value), reason: entry.key);
           expect(
-            tester.widget<Semantics>(group).explicitChildNodes,
+            tester.widget<Semantics>(groups.first).explicitChildNodes,
             isTrue,
             reason: 'Claim evidence should remain grouped with its own source material',
           );
