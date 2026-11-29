@@ -409,6 +409,80 @@ void main() {
     );
   });
 
+  test('keeps Variant claims local while shared Rule claims follow each linked Variant', () async {
+    await database.customStatement(
+      "INSERT INTO ayahs (id, surah_number, ayah_number, arabic_text, created_at) "
+      "VALUES ('ayah-shared-rule', 1, 4, 'مَالِكِ يَوْمِ الدِّينِ', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO variants (id, ayah_id, variant_code, created_at, updated_at) "
+      "VALUES ('variant-claim-owner', 'ayah-shared-rule', 'V-OWNER', '2026-11-14', '2026-11-14'), "
+      "('variant-claim-peer', 'ayah-shared-rule', 'V-PEER', '2026-11-14', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO rules (id, name_ar, name_en, created_at) "
+      "VALUES ('rule-shared-claim', 'إِمَالَة', 'Imālah', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO variant_rules (variant_id, rule_id) "
+      "VALUES ('variant-claim-owner', 'rule-shared-claim'), "
+      "('variant-claim-peer', 'rule-shared-claim')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, variant_id, claim_text_en, verification_status, created_at) "
+      "VALUES ('claim-variant-specific', 'linguistic_analysis', 'variant-claim-owner', "
+      "'A claim about this Variant only.', 'unreviewed', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, rule_id, claim_text_ar, verification_status, created_at) "
+      "VALUES ('claim-shared-rule', 'rule_application', 'rule-shared-claim', "
+      "'بيان متعلق بالإمالة', 'unreviewed', '2026-11-14')",
+    );
+    await database.customStatement(
+      'INSERT INTO "references" (id, title_ar, created_at) '
+      "VALUES ('ref-variant-specific', 'مرجع الاختلاف', '2026-11-14'), "
+      "('ref-shared-rule', 'مرجع الإمالة', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO claim_references (claim_id, reference_id, citation_detail) "
+      "VALUES ('claim-variant-specific', 'ref-variant-specific', 'ص ١٢'), "
+      "('claim-shared-rule', 'ref-shared-rule', 'باب الإمالة')",
+    );
+
+    final owner = await repository.load('variant-claim-owner');
+    final peer = await repository.load('variant-claim-peer');
+
+    expect(owner, isNotNull);
+    expect(peer, isNotNull);
+    expect(
+      owner!.claims.map((claim) => claim.id).toSet(),
+      {'claim-variant-specific', 'claim-shared-rule'},
+    );
+    expect(
+      peer!.claims.map((claim) => claim.id).toSet(),
+      {'claim-shared-rule'},
+    );
+    final variantClaim =
+        owner.claims.singleWhere((claim) => claim.id == 'claim-variant-specific');
+    expect(variantClaim.subjectId, 'variant-claim-owner');
+    expect(variantClaim.subjectLabel, 'Variant');
+    expect(variantClaim.references.single.id, 'ref-variant-specific');
+    final sharedRuleClaim =
+        peer.claims.singleWhere((claim) => claim.id == 'claim-shared-rule');
+    expect(sharedRuleClaim.subjectId, 'rule-shared-claim');
+    expect(sharedRuleClaim.subjectLabel, 'Rule');
+    expect(sharedRuleClaim.textAr, 'بيان متعلق بالإمالة');
+    expect(sharedRuleClaim.references.single.id, 'ref-shared-rule');
+    expect(
+      peer.claims.any((claim) => claim.references.any(
+            (reference) => reference.id == 'ref-variant-specific',
+          )),
+      isFalse,
+    );
+  });
+
   test('returns null when a Variant is not in the local database', () async {
     expect(await repository.load('missing-variant'), isNull);
   });
