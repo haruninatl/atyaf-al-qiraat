@@ -67,16 +67,15 @@ void main() {
         }
 
         for (final claim in detail.claims) {
-          final sectionTitle = claim.subjectLabel == 'Meaning Insight'
-              ? 'Meaning Insights'
-              : 'References and scholarly evidence';
-          await tester.scrollUntilVisible(find.text(sectionTitle).at(0), 500);
-          await tester.pumpAndSettle();
-
           final label = 'Scholarly claim: ${claim.subjectLabel}, ${claim.claimType}';
           final groups = find.byWidgetPredicate(
             (widget) => widget is Semantics && widget.properties.label == label,
           );
+          for (var attempt = 0; attempt < 10 && groups.evaluate().isEmpty; attempt++) {
+            await tester.drag(find.byType(ListView), const Offset(0, -500));
+            await tester.pumpAndSettle();
+          }
+
           final expectedCount = expectedGroupsByLabel[label]!;
           expect(groups, findsNWidgets(expectedCount), reason: label);
           expect(
