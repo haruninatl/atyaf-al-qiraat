@@ -70,7 +70,7 @@ void main() {
           final sectionTitle = claim.subjectLabel == 'Meaning Insight'
               ? 'Meaning Insights'
               : 'References and scholarly evidence';
-          await tester.scrollUntilVisible(find.text(sectionTitle), 500);
+          await tester.scrollUntilVisible(find.text(sectionTitle).first, 500);
           await tester.pumpAndSettle();
 
           final label = 'Scholarly claim: ${claim.subjectLabel}, ${claim.claimType}';
