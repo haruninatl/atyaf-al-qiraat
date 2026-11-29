@@ -295,6 +295,73 @@ void main() {
     expect(detail.claims, hasLength(2));
   });
 
+  test('loads Transmission-association claims with their own provenance',
+      () async {
+    await database.customStatement(
+      "INSERT INTO ayahs (id, surah_number, ayah_number, arabic_text, created_at) "
+      "VALUES ('ayah-transmission-claim', 1, 4, 'مَالِكِ يَوْمِ الدِّينِ', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO variants (id, ayah_id, variant_code, created_at, updated_at) "
+      "VALUES ('variant-transmission-claim', 'ayah-transmission-claim', "
+      "'V-TRANSMISSION-CLAIM', '2026-11-14', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO variant_readings (id, variant_id, reading_text_ar, created_at) "
+      "VALUES ('reading-transmission-claim', 'variant-transmission-claim', "
+      "'مَالِكِ', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO qaris (id, name_ar, name_en, canonical_order, created_at) "
+      "VALUES ('qari-transmission-claim', 'نَافِع', 'Nafiʿ', 1, '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO riwayat (id, qari_id, name_ar, name_en, created_at) "
+      "VALUES ('riwayah-transmission-claim', 'qari-transmission-claim', "
+      "'وَرْش', 'Warsh', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO turuq (id, riwayah_id, name_ar, name_en, created_at) "
+      "VALUES ('tariq-transmission-claim', 'riwayah-transmission-claim', "
+      "'طَرِيقُ الْأَزْرَقِ', 'Tariq al-Azraq', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO transmission_associations "
+      "(id, variant_reading_id, tariq_id, created_at) "
+      "VALUES ('association-transmission-claim', 'reading-transmission-claim', "
+      "'tariq-transmission-claim', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO scholarly_claims "
+      "(id, claim_type, transmission_association_id, claim_text_ar, "
+      "verification_status, created_at) "
+      "VALUES ('claim-transmission-subject', 'transmission_fact', "
+      "'association-transmission-claim', 'طريق الأزرق عن ورش', "
+      "'unreviewed', '2026-11-14')",
+    );
+    await database.customStatement(
+      'INSERT INTO "references" (id, title_ar, created_at) '
+      "VALUES ('ref-transmission-subject', 'النشر في القراءات العشر', '2026-11-14')",
+    );
+    await database.customStatement(
+      "INSERT INTO claim_references (claim_id, reference_id, citation_detail) "
+      "VALUES ('claim-transmission-subject', 'ref-transmission-subject', 'ج ١، ص ١٠٧')",
+    );
+
+    final detail = await repository.load('variant-transmission-claim');
+
+    expect(detail, isNotNull);
+    final claim = detail!.claims.single;
+    expect(claim.id, 'claim-transmission-subject');
+    expect(claim.subjectId, 'association-transmission-claim');
+    expect(claim.subjectLabel, 'Transmission');
+    expect(claim.textAr, 'طريق الأزرق عن ورش');
+    expect(claim.references, hasLength(1));
+    expect(claim.references.single.id, 'ref-transmission-subject');
+    expect(claim.references.single.titleAr, 'النشر في القراءات العشر');
+    expect(claim.references.single.citationDetail, 'ج ١، ص ١٠٧');
+  });
+
   test('returns null when a Variant is not in the local database', () async {
     expect(await repository.load('missing-variant'), isNull);
   });
