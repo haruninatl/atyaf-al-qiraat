@@ -852,6 +852,10 @@ Future<void> _copyReferenceDetails(
       'Source locator: ${reference.sourceLocator!.trim()}',
     if (reference.citationDetail?.trim().isNotEmpty == true)
       'Citation: ${reference.citationDetail!.trim()}',
+    if (reference.quotationAr?.trim().isNotEmpty == true)
+      'Original quotation: ${reference.quotationAr!.trim()}',
+    if (reference.quotationEn?.trim().isNotEmpty == true)
+      'Translation / note: ${reference.quotationEn!.trim()}',
   ];
 
   await Clipboard.setData(ClipboardData(text: details.join('\n')));
