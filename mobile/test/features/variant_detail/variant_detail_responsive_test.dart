@@ -1123,6 +1123,8 @@ void main() {
                 page: null,
                 sourceLocator: '   ',
                 citationDetail: 'Chapter 1',
+                quotationAr: '   ',
+                quotationEn: ' ',
               ),
             ],
           ),
@@ -1182,6 +1184,8 @@ void main() {
       expect(copiedText, isNot(contains('Edition:')));
       expect(copiedText, isNot(contains('Publisher:')));
       expect(copiedText, isNot(contains('Source locator:')));
+      expect(copiedText, isNot(contains('Original quotation:')));
+      expect(copiedText, isNot(contains('Translation / note:')));
       expect(find.text('Reference details copied'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
