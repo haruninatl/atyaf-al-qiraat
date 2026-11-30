@@ -113,13 +113,14 @@ Future<void> _pumpDetail(
   required double width,
   required double height,
   required double textScale,
+  VariantDetail? detail,
 }) async {
   tester.view.devicePixelRatio = 1;
   tester.view.physicalSize = Size(width, height);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        variantDetailProvider(_variantId).overrideWith((ref) async => _detail),
+        variantDetailProvider(_variantId).overrideWith((ref) async => detail ?? _detail),
       ],
       child: MaterialApp(
         builder: (context, child) => MediaQuery(
@@ -1075,5 +1076,98 @@ void main() {
       expect(find.text('Reading forms'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
+    testWidgets('copies English author fallback and omits blank reference metadata',
+        (tester) async {
+      const fallbackDetail = VariantDetail(
+        id: _variantId,
+        variantCode: 'al-fatihah-1-4',
+        surahNumber: 1,
+        ayahNumber: 4,
+        ayahTextAr: 'مَالِكِ يَوْمِ الدِّينِ',
+        readings: [],
+        insights: [],
+        rules: [],
+        claims: [
+          ScholarlyClaimDetail(
+            id: 'fallback-claim',
+            claimType: 'reading_attribution',
+            subjectId: 'fallback-reading',
+            subjectLabel: 'Reading form',
+            verificationStatus: 'unreviewed',
+            references: [
+              ScholarlyReferenceDetail(
+                id: 'fallback-reference',
+                titleEn: 'English reference title',
+                authorEn: 'English author',
+                edition: '   ',
+                publisher: '',
+                publicationYear: null,
+                volume: ' ',
+                page: null,
+                sourceLocator: '   ',
+                citationDetail: 'Chapter 1',
+              ),
+            ],
+          ),
+        ],
+      );
+
+      String? copiedText;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copiedText = (call.arguments as Map)['text'] as String;
+        }
+        return null;
+      });
+      addTearDown(() {
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(SystemChannels.platform, null);
+      });
+
+      await _pumpDetail(
+        tester,
+        width: 800,
+        height: 1000,
+        textScale: 1.0,
+        detail: fallbackDetail,
+      );
+
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text('References and scholarly evidence'),
+        250,
+        scrollable: scrollable,
+      );
+      final referenceTitle = find.text('English reference title');
+      await tester.scrollUntilVisible(
+        referenceTitle,
+        250,
+        scrollable: scrollable,
+      );
+      final referenceTile = find.ancestor(
+        of: referenceTitle,
+        matching: find.byType(ExpansionTile),
+      ).first;
+      final copyButton = find.descendant(
+        of: referenceTile,
+        matching: find.byTooltip('Copy reference details'),
+      );
+      await tester.tap(copyButton);
+      await tester.pumpAndSettle();
+
+      expect(
+        copiedText,
+        'English reference title\\n'
+        'Author: English author\\n'
+        'Citation: Chapter 1',
+      );
+      expect(copiedText, isNot(contains('Edition:')));
+      expect(copiedText, isNot(contains('Publisher:')));
+      expect(copiedText, isNot(contains('Source locator:')));
+      expect(find.text('Reference details copied'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
   });
 }
