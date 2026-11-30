@@ -299,9 +299,17 @@ void main() {
         textScale: 1.0,
       );
 
-      final englishDescription =
-          tester.widget<Text>(find.text('A representative Variant detail fixture.'));
-      expect(englishDescription.textDirection, TextDirection.ltr);
+      final englishDescription = find.text(
+        'A representative Variant detail fixture.',
+      );
+      final englishDescriptionDirectionality = find.ancestor(
+        of: englishDescription,
+        matching: find.byType(Directionality),
+      ).first;
+      expect(
+        tester.widget<Directionality>(englishDescriptionDirectionality).textDirection,
+        TextDirection.ltr,
+      );
 
       final arabicDetail = VariantDetail(
         id: _detail.id,
@@ -328,10 +336,17 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final arabicDescription = tester.widget<Text>(
-        find.text('وَصْفٌ عَرَبِيٌّ لِلِاخْتِلَافِ الْقِرَائِيِّ.'),
+      final arabicDescription = find.text(
+        'وَصْفٌ عَرَبِيٌّ لِلِاخْتِلَافِ الْقِرَائِيِّ.',
       );
-      expect(arabicDescription.textDirection, TextDirection.rtl);
+      final arabicDescriptionDirectionality = find.ancestor(
+        of: arabicDescription,
+        matching: find.byType(Directionality),
+      ).first;
+      expect(
+        tester.widget<Directionality>(arabicDescriptionDirectionality).textDirection,
+        TextDirection.rtl,
+      );
       expect(tester.takeException(), isNull);
     });
 
