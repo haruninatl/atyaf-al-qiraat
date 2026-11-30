@@ -1158,8 +1158,8 @@ void main() {
 
       expect(
         copiedText,
-        'English reference title\\n'
-        'Author: English author\\n'
+        'English reference title\n'
+        'Author: English author\n'
         'Citation: Chapter 1',
       );
       expect(copiedText, isNot(contains('Edition:')));
