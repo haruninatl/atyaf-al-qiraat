@@ -309,9 +309,10 @@ int _exactSearchMatchRank(
   final exactMetadata = item.searchableMetadata.any(
     (value) => normalizeArabicForSearch(value) == normalizedQuery,
   );
-  return exactVariantCode || exactLocation || exactReadingForm || exactMetadata
-      ? 0
-      : 1;
+  if (exactVariantCode) return 0;
+  if (exactLocation || exactReadingForm) return 1;
+  if (exactMetadata) return 2;
+  return 3;
 }
 
 enum _VariantSortOrder { quranicLocation, variantCode }
