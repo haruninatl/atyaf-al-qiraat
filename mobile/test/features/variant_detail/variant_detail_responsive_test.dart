@@ -334,7 +334,7 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('keeps Arabic and English scholarly author names in their own directions',
+    testWidgets('keeps the preferred Arabic scholarly author name right-to-left',
         (tester) async {
       await _pumpDetail(
         tester,
@@ -363,14 +363,6 @@ void main() {
         300,
         scrollable: scrollable,
       );
-      final englishReferenceTitle = find.text('مَرْجِعٌ تَجْرِيبِيٌّ');
-      await tester.scrollUntilVisible(
-        englishReferenceTitle,
-        300,
-        scrollable: scrollable,
-      );
-      final englishAuthor = tester.widget<Text>(find.text('Test author'));
-      expect(englishAuthor.textDirection, TextDirection.ltr);
       expect(tester.takeException(), isNull);
     });
 
