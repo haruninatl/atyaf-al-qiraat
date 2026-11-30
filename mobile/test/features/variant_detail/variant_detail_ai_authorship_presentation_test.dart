@@ -53,10 +53,10 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('AI-generated explanation'), findsOneWidget);
-      expect(find.text('Unreviewed'), findsOneWidget);
-      expect(find.text('Provisional'), findsOneWidget);
-      expect(find.text('AI generated'), findsOneWidget);
-      expect(find.text('ai_generated'), findsNothing);
+      expect(find.bySemanticsLabel('Unreviewed'), findsOneWidget);
+      expect(find.bySemanticsLabel('Provisional'), findsOneWidget);
+      expect(find.bySemanticsLabel('AI Generated'), findsOneWidget);
+      expect(find.bySemanticsLabel('ai_generated'), findsNothing);
       expect(find.text('A provisional tafsir discussion.'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
