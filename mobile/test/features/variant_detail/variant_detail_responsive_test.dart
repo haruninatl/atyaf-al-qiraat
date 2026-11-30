@@ -1070,7 +1070,9 @@ void main() {
         'Volume: 2\n'
         'Page: ١٢\n'
         'Source locator: Printed source locator\n'
-        'Citation: Chapter 3, section 2',
+        'Citation: Chapter 3, section 2\n'
+        'Original quotation: اقْتِبَاسٌ عَرَبِيٌّ.\n'
+        'Translation / note: An English translation of the quotation.',
       );
       expect(copiedText, isNot(contains('Test author')));
       expect(find.text('Reference details copied'), findsOneWidget);
