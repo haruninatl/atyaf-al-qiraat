@@ -90,6 +90,7 @@ final _detail = VariantDetail(
           id: 'reference-1',
           titleAr: 'مَرْجِعٌ تَجْرِيبِيٌّ',
           titleEn: 'Test reference',
+          authorAr: 'مُؤَلِّفٌ تَجْرِيبِيٌّ',
           authorEn: 'Test author',
           edition: 'Second edition',
           publisher: 'Test scholarly publisher',
@@ -1042,19 +1043,30 @@ void main() {
         scrollable: scrollable,
       );
       await tester.pumpAndSettle();
+
+      final copyButtonSize = tester.getSize(copyButton);
+      expect(copyButtonSize.width, greaterThanOrEqualTo(48));
+      expect(copyButtonSize.height, greaterThanOrEqualTo(48));
+      expect(find.text('Page: ١٢'), findsNothing);
+
       await tester.tap(copyButton);
       await tester.pumpAndSettle();
 
-      expect(copiedText, contains('مَرْجِعٌ تَجْرِيبِيٌّ'));
-      expect(copiedText, contains('Author: Test author'));
-      expect(copiedText, contains('Edition: Second edition'));
-      expect(copiedText, contains('Publisher: Test scholarly publisher'));
-      expect(copiedText, contains('Year: 2001'));
-      expect(copiedText, contains('Volume: 2'));
-      expect(copiedText, contains('Page: ١٢'));
-      expect(copiedText, contains('Source locator: Printed source locator'));
-      expect(copiedText, contains('Citation: Chapter 3, section 2'));
+      expect(
+        copiedText,
+        'مَرْجِعٌ تَجْرِيبِيٌّ\n'
+        'Author: مُؤَلِّفٌ تَجْرِيبِيٌّ\n'
+        'Edition: Second edition\n'
+        'Publisher: Test scholarly publisher\n'
+        'Year: 2001\n'
+        'Volume: 2\n'
+        'Page: ١٢\n'
+        'Source locator: Printed source locator\n'
+        'Citation: Chapter 3, section 2',
+      );
+      expect(copiedText, isNot(contains('Test author')));
       expect(find.text('Reference details copied'), findsOneWidget);
+      expect(find.text('Page: ١٢'), findsNothing);
       expect(tester.takeException(), isNull);
     });
 
