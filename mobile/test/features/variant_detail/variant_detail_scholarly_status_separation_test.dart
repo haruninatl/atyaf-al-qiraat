@@ -64,9 +64,9 @@ void main() {
       await tester.scrollUntilVisible(find.text('Meaning Insights'), 400);
       await tester.pumpAndSettle();
 
-      expect(find.text('Provisional'), findsOneWidget);
-      expect(find.text('Tafsir discussion'), findsNWidgets(2));
-      expect(find.text('Verification: Verified'), findsOneWidget);
+      expect(find.bySemanticsLabel('Provisional'), findsOneWidget);
+      expect(find.bySemanticsLabel('Tafsir Discussion'), findsNWidgets(2));
+      expect(find.bySemanticsLabel('Verification: Verified'), findsOneWidget);
       expect(find.text('verified'), findsNothing);
       expect(tester.takeException(), isNull);
     },
