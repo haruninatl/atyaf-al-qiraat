@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:atyafalqiraat/features/variant_detail/data/variant_detail_repository.dart';
@@ -988,6 +989,52 @@ void main() {
         scrollable: scrollable,
       );
       expect(find.text('An English translation of the quotation.'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('copies the recorded bibliographic details of a reference',
+        (tester) async {
+      String? copiedText;
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (call) async {
+          if (call.method == 'Clipboard.setData') {
+            copiedText = (call.arguments as Map)['text'] as String?;
+          }
+          return null;
+        },
+      );
+      addTearDown(() {
+        tester.binding.defaultBinaryMessenger
+            .setMockMethodCallHandler(SystemChannels.platform, null);
+      });
+
+      await _pumpDetail(
+        tester,
+        width: 800,
+        height: 1000,
+        textScale: 1.0,
+      );
+
+      final referenceTitle = find.text('مَرْجِعٌ تَجْرِيبِيٌّ');
+      await tester.scrollUntilVisible(
+        referenceTitle,
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.tap(find.byTooltip('Copy reference details'));
+      await tester.pumpAndSettle();
+
+      expect(copiedText, contains('مَرْجِعٌ تَجْرِيبِيٌّ'));
+      expect(copiedText, contains('Author: Test author'));
+      expect(copiedText, contains('Edition: Second edition'));
+      expect(copiedText, contains('Publisher: Test scholarly publisher'));
+      expect(copiedText, contains('Year: 2001'));
+      expect(copiedText, contains('Volume: 2'));
+      expect(copiedText, contains('Page: ١٢'));
+      expect(copiedText, contains('Source locator: Printed source locator'));
+      expect(copiedText, contains('Citation: Chapter 3, section 2'));
+      expect(find.text('Reference details copied'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
