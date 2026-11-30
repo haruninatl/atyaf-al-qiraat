@@ -905,7 +905,7 @@ class _ReferenceMetadata extends StatelessWidget {
           const SizedBox(height: 5),
           Directionality(
             textDirection: TextDirection.rtl,
-            child: Text(
+            child: SelectableText(
               reference.quotationAr!,
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                     height: 1.8,
@@ -917,7 +917,7 @@ class _ReferenceMetadata extends StatelessWidget {
         if (reference.quotationEn?.trim().isNotEmpty == true) ...[
           const SizedBox(height: 8),
           const Text('Translation / note'),
-          Text(
+          SelectableText(
             reference.quotationEn!,
             textDirection: TextDirection.ltr,
           ),
