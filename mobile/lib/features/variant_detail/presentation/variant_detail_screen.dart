@@ -842,7 +842,7 @@ Future<void> _copyReferenceDetails(
       'Citation: ${reference.citationDetail!.trim()}',
   ];
 
-  await Clipboard.setData(ClipboardData(text: details.join('\\n')));
+  await Clipboard.setData(ClipboardData(text: details.join('\n')));
   if (!context.mounted) return;
   ScaffoldMessenger.of(context).showSnackBar(
     const SnackBar(content: Text('Reference details copied')),
