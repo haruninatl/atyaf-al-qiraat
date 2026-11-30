@@ -684,7 +684,7 @@ void main() {
     expect(find.textContaining('طَرِيقُ الْأَزْرَقِ'), findsOneWidget);
 
     await scrollToDetailSection(tester, 'Meaning Insights');
-    expect(find.text('tafsir_implication'), findsOneWidget);
+    expect(find.text('Tafsir Implication'), findsOneWidget);
     expect(
       find.textContaining('يشرح الطبري الفرق بين الْمُلْكِ والْمِلْكِ'),
       findsOneWidget,
@@ -699,8 +699,8 @@ void main() {
       find.text('جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ'),
       findsOneWidget,
     );
-    expect(find.textContaining('transmission_route'), findsAtLeastNWidgets(1));
-    expect(find.textContaining('tafsir_discussion'), findsOneWidget);
+    expect(find.textContaining('Transmission Route'), findsAtLeastNWidgets(1));
+    expect(find.textContaining('Tafsir Discussion'), findsOneWidget);
   });
 
   testWidgets('clearing the query restores the full result set', (tester) async {
