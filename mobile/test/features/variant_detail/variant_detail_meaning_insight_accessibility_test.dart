@@ -38,7 +38,7 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        for (final label in ['tafsir_implication', 'unreviewed']) {
+        for (final label in ['Tafsir Implication', 'Unreviewed']) {
           final semanticsFinder = find.byWidgetPredicate(
             (widget) =>
                 widget is Semantics && widget.properties.label == label,
