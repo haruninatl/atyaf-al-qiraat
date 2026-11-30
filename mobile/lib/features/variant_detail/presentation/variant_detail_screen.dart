@@ -457,9 +457,9 @@ class _MeaningInsightsSection extends StatelessWidget {
                             spacing: 8,
                             runSpacing: 6,
                             children: [
-                              _MetadataPill(label: entry.$2.type),
+                              _MetadataPill(label: _formatClassificationLabel(entry.$2.type)),
                               _MetadataPill(
-                                  label: entry.$2.interpretationStatus),
+                                  label: _formatClassificationLabel(entry.$2.interpretationStatus)),
                               if (entry.$2.isAiGenerated)
                                 const _MetadataPill(
                                     label: 'AI-generated explanation'),
@@ -687,9 +687,9 @@ class _ClaimEvidenceTile extends StatelessWidget {
               runSpacing: 6,
               children: [
                 _MetadataPill(label: claim.subjectLabel),
-                _MetadataPill(label: claim.claimType),
+                _MetadataPill(label: _formatClassificationLabel(claim.claimType)),
                 _MetadataPill(
-                    label: 'Verification: ${claim.verificationStatus}'),
+                    label: 'Verification: ${_formatClassificationLabel(claim.verificationStatus)}'),
               ],
             ),
             if (claim.textAr?.trim().isNotEmpty == true) ...[
@@ -931,6 +931,20 @@ class _SectionEmpty extends StatelessWidget {
               ),
         ),
       );
+}
+
+String _formatClassificationLabel(String value) {
+  final normalized = value.trim().replaceAll('_', ' ');
+  if (normalized.isEmpty) return value;
+
+  return normalized
+      .split(RegExp(r'\\s+'))
+      .map((word) {
+        if (word.toLowerCase() == 'ai') return 'AI';
+        if (word.isEmpty) return word;
+        return '${word[0].toUpperCase()}${word.substring(1)}';
+      })
+      .join(' ');
 }
 
 class _MetadataPill extends StatelessWidget {
