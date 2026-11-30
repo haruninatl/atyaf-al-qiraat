@@ -433,7 +433,9 @@ void main() {
 
       expect(
         tester
-            .widget<Text>(find.text('An English translation of the quotation.'))
+            .widget<SelectableText>(
+              find.text('An English translation of the quotation.'),
+            )
             .textDirection,
         TextDirection.ltr,
       );
@@ -1004,31 +1006,30 @@ void main() {
     testWidgets('allows selecting original Arabic quotations and their translation', (tester) async {
       await _pumpDetail(
         tester,
-        width: 800,
-        height: 1000,
+        width: 360,
+        height: 800,
         textScale: 1.0,
       );
 
       final scrollable = find.byType(Scrollable).first;
       await tester.scrollUntilVisible(
         find.text('References and scholarly evidence'),
-        250,
+        300,
         scrollable: scrollable,
       );
       final referenceTitle = find.text('مَرْجَعٌ تَجْرِيبِيٌّ');
       await tester.scrollUntilVisible(
         referenceTitle,
-        250,
+        300,
         scrollable: scrollable,
       );
-      final referenceHeader = find.ancestor(
-        of: referenceTitle,
-        matching: find.byType(ListTile),
-      ).first;
-      await tester.ensureVisible(referenceHeader);
+      await tester.tap(referenceTitle);
       await tester.pumpAndSettle();
-      await tester.tap(referenceHeader);
-      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text('An English translation of the quotation.'),
+        160,
+        scrollable: scrollable,
+      );
 
       expect(
         find.byWidgetPredicate(
