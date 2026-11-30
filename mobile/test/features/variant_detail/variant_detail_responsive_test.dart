@@ -1016,11 +1016,17 @@ void main() {
         textScale: 1.0,
       );
 
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text('References and scholarly evidence'),
+        250,
+        scrollable: scrollable,
+      );
       final referenceTitle = find.text('مَرْجِعٌ تَجْرِيبِيٌّ');
       await tester.scrollUntilVisible(
         referenceTitle,
         250,
-        scrollable: find.byType(Scrollable).first,
+        scrollable: scrollable,
       );
       final referenceTile = find.ancestor(
         of: referenceTitle,
@@ -1030,7 +1036,12 @@ void main() {
         of: referenceTile,
         matching: find.byTooltip('Copy reference details'),
       );
-      await tester.ensureVisible(copyButton);
+      await tester.scrollUntilVisible(
+        copyButton,
+        200,
+        scrollable: scrollable,
+      );
+      await tester.pumpAndSettle();
       await tester.tap(copyButton);
       await tester.pumpAndSettle();
 
