@@ -938,7 +938,7 @@ String _formatClassificationLabel(String value) {
   if (normalized.isEmpty) return value;
 
   return normalized
-      .split(RegExp(r'\\s+'))
+      .split(RegExp(r'\s+'))
       .map((word) {
         if (word.toLowerCase() == 'ai') return 'AI';
         if (word.isEmpty) return word;
