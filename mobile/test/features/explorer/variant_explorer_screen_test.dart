@@ -1496,4 +1496,55 @@ void main() {
   });
 
 
+
+  testWidgets('ranks exact transmission and scholarly source matches first',
+      (tester) async {
+    await pumpExplorer(
+      tester,
+      items: const [
+        VariantExplorerItem(
+          id: 'partial-metadata-match',
+          variantCode: 'A-PARTIAL-METADATA',
+          surahNumber: 1,
+          ayahNumber: 4,
+          readingForms: ['مَالِكِ'],
+          hasMeaningInsights: false,
+          searchableMetadata: [
+            'Nafi and Warsh transmission discussion',
+            'Commentary discussing Al-Nashr fi al-Qiraat al-Ashr',
+          ],
+        ),
+        VariantExplorerItem(
+          id: 'exact-metadata-match',
+          variantCode: 'Z-EXACT-METADATA',
+          surahNumber: 1,
+          ayahNumber: 4,
+          readingForms: ['مَلِكِ'],
+          hasMeaningInsights: false,
+          searchableMetadata: [
+            'Nafi',
+            'Al-Nashr fi al-Qiraat al-Ashr',
+          ],
+        ),
+      ],
+    );
+
+    final search = find.byType(TextField);
+    for (final query in ['Nafi', 'Al-Nashr fi al-Qiraat al-Ashr']) {
+      await tester.enterText(search, query);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Z-EXACT-METADATA'), findsOneWidget,
+          reason: 'query: $query');
+      expect(find.text('A-PARTIAL-METADATA'), findsOneWidget,
+          reason: 'query: $query');
+      expect(
+        tester.getTopLeft(find.text('Z-EXACT-METADATA')).dy,
+        lessThan(tester.getTopLeft(find.text('A-PARTIAL-METADATA')).dy),
+        reason: 'An exact transmission or source match should rank first.',
+      );
+    }
+  });
+
+
 }
