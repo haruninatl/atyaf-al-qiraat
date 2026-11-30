@@ -1001,6 +1001,54 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('allows selecting original Arabic quotations and their translation', (tester) async {
+      await _pumpDetail(
+        tester,
+        width: 800,
+        height: 1000,
+        textScale: 1.0,
+      );
+
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text('References and scholarly evidence'),
+        250,
+        scrollable: scrollable,
+      );
+      final referenceTitle = find.text('مَرْجَعٌ تَجْرِيبِيٌّ');
+      await tester.scrollUntilVisible(
+        referenceTitle,
+        250,
+        scrollable: scrollable,
+      );
+      final referenceHeader = find.ancestor(
+        of: referenceTitle,
+        matching: find.byType(ListTile),
+      ).first;
+      await tester.ensureVisible(referenceHeader);
+      await tester.pumpAndSettle();
+      await tester.tap(referenceHeader);
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is SelectableText &&
+              widget.data == 'اقْتِبَاسٌ عَرَبِيٌّ.',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is SelectableText &&
+              widget.data == 'An English translation of the quotation.',
+        ),
+        findsOneWidget,
+      );
+      expect(tester.takeException(), isNull);
+    });
+
     testWidgets('copies the recorded bibliographic details of a reference',
         (tester) async {
       String? copiedText;
