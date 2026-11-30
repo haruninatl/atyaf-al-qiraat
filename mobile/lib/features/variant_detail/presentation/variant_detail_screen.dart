@@ -787,6 +787,10 @@ class _ReferenceTileState extends State<_ReferenceTile> {
               ),
               IconButton(
                 tooltip: 'Copy reference details',
+                constraints: const BoxConstraints(
+                  minWidth: 48,
+                  minHeight: 48,
+                ),
                 onPressed: () => _copyReferenceDetails(context, reference),
                 icon: const Icon(Icons.copy_rounded),
               ),
