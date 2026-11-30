@@ -42,10 +42,6 @@ class _DetailContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final description = detail.descriptionEn?.trim().isNotEmpty == true
-        ? detail.descriptionEn
-        : detail.descriptionAr;
-
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 820),
@@ -56,7 +52,7 @@ class _DetailContent extends StatelessWidget {
               _DevelopmentNotice(),
               const SizedBox(height: 16),
             ],
-            _IdentitySection(detail: detail, description: description),
+            _IdentitySection(detail: detail),
             const SizedBox(height: 18),
             _ReadingFormsSection(readings: detail.readings),
             const SizedBox(height: 18),
@@ -117,10 +113,9 @@ class _DevelopmentNotice extends StatelessWidget {
 }
 
 class _IdentitySection extends StatelessWidget {
-  const _IdentitySection({required this.detail, required this.description});
+  const _IdentitySection({required this.detail});
 
   final VariantDetail detail;
-  final String? description;
 
   @override
   Widget build(BuildContext context) => _DetailSection(
@@ -170,17 +165,30 @@ class _IdentitySection extends StatelessWidget {
               const _SectionEmpty(
                 message: 'Ayah text is not available in the current dataset.',
               ),
-            if (description?.trim().isNotEmpty == true) ...[
+            if (detail.descriptionAr?.trim().isNotEmpty == true) ...[
               const SizedBox(height: 14),
-              Text(
-                description!,
-                textDirection: detail.descriptionEn?.trim().isNotEmpty == true
-                    ? TextDirection.ltr
-                    : TextDirection.rtl,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AtyafColors.textSecondary,
-                      height: 1.6,
-                    ),
+              Directionality(
+                textDirection: TextDirection.rtl,
+                child: Text(
+                  detail.descriptionAr!,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: AtyafColors.textPrimary,
+                        height: 1.8,
+                      ),
+                ),
+              ),
+            ],
+            if (detail.descriptionEn?.trim().isNotEmpty == true) ...[
+              const SizedBox(height: 8),
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: Text(
+                  detail.descriptionEn!,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        color: AtyafColors.textSecondary,
+                        height: 1.6,
+                      ),
+                ),
               ),
             ],
             const SizedBox(height: 14),
