@@ -1022,7 +1022,16 @@ void main() {
         250,
         scrollable: find.byType(Scrollable).first,
       );
-      await tester.tap(find.byTooltip('Copy reference details').last);
+      final referenceTile = find.ancestor(
+        of: referenceTitle,
+        matching: find.byType(ExpansionTile),
+      ).first;
+      final copyButton = find.descendant(
+        of: referenceTile,
+        matching: find.byTooltip('Copy reference details'),
+      );
+      await tester.ensureVisible(copyButton);
+      await tester.tap(copyButton);
       await tester.pumpAndSettle();
 
       expect(copiedText, contains('مَرْجِعٌ تَجْرِيبِيٌّ'));
