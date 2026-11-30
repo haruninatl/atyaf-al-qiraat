@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/services.dart';
 
 import '../../../core/theme/app_colors.dart';
 import '../../../data/quran/surah_names.dart';
@@ -771,14 +772,25 @@ class _ReferenceTileState extends State<_ReferenceTile> {
           onExpansionChanged: (expanded) {
             setState(() => _isExpanded = expanded);
           },
-          title: Text(
-            title,
-            textDirection: reference.titleAr?.trim().isNotEmpty == true
-                ? TextDirection.rtl
-                : TextDirection.ltr,
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  fontWeight: FontWeight.w600,
+          title: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  title,
+                  textDirection: reference.titleAr?.trim().isNotEmpty == true
+                      ? TextDirection.rtl
+                      : TextDirection.ltr,
+                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
                 ),
+              ),
+              IconButton(
+                tooltip: 'Copy reference details',
+                onPressed: () => _copyReferenceDetails(context, reference),
+                icon: const Icon(Icons.copy_rounded),
+              ),
+            ],
           ),
           subtitle: author == null
               ? null
@@ -795,6 +807,46 @@ class _ReferenceTileState extends State<_ReferenceTile> {
       ),
     );
   }
+}
+
+Future<void> _copyReferenceDetails(
+  BuildContext context,
+  ScholarlyReferenceDetail reference,
+) async {
+  final title = reference.titleAr?.trim().isNotEmpty == true
+      ? reference.titleAr!.trim()
+      : reference.titleEn?.trim().isNotEmpty == true
+          ? reference.titleEn!.trim()
+          : 'Untitled reference';
+  final author = reference.authorAr?.trim().isNotEmpty == true
+      ? reference.authorAr!.trim()
+      : reference.authorEn?.trim().isNotEmpty == true
+          ? reference.authorEn!.trim()
+          : null;
+  final details = <String>[
+    title,
+    if (author != null) 'Author: $author',
+    if (reference.edition?.trim().isNotEmpty == true)
+      'Edition: ${reference.edition!.trim()}',
+    if (reference.publisher?.trim().isNotEmpty == true)
+      'Publisher: ${reference.publisher!.trim()}',
+    if (reference.publicationYear?.trim().isNotEmpty == true)
+      'Year: ${reference.publicationYear!.trim()}',
+    if (reference.volume?.trim().isNotEmpty == true)
+      'Volume: ${reference.volume!.trim()}',
+    if (reference.page?.trim().isNotEmpty == true)
+      'Page: ${reference.page!.trim()}',
+    if (reference.sourceLocator?.trim().isNotEmpty == true)
+      'Source locator: ${reference.sourceLocator!.trim()}',
+    if (reference.citationDetail?.trim().isNotEmpty == true)
+      'Citation: ${reference.citationDetail!.trim()}',
+  ];
+
+  await Clipboard.setData(ClipboardData(text: details.join('\\n')));
+  if (!context.mounted) return;
+  ScaffoldMessenger.of(context).showSnackBar(
+    const SnackBar(content: Text('Reference details copied')),
+  );
 }
 
 class _ReferenceMetadata extends StatelessWidget {
