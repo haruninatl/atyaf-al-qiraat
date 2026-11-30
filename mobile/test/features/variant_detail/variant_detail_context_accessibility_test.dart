@@ -16,6 +16,7 @@ void main() {
       surahNumber: 1,
       ayahNumber: 4,
       ayahTextAr: 'مَالِكِ يَوْمِ الدِّينِ',
+      descriptionAr: 'اخْتِلَافٌ قِرَائِيٌّ مُوَثَّقٌ.',
       descriptionEn: 'A documented reading difference.',
       readings: const [],
       insights: const [],
@@ -50,6 +51,7 @@ void main() {
       for (final value in [
         'سورة الفاتحة',
         'مَالِكِ يَوْمِ الدِّينِ',
+        'اخْتِلَافٌ قِرَائِيٌّ مُوَثَّقٌ.',
         'A documented reading difference.',
         'CONTEXT-001',
       ]) {
@@ -59,6 +61,19 @@ void main() {
           reason: '$value should remain within the Variant context group',
         );
       }
+
+      final arabicDescription = find.descendant(
+        of: group,
+        matching: find.text('اخْتِلَافٌ قِرَائِيٌّ مُوَثَّقٌ.'),
+      );
+      final arabicDescriptionDirectionality = find.ancestor(
+        of: arabicDescription,
+        matching: find.byType(Directionality),
+      ).first;
+      expect(
+        tester.widget<Directionality>(arabicDescriptionDirectionality).textDirection,
+        TextDirection.rtl,
+      );
 
       final englishDescription = find.descendant(
         of: group,
