@@ -167,7 +167,7 @@ class _VariantExplorerScreenState
             children: [
               Semantics(
                 container: true,
-                hint: 'Search locations, reading forms, or descriptions',
+                hint: 'Search locations, reading forms, transmission names, or sources',
                 child: TextField(
                 controller: _searchController,
                 autofocus: widget.searchMode,
@@ -178,7 +178,7 @@ class _VariantExplorerScreenState
                 onChanged: (value) => setState(() => _query = value),
                 decoration: InputDecoration(
                   labelText: 'Search Variants',
-                  hintText: 'Search locations, reading forms, or descriptions',
+                  hintText: 'Search locations, reading forms, transmission names, or sources',
                   prefixIcon: const Icon(Icons.search_rounded),
                   suffixIcon: _query.isEmpty
                       ? null
@@ -306,7 +306,12 @@ int _exactSearchMatchRank(
   final exactReadingForm = item.readingForms.any(
     (form) => normalizeArabicForSearch(form) == normalizedQuery,
   );
-  return exactVariantCode || exactLocation || exactReadingForm ? 0 : 1;
+  final exactMetadata = item.searchableMetadata.any(
+    (value) => normalizeArabicForSearch(value) == normalizedQuery,
+  );
+  return exactVariantCode || exactLocation || exactReadingForm || exactMetadata
+      ? 0
+      : 1;
 }
 
 enum _VariantSortOrder { quranicLocation, variantCode }
