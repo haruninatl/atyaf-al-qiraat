@@ -40,6 +40,12 @@ void main() {
       );
     });
 
+    test('does not infer AI authorship from negated or descriptive text', () {
+      expect(_insight(type: 'not_ai_generated').isAiGenerated, isFalse);
+      expect(_insight(status: 'non-ai-generated').isAiGenerated, isFalse);
+      expect(_insight(type: ' AI_GENERATED ').isAiGenerated, isTrue);
+    });
+
     test('matches explicit markers without case sensitivity', () {
       expect(_insight(type: 'AI_GENERATED').isAiGenerated, isTrue);
       expect(_insight(status: 'AI-GENERATED').isAiGenerated, isTrue);
