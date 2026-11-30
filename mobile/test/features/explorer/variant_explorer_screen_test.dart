@@ -374,7 +374,7 @@ void main() {
     expect(field.decoration?.labelText, 'Search Variants');
     expect(
       field.decoration?.hintText,
-      'Search locations, reading forms, or descriptions',
+      'Search locations, reading forms, transmission names, or sources',
     );
   });
 
