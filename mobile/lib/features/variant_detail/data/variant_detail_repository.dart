@@ -352,9 +352,9 @@ class MeaningInsightDetail {
   final List<ScholarlyClaimDetail> claims;
 
   bool get isAiGenerated {
-    final normalized = '${type.toLowerCase()} ${interpretationStatus.toLowerCase()}';
-    return normalized.contains('ai_generated') ||
-        normalized.contains('ai-generated');
+    const explicitMarkers = {'ai_generated', 'ai-generated'};
+    return explicitMarkers.contains(type.trim().toLowerCase()) ||
+        explicitMarkers.contains(interpretationStatus.trim().toLowerCase());
   }
 }
 
