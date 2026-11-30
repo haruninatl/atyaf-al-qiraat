@@ -1022,7 +1022,7 @@ void main() {
         250,
         scrollable: find.byType(Scrollable).first,
       );
-      await tester.tap(find.byTooltip('Copy reference details'));
+      await tester.tap(find.byTooltip('Copy reference details').last);
       await tester.pumpAndSettle();
 
       expect(copiedText, contains('مَرْجِعٌ تَجْرِيبِيٌّ'));
