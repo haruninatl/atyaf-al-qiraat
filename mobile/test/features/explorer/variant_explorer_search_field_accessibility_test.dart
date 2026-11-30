@@ -38,14 +38,14 @@ void main() {
         (widget) =>
             widget is Semantics &&
             widget.properties.hint ==
-                'Search locations, reading forms, or descriptions',
+                'Search locations, reading forms, transmission names, or sources',
       );
 
       expect(data.label, contains('Search Variants'));
       expect(guidance, findsOneWidget);
       expect(
         tester.getSemantics(guidance).getSemanticsData().hint,
-        'Search locations, reading forms, or descriptions',
+        'Search locations, reading forms, transmission names, or sources',
       );
       expect(tester.takeException(), isNull);
     } finally {
