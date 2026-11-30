@@ -175,20 +175,20 @@ void main() {
       );
 
       expect(
-        find.bySemanticsLabel('linguistic_observation'),
+        find.bySemanticsLabel('Linguistic Observation'),
         findsOneWidget,
       );
       expect(
-        find.bySemanticsLabel('unreviewed'),
+        find.bySemanticsLabel('Unreviewed'),
         findsOneWidget,
       );
       await tester.scrollUntilVisible(
-        find.text('Verification: unreviewed'),
+        find.text('Verification: Unreviewed'),
         300,
         scrollable: find.byType(Scrollable).first,
       );
       expect(
-        find.bySemanticsLabel('Verification: unreviewed'),
+        find.bySemanticsLabel('Verification: Unreviewed'),
         findsOneWidget,
       );
       expect(tester.takeException(), isNull);
