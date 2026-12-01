@@ -1012,12 +1012,11 @@ void main() {
 
       final scrollable = find.byType(Scrollable).first;
       final referenceTitle = find.text('مَرْجَعٌ تَجْرِيبِيٌّ');
-      for (var attempt = 0;
-          attempt < 12 && referenceTitle.evaluate().isEmpty;
-          attempt++) {
-        await tester.drag(scrollable, const Offset(0, -500));
-        await tester.pumpAndSettle();
-      }
+      await tester.scrollUntilVisible(
+        referenceTitle,
+        180,
+        scrollable: scrollable,
+      );
       expect(referenceTitle, findsOneWidget);
       final referenceHeader = find.ancestor(
         of: referenceTitle,
