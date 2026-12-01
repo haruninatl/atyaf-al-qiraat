@@ -1011,18 +1011,20 @@ void main() {
       );
 
       final scrollable = find.byType(Scrollable).first;
-      await tester.scrollUntilVisible(
-        find.text('References and scholarly evidence'),
-        300,
-        scrollable: scrollable,
-      );
       final referenceTitle = find.text('مَرْجَعٌ تَجْرِيبِيٌّ');
-      await tester.scrollUntilVisible(
-        referenceTitle,
-        300,
-        scrollable: scrollable,
-      );
-      await tester.tap(referenceTitle);
+      for (var attempt = 0;
+          attempt < 12 && referenceTitle.evaluate().isEmpty;
+          attempt++) {
+        await tester.drag(scrollable, const Offset(0, -500));
+        await tester.pumpAndSettle();
+      }
+      expect(referenceTitle, findsOneWidget);
+      final referenceHeader = find.ancestor(
+        of: referenceTitle,
+        matching: find.byType(ListTile),
+      ).first;
+      await tester.ensureVisible(referenceHeader);
+      await tester.tap(referenceHeader);
       await tester.pumpAndSettle();
       final arabicQuotation = find.byWidgetPredicate(
         (widget) =>
