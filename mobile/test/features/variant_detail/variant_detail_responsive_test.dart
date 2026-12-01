@@ -1030,12 +1030,17 @@ void main() {
         of: referenceTitle,
         matching: find.byType(ListTile),
       ).first;
-      // The title can be built before its ExpansionTile is within the
-      // viewport. Scroll the actual tap target into view before interacting.
-      await tester.scrollUntilVisible(
-        referenceHeader,
-        180,
-        scrollable: scrollable,
+      // scrollUntilVisible can stop once the lazily built ListTile exists,
+      // even when its render box is still below the viewport. Use the same
+      // ensureVisible approach as the passing reference-expansion test above.
+      await tester.ensureVisible(referenceHeader);
+      await tester.pumpAndSettle();
+      final headerRect = tester.getRect(referenceHeader);
+      expect(
+        headerRect.center.dy,
+        inInclusiveRange(0.0, tester.view.physicalSize.height /
+            tester.view.devicePixelRatio),
+        reason: 'The reference expansion target must be inside the viewport.',
       );
       await tester.tap(referenceHeader);
       await tester.pumpAndSettle();
