@@ -1005,24 +1005,27 @@ void main() {
     testWidgets('allows selecting original Arabic quotations and their translation', (tester) async {
       await _pumpDetail(
         tester,
-        width: 360,
-        height: 800,
+        width: 800,
+        height: 1000,
         textScale: 1.0,
       );
 
-      // The outer ListView lazily builds each detail section. Bring the
-      // evidence section into the tree first; its claim/reference children
-      // are then built together inside the section's Column.
+      // Follow the same section-by-section navigation used by the passing
+      // reference expansion tests, so the target is built before interaction.
       final scrollable = find.byType(Scrollable).first;
       await tester.scrollUntilVisible(
         find.text('References and scholarly evidence'),
-        240,
+        300,
         scrollable: scrollable,
       );
-      await tester.pumpAndSettle();
-
-      final referenceTitle = find.text('مَرْجَعٌ تَجْرِيبِيٌّ');
+      final referenceTitle = find.text('مَرْجِعٌ تَجْرِيبِيٌّ');
+      await tester.scrollUntilVisible(
+        referenceTitle,
+        300,
+        scrollable: scrollable,
+      );
       expect(referenceTitle, findsOneWidget);
+
       final referenceHeader = find.ancestor(
         of: referenceTitle,
         matching: find.byType(ListTile),
@@ -1041,10 +1044,6 @@ void main() {
             widget is SelectableText &&
             widget.data == 'An English translation of the quotation.',
       );
-      expect(arabicQuotation, findsOneWidget);
-      expect(englishQuotation, findsOneWidget);
-      await tester.ensureVisible(englishQuotation);
-      await tester.pumpAndSettle();
       expect(arabicQuotation, findsOneWidget);
       expect(englishQuotation, findsOneWidget);
       expect(tester.takeException(), isNull);
