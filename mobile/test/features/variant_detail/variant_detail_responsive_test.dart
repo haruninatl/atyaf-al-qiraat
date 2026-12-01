@@ -1010,14 +1010,18 @@ void main() {
         textScale: 1.0,
       );
 
-      final listView = find.byType(ListView);
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text('References and scholarly evidence'),
+        250,
+        scrollable: scrollable,
+      );
       final referenceTitle = find.text('مَرْجَعٌ تَجْرِيبِيٌّ');
-      for (var attempt = 0;
-          attempt < 12 && referenceTitle.evaluate().isEmpty;
-          attempt++) {
-        await tester.drag(listView, const Offset(0, -500));
-        await tester.pumpAndSettle();
-      }
+      await tester.scrollUntilVisible(
+        referenceTitle,
+        250,
+        scrollable: scrollable,
+      );
       expect(referenceTitle, findsOneWidget);
       final referenceHeader = find.ancestor(
         of: referenceTitle,
