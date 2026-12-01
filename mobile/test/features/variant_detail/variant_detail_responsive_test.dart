@@ -431,14 +431,13 @@ void main() {
       await tester.tap(referenceHeader);
       await tester.pumpAndSettle();
 
-      expect(
-        tester
-            .widget<SelectableText>(
-              find.text('An English translation of the quotation.'),
-            )
-            .textDirection,
-        TextDirection.ltr,
+      final englishQuotation = find.byWidgetPredicate(
+        (widget) =>
+            widget is SelectableText &&
+            widget.data == 'An English translation of the quotation.',
       );
+      expect(tester.widget<SelectableText>(englishQuotation).textDirection,
+          TextDirection.ltr);
       expect(tester.takeException(), isNull);
     });
 
@@ -1025,28 +1024,22 @@ void main() {
       );
       await tester.tap(referenceTitle);
       await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(
-        find.text('An English translation of the quotation.'),
-        160,
-        scrollable: scrollable,
+      final arabicQuotation = find.byWidgetPredicate(
+        (widget) =>
+            widget is SelectableText &&
+            widget.data == 'اقْتِبَاسٌ عَرَبِيٌّ.',
       );
-
-      expect(
-        find.byWidgetPredicate(
-          (widget) =>
-              widget is SelectableText &&
-              widget.data == 'اقْتِبَاسٌ عَرَبِيٌّ.',
-        ),
-        findsOneWidget,
+      final englishQuotation = find.byWidgetPredicate(
+        (widget) =>
+            widget is SelectableText &&
+            widget.data == 'An English translation of the quotation.',
       );
-      expect(
-        find.byWidgetPredicate(
-          (widget) =>
-              widget is SelectableText &&
-              widget.data == 'An English translation of the quotation.',
-        ),
-        findsOneWidget,
-      );
+      expect(arabicQuotation, findsOneWidget);
+      expect(englishQuotation, findsOneWidget);
+      await tester.ensureVisible(englishQuotation);
+      await tester.pumpAndSettle();
+      expect(arabicQuotation, findsOneWidget);
+      expect(englishQuotation, findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
