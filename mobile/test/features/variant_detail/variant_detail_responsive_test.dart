@@ -1011,18 +1011,16 @@ void main() {
       );
 
       final scrollable = find.byType(Scrollable).first;
+      final referenceTitle = find.text('مَرْجَعٌ تَجْرِيبِيٌّ');
+      // Scroll directly to the lazy reference tile. Scrolling only to its
+      // parent section header does not guarantee the nested claim content
+      // has been laid out at this viewport position.
       await tester.scrollUntilVisible(
-        find.text('References and scholarly evidence'),
-        250,
+        referenceTitle,
+        180,
         scrollable: scrollable,
       );
-      final referenceTitle = find.text('مَرْجَعٌ تَجْرِيبِيٌّ');
-      // The evidence section is now built; its reference tile is a child
-      // of the section's Column, so ensureVisible can reveal it without
-      // dragUntilVisible trying to resolve a second scrollable.
       expect(referenceTitle, findsOneWidget);
-      await tester.ensureVisible(referenceTitle);
-      await tester.pumpAndSettle();
       final referenceHeader = find.ancestor(
         of: referenceTitle,
         matching: find.byType(ListTile),
