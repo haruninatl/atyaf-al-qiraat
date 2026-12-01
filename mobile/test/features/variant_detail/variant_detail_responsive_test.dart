@@ -1006,20 +1006,14 @@ void main() {
       await _pumpDetail(
         tester,
         width: 360,
-        height: 800,
+        height: 2400,
         textScale: 1.0,
       );
 
-      final scrollable = find.byType(Scrollable).first;
+      // Give the full evidence section a tall test viewport so the lazy
+      // ListView builds its claim/reference subtree without relying on
+      // dragUntilVisible's scrollable lookup for a deeply nested tile.
       final referenceTitle = find.text('مَرْجَعٌ تَجْرِيبِيٌّ');
-      // Scroll directly to the lazy reference tile. Scrolling only to its
-      // parent section header does not guarantee the nested claim content
-      // has been laid out at this viewport position.
-      await tester.scrollUntilVisible(
-        referenceTitle,
-        180,
-        scrollable: scrollable,
-      );
       expect(referenceTitle, findsOneWidget);
       final referenceHeader = find.ancestor(
         of: referenceTitle,
