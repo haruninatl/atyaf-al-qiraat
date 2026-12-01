@@ -1006,13 +1006,21 @@ void main() {
       await _pumpDetail(
         tester,
         width: 360,
-        height: 2400,
+        height: 800,
         textScale: 1.0,
       );
 
-      // Give the full evidence section a tall test viewport so the lazy
-      // ListView builds its claim/reference subtree without relying on
-      // dragUntilVisible's scrollable lookup for a deeply nested tile.
+      // The outer ListView lazily builds each detail section. Bring the
+      // evidence section into the tree first; its claim/reference children
+      // are then built together inside the section's Column.
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text('References and scholarly evidence'),
+        240,
+        scrollable: scrollable,
+      );
+      await tester.pumpAndSettle();
+
       final referenceTitle = find.text('مَرْجَعٌ تَجْرِيبِيٌّ');
       expect(referenceTitle, findsOneWidget);
       final referenceHeader = find.ancestor(
@@ -1022,6 +1030,7 @@ void main() {
       await tester.ensureVisible(referenceHeader);
       await tester.tap(referenceHeader);
       await tester.pumpAndSettle();
+
       final arabicQuotation = find.byWidgetPredicate(
         (widget) =>
             widget is SelectableText &&
