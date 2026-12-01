@@ -39,6 +39,8 @@ void main() {
       expect(find.text('PREVIEW-001'), findsOneWidget);
       expect(find.text('PREVIEW-002'), findsNothing);
 
+      await tester.ensureVisible(find.text('PREVIEW-001'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('PREVIEW-001'));
       await tester.pumpAndSettle();
 
