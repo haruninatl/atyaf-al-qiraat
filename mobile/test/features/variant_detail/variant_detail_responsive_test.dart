@@ -1030,7 +1030,13 @@ void main() {
         of: referenceTitle,
         matching: find.byType(ListTile),
       ).first;
-      await tester.ensureVisible(referenceHeader);
+      // The title can be built before its ExpansionTile is within the
+      // viewport. Scroll the actual tap target into view before interacting.
+      await tester.scrollUntilVisible(
+        referenceHeader,
+        180,
+        scrollable: scrollable,
+      );
       await tester.tap(referenceHeader);
       await tester.pumpAndSettle();
 
