@@ -1017,12 +1017,12 @@ void main() {
         scrollable: scrollable,
       );
       final referenceTitle = find.text('مَرْجَعٌ تَجْرِيبِيٌّ');
-      await tester.scrollUntilVisible(
-        referenceTitle,
-        250,
-        scrollable: scrollable,
-      );
+      // The evidence section is now built; its reference tile is a child
+      // of the section's Column, so ensureVisible can reveal it without
+      // dragUntilVisible trying to resolve a second scrollable.
       expect(referenceTitle, findsOneWidget);
+      await tester.ensureVisible(referenceTitle);
+      await tester.pumpAndSettle();
       final referenceHeader = find.ancestor(
         of: referenceTitle,
         matching: find.byType(ListTile),
