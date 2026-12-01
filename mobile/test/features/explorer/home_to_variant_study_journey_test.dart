@@ -1,5 +1,5 @@
 import 'package:drift/native.dart';
-import 'package:flutter/material.dart' show TextField;
+import 'package:material_ui/material_ui.dart' show TextField;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -7,7 +7,6 @@ import 'package:atyafalqiraat/app.dart';
 import 'package:atyafalqiraat/data/database/app_database.dart';
 import 'package:atyafalqiraat/features/explorer/data/development_variant_preview.dart';
 import 'package:atyafalqiraat/features/explorer/data/variant_explorer_repository.dart';
-import 'package:atyafalqiraat/features/variant_detail/data/variant_detail_repository.dart';
 
 void main() {
   testWidgets(
