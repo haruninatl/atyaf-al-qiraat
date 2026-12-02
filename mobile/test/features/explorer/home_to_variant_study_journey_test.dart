@@ -46,7 +46,10 @@ void main() {
 
       expect(find.text('Variant and Qur’anic context'), findsOneWidget);
       expect(find.text('مَلِكِ يَوْمِ الدِّينِ'), findsOneWidget);
-      expect(find.text('Development preview'), findsOneWidget);
+      expect(
+        find.textContaining('Development preview — this example is source-traceable'),
+        findsOneWidget,
+      );
 
       await tester.scrollUntilVisible(
         find.text('Transmission context'),
