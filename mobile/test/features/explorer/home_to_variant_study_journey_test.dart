@@ -45,7 +45,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Variant and Qur’anic context'), findsOneWidget);
-      expect(find.text('مَالِكِ يَوْمِ الدِّينِ'), findsOneWidget);
+      expect(find.text('مَلِكِ يَوْمِ الدِّينِ'), findsOneWidget);
       expect(find.text('Development preview'), findsOneWidget);
 
       await tester.scrollUntilVisible(
