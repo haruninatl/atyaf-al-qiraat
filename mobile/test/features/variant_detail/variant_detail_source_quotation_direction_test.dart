@@ -56,9 +56,23 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      final scrollable = find.byType(Scrollable).first;
+      await tester.scrollUntilVisible(
+        find.text('References and scholarly evidence'),
+        300,
+        scrollable: scrollable,
+      );
       final referenceTitle = find.text('النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ');
-      await tester.ensureVisible(referenceTitle);
-      await tester.tap(referenceTitle);
+      await tester.scrollUntilVisible(
+        referenceTitle,
+        300,
+        scrollable: scrollable,
+      );
+      final referenceHeader = find.ancestor(
+        of: referenceTitle,
+        matching: find.byType(ListTile),
+      ).first;
+      await tester.tap(referenceHeader);
       await tester.pumpAndSettle();
 
       final arabicFinder = find.byWidgetPredicate(
@@ -72,8 +86,12 @@ void main() {
 
       expect(arabicFinder, findsOneWidget);
       expect(englishFinder, findsOneWidget);
+      final arabicDirectionality = find.ancestor(
+        of: arabicFinder,
+        matching: find.byType(Directionality),
+      ).first;
       expect(
-        tester.widget<SelectableText>(arabicFinder).textDirection,
+        tester.widget<Directionality>(arabicDirectionality).textDirection,
         TextDirection.rtl,
       );
       expect(
