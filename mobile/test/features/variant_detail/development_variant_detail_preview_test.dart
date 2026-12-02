@@ -14,6 +14,7 @@ void main() {
         surahNumber: 2,
         ayahNumber: 9,
         readingForms: ['يَخْدَعُونَ', 'يُخَادِعُونَ'],
+        hasMeaningInsights: false,
         isDevelopmentPreview: true,
       );
 
