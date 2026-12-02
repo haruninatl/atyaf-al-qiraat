@@ -281,9 +281,9 @@ class VariantDetail {
         variantCode: item.variantCode,
         surahNumber: item.surahNumber,
         ayahNumber: item.ayahNumber,
-        ayahTextAr: item.readingForms.isNotEmpty
-            ? item.readingForms.first
-            : '',
+        // Reading forms are not a substitute for the complete Qur'anic Ayah.
+        // Leave context empty unless an independently sourced Ayah is available.
+        ayahTextAr: '',
         descriptionAr: item.descriptionAr,
         descriptionEn: item.descriptionEn,
         readings: [
