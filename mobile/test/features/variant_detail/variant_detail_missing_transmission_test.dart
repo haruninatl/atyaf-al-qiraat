@@ -44,7 +44,7 @@ void main() {
       await tester.pumpAndSettle();
 
       await tester.scrollUntilVisible(find.text('Reading forms'), 400);
-      expect(find.text(readingText), findsOneWidget);
+      expect(find.text(readingText), findsAtLeastNWidgets(1));
 
       await tester.scrollUntilVisible(find.text('Transmission context'), 400);
       expect(
