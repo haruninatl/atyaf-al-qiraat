@@ -21,6 +21,7 @@ void main() {
 
         await tester.pumpWidget(
           ProviderScope(
+            key: ValueKey(item.id),
             overrides: [
               variantDetailProvider(detail.id).overrideWith(
                 (ref) async => detail,
