@@ -72,6 +72,8 @@ void main() {
         of: referenceTitle,
         matching: find.byType(ListTile),
       ).first;
+      await tester.ensureVisible(referenceHeader);
+      await tester.pumpAndSettle();
       await tester.tap(referenceHeader);
       await tester.pumpAndSettle();
 
