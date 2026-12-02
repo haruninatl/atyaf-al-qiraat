@@ -118,4 +118,72 @@ void main() {
       semantics.dispose();
     }
   });
+
+  testWidgets('keeps reading fragments out of the full Ayah context when Ayah text is unavailable',
+      (tester) async {
+    const variantId = 'variant-missing-ayah-context-test';
+    const readingFragment = 'مَالِكِ يَوْمِ الدِّينِ';
+    final detail = VariantDetail(
+      id: variantId,
+      variantCode: 'CONTEXT-002',
+      surahNumber: 1,
+      ayahNumber: 4,
+      ayahTextAr: '',
+      readings: const [
+        VariantReadingDetail(
+          id: 'reading-context-002',
+          textAr: readingFragment,
+          transmissions: [],
+        ),
+      ],
+      insights: const [],
+      rules: const [],
+      claims: const [],
+      isDevelopmentPreview: true,
+    );
+
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(800, 1000);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          variantDetailProvider(variantId).overrideWith((ref) async => detail),
+        ],
+        child: const MaterialApp(
+          home: VariantDetailScreen(variantId: variantId),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final identityGroup = find.byWidgetPredicate(
+      (widget) =>
+          widget is Semantics &&
+          widget.properties.label ==
+              'Variant CONTEXT-002, Surah 1, Ayah 4',
+    );
+    expect(identityGroup, findsOneWidget);
+    expect(
+      find.descendant(
+        of: identityGroup,
+        matching: find.text('Ayah text is not available in the current dataset.'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: identityGroup,
+        matching: find.text(readingFragment),
+      ),
+      findsNothing,
+      reason: 'A reading fragment must not be presented as the complete Ayah.',
+    );
+    expect(find.text(readingFragment), findsOneWidget);
+    expect(find.text('Reading forms'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
 }
