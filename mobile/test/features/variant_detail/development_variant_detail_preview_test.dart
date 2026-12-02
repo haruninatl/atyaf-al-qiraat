@@ -1,10 +1,30 @@
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:atyafalqiraat/features/explorer/data/development_variant_preview.dart';
+import 'package:atyafalqiraat/features/explorer/data/variant_explorer_repository.dart';
+import 'package:atyafalqiraat/features/variant_detail/data/variant_detail_repository.dart';
 import 'package:atyafalqiraat/features/variant_detail/data/development_variant_detail_preview.dart';
 
 void main() {
   group('development Variant Detail previews', () {
+    test('generic preview mapping never presents a reading fragment as the full Ayah', () {
+      const item = VariantExplorerItem(
+        id: 'preview-unmapped-variant',
+        variantCode: 'PREVIEW-TEST',
+        surahNumber: 2,
+        ayahNumber: 9,
+        readingForms: ['يَخْدَعُونَ', 'يُخَادِعُونَ'],
+        isDevelopmentPreview: true,
+      );
+
+      final detail = VariantDetail.fromExplorerItem(item);
+
+      expect(detail.ayahTextAr, isEmpty);
+      expect(
+        detail.readings.map((reading) => reading.textAr),
+        ['يَخْدَعُونَ', 'يُخَادِعُونَ'],
+      );
+    });
     const expectedReadingForms = <String, List<String>>{
       'preview-al-fatihah-1-4-malik': [
         'مَلِكِ يَوْمِ الدِّينِ',
