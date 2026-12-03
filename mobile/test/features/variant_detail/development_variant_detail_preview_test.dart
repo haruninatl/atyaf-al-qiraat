@@ -120,6 +120,24 @@ void main() {
       }
     });
 
+    test('Al-Baqarah 2:184 does not attach a combined form to all tanwin readers', () {
+      final item = developmentVariantPreviewItems.firstWhere(
+        (candidate) => candidate.id == 'preview-al-baqarah-2-184-miskin',
+      );
+      final detail = buildDevelopmentVariantDetailPreview(item);
+
+      expect(
+        detail.claims.any(
+          (claim) => claim.subjectId == 'preview-reading-baqarah-184-tanwin',
+        ),
+        isFalse,
+      );
+      expect(
+        detail.readings[1].description,
+        contains('without adding a new transmitter attribution'),
+      );
+    });
+
     test('Meaning Insight claims remain linked to their own insight subjects', () {
       for (final item in developmentVariantPreviewItems) {
         final detail = buildDevelopmentVariantDetailPreview(item);
