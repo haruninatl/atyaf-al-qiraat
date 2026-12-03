@@ -49,7 +49,6 @@ VariantDetail buildDevelopmentVariantDetailPreview(VariantExplorerItem item) {
     authorAr: 'أَحْمَدُ بْنُ الْحُسَيْنِ بْنِ مِهْرَانَ النَّيْسَابُورِيُّ',
     edition: 'تحقيق سبيع حمزة حاكيمي',
     publisher: 'مجمع اللغة العربية بدمشق',
-    publicationYear: '١٩٨١م',
     page: '٨٦ (عارض تراث: ٨١)',
     sourceLocator: 'https://turath.io/book/36104?page=81',
     quotationAr:
