@@ -679,9 +679,14 @@ void main() {
     expect(find.text('مَالِكِ يَوْمِ الدِّينِ'), findsAtLeastNWidgets(1));
 
     await scrollToDetailSection(tester, 'Transmission context');
-    expect(find.textContaining('نَافِعٌ'), findsAtLeastNWidgets(1));
-    expect(find.textContaining('وَرْشٌ'), findsOneWidget);
-    expect(find.textContaining('طَرِيقُ الْأَزْرَقِ'), findsOneWidget);
+    expect(
+      find.textContaining(
+        'No transmission associations are recorded for this Variant in the current dataset.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.textContaining('نَافِعٌ'), findsNothing);
+    expect(find.textContaining('وَرْشٌ'), findsNothing);
 
     await scrollToDetailSection(tester, 'Meaning Insights');
     expect(find.text('Tafsir Implication'), findsOneWidget);
@@ -1114,52 +1119,23 @@ void main() {
   });
 
 
-  testWidgets('preserves active transmission filter and search when returning from detail',
+  testWidgets('does not surface unsupported Al-Fatihah transmission associations',
       (tester) async {
     final item = developmentVariantPreviewItems.firstWhere(
       (item) => item.id == 'preview-al-fatihah-1-4-malik',
     );
-    await pumpExplorer(
-      tester,
-      items: [
-        item,
-        const VariantExplorerItem(
-          id: 'without-transmission',
-          variantCode: 'V-WITHOUT-TRANSMISSION',
-          surahNumber: 2,
-          ayahNumber: 3,
-          readingForms: ['يَعْلَمُونَ'],
-          hasMeaningInsights: false,
-        ),
-      ],
-      detailLoader: (_) async => buildDevelopmentVariantDetailPreview(item),
-    );
+    await pumpExplorer(tester, items: [item]);
 
     await tester.enterText(find.byType(TextField), 'مالك');
     await tester.pumpAndSettle();
+    expect(find.text(item.variantCode), findsOneWidget);
+
     await tester.tap(find.text('Recorded transmission information'));
     await tester.pumpAndSettle();
 
-    expect(find.text(item.variantCode), findsOneWidget);
-    expect(find.text('V-WITHOUT-TRANSMISSION'), findsNothing);
-
-    await tester.tap(find.text(item.readingForms.first));
-    await tester.pumpAndSettle();
-    expect(find.text('Variant Detail'), findsOneWidget);
-
-    await tester.pageBack();
-    await tester.pumpAndSettle();
-
-    expect(tester.widget<TextField>(find.byType(TextField)).controller!.text,
-        'مالك');
-    final transmissionFilter = tester.widget<FilterChip>(
-      find.widgetWithText(FilterChip, 'Recorded transmission information'),
-    );
-    expect(transmissionFilter.selected, isTrue);
-    expect(find.text(item.variantCode), findsOneWidget);
-    expect(find.text('V-WITHOUT-TRANSMISSION'), findsNothing);
+    expect(find.text(item.variantCode), findsNothing);
+    expect(find.text('No Variants match these filters.'), findsOneWidget);
   });
-
 
   testWidgets('supports enlarged text and explicit Arabic and English direction',
       (tester) async {
