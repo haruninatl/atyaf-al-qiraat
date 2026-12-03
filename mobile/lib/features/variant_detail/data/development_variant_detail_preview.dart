@@ -1136,7 +1136,7 @@ VariantDetail _buildAnNisaLamastumPreview(VariantExplorerItem item) {
     volume: '٢',
     page: '٢٥٠',
     citationDetail: 'اختلاف لامستم في النساء ٤٣ والمائدة ٦',
-    sourceLocator: 'https://www.jamharah.net/showthread.php?t=27555',
+    sourceLocator: 'https://khzanah.com/books/22642?pageIndex=676',
     quotationAr:
         'وَاخْتَلَفُوا فِي: لَامَسْتُمُ هُنَا وَالْمَائِدَةِ فَقَرَأَ حَمْزَةُ وَالْكِسَائِيُّ وَخَلَفٌ بِغَيْرِ أَلِفٍ فِيهِمَا، وَقَرَأَ الْبَاقُونَ فِيهِمَا بِالْأَلِفِ.',
     quotationEn:
