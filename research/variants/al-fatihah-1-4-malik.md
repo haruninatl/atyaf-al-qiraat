@@ -53,13 +53,19 @@ This dossier is not an application dataset record. Its findings are provisional 
 
 ### Source C — Ibn Mihrān, *al-Mabsūṭ fī al-Qirāʾāt al-ʿAshr*
 
-- Author recorded in the existing development preview: Aḥmad ibn al-Ḥusayn ibn Mihrān al-Naysābūrī.
+- Author: Aḥmad ibn al-Ḥusayn ibn Mihrān al-Naysābūrī (d. 381 AH).
 - Work: الْمَبْسُوطُ فِي الْقِرَاءَاتِ الْعَشْرِ.
-- Existing locator: https://www.islamarchive.cc/ketab_content/4114/p-82
-- Existing preview citation states: Damascus Arabic Language Academy edition, edited by Subayʿ Ḥamzah Ḥākimī, 1981, page 82.
-- Access status: **not verified in this research pass**; the locator was inaccessible to the browser used for this check.
-- Existing preview quotation attributes a group including Nāfiʿ with مَلِكِ without alif. Do not treat that quotation or its bibliographic metadata as independently checked yet.
-- Required next step: inspect a reliable scan or printed copy of page 82, verify the exact wording and edition metadata, and record the full reader list as printed.
+- Editor: Subayʿ Ḥamzah Ḥākimī.
+- Publisher: مجمع اللغة العربية بدمشق.
+- Edition metadata: Turāth's catalogue records 1981 CE and states that its pagination corresponds to the printed edition. Another catalogue result records 1980 CE, so the publication year should still be checked against the title page before final bibliography approval.
+- Primary checked text: Turāth, digital viewer page 81, printed page 86: https://turath.io/book/36104?page=81
+- Corroborating text witness: al-Maktabah al-Islāmiyyah, labelled page 82: https://books.islam-db.com/book/المبسوط_في_القراءات_العشر/82
+- Additional locator: IslamArchive page 82: https://www.islamarchive.cc/ketab_content/4114/p-82
+- Access check: the full relevant Arabic passage was visible on Turāth and IslamDB on 2026-12-03. The Turāth page explicitly displays digital page 81 and printed page 86; the other viewer labels the matching text page 82. Treat **printed page 86** as the current best locator, and retain the viewer-pagination discrepancy in the research record.
+- Short source quotation: «قرأ أبو جعفر ونافع وابن كثير وأبو عمرو وابن عامر وحمزة: {مَلِكِ} بغير ألف».
+- Source finding: Ibn Mihrān attributes the form without alif to Abū Jaʿfar, Nāfiʿ, Ibn Kathīr, Abū ʿAmr, Ibn ʿĀmir, and Ḥamzah. He then attributes the form with alif to ʿĀṣim, al-Kisāʾī, Yaʿqūb, Abū Ḥātim, and Khalaf. The passage also preserves a report through al-Dūrī from al-Kisāʾī that mentions both forms, followed by a report from Abū ʿUbayd concerning al-Kisāʾī.
+- Important scope note: preserve the author’s exact list, including Abū Ḥātim; do not silently normalize it to the later Ten-Reader list or infer that every named attribution maps directly to a modern Riwayah / Ṭarīq record.
+- Transcription status: the main attribution sentence and the following al-Kisāʾī report were checked against two visible online text witnesses. Printed scan/title-page collation remains desirable before scholarly approval.
 
 ### Source D — Ibn al-Jazarī, *al-Nashr*, transmission-chain section for Nāfiʿ
 
@@ -74,10 +80,12 @@ This dossier is not an application dataset record. Its findings are provisional 
 
 ### Reader-level attribution
 
-- Source: Ibn al-Jazarī, *al-Nashr*, vol. 1, p. 272, section ذكر اختلافهم في سورة أم القرآن.
-- Explicit statement: ʿĀṣim, al-Kisāʾī, Yaʿqūb, and Khalaf with alif; the remaining readers without alif.
-- Therefore, Nāfiʿ is included in the “remaining readers” group in this passage and is attributed مَلِكِ without alif at this level of generality.
-- This source passage does not enumerate the detailed Riwayāt and Ṭuruq for Nāfiʿ at this locus.
+- Source 1: Ibn al-Jazarī, *al-Nashr*, vol. 1, p. 272, section ذكر اختلافهم في سورة أم القرآن.
+- Source 2: Ibn Mihrān, *al-Mabsūṭ*, printed p. 86 (Turāth digital viewer p. 81).
+- Ibn al-Jazarī explicitly names ʿĀṣim, al-Kisāʾī, Yaʿqūb, and Khalaf with alif, then states that the remaining readers read without alif.
+- Ibn Mihrān independently names Nāfiʿ among those reading مَلِكِ without alif and gives the fuller list preserved in Source C.
+- The two passages are consistent for Nāfiʿ at the reader level. Ibn Mihrān also preserves a separate report concerning al-Kisāʾī and both forms; retain that nuance rather than flattening it into the headline distribution.
+- Neither passage, by itself, enumerates every detailed Riwayah and Ṭarīq for Nāfiʿ at this locus.
 
 ### Detailed transmission chains
 
@@ -92,10 +100,10 @@ This dossier is not an application dataset record. Its findings are provisional 
 
 - Type: transmission / reading attribution.
 - Subject: the reading form مَلِكِ يَوْمِ الدِّينِ without alif.
-- Source: Ibn al-Jazarī, *al-Nashr*, vol. 1, p. 272.
-- Evidence: the source explicitly lists four readers with alif and says the remaining readers read without alif.
-- Scope: reader-level attribution as expressed by this passage; detailed Riwayah / Ṭarīq attribution remains to be separately established.
-- Verification state: source text checked online; printed-edition collation pending.
+- Sources: Ibn al-Jazarī, *al-Nashr*, vol. 1, p. 272; Ibn Mihrān, *al-Mabsūṭ*, printed p. 86.
+- Evidence: Ibn al-Jazarī lists four readers with alif and says the remaining readers read without alif; Ibn Mihrān explicitly names Nāfiʿ among those reading مَلِكِ without alif.
+- Scope: reader-level attribution as expressed in these passages; detailed Riwayah / Ṭarīq attribution remains to be separately established. Preserve Ibn Mihrān's additional report about al-Kisāʾī reading both forms.
+- Verification state: both online texts checked; printed-page locator for Ibn Mihrān identified through Turāth's printed-pagination indicator, but physical scan/title-page collation remains pending.
 
 ### Claim 2 — Al-Ṭabarī's lexical and exegetical discussion
 
@@ -119,7 +127,7 @@ This dossier is not an application dataset record. Its findings are provisional 
 
 - Ibn al-Jazarī reader-level passage: online text checked; printed edition not yet collated.
 - al-Ṭabarī passage: online text checked; printed edition not yet collated.
-- Ibn Mihrān page 82: not checked; locator inaccessible in this pass.
+- Ibn Mihrān attribution passage: checked in two online text witnesses; Turāth identifies viewer page 81 as printed page 86. A separate viewer labels the same text page 82; pagination discrepancy recorded. Publication year also needs title-page confirmation.
 - Nāfiʿ / Warsh / al-Azraq general chain: online text checked; specific locus-to-route link not yet established by this citation alone.
 - Nāfiʿ / Qālūn / Abī Nashīṭ / Ibn Buwyān route: pending source recheck.
 - Full source bibliography and edition metadata: pending.
@@ -132,10 +140,10 @@ This dossier is not an application dataset record. Its findings are provisional 
 ## Open questions / next research actions
 
 1. Collate the Ibn al-Jazarī passage against a reliable printed edition or page image.
-2. Verify Ibn Mihrān's page 82 and its full attribution list; otherwise remove it from the evidence basis for this dossier.
+2. Collate Ibn Mihrān's passage against the printed scan/title page; confirm the edition year and reconcile the page-82 versus printed-page-86 pagination difference.
 3. Verify the Qālūn route locator and exact wording; distinguish general chain evidence from a locus-specific reading attribution.
 4. Find a locus-specific source supporting each detailed Riwayah / Ṭarīq association intended for the production record.
 5. Compare additional classical explanations of the semantic and rhetorical implications, recording each author's position separately.
 6. Submit the completed evidence dossier to the project's designated scholarly reviewer.
 
-**Current disposition:** useful candidate research with two primary online passages checked, but incomplete bibliographic and route-level verification. Not approved for production ingestion.
+**Current disposition:** stronger candidate research with three primary online passages checked (Ibn al-Jazarī, al-Ṭabarī, and Ibn Mihrān). Nāfiʿ's reader-level attribution is now corroborated by Ibn Mihrān. Printed-edition collation, publication metadata, detailed route-level evidence, and scholarly review remain incomplete. Not approved for production ingestion.
