@@ -211,7 +211,7 @@ void main() {
         detail.claims.map((claim) => claim.id),
         isNot(contains('preview-claim-qalun-abu-nashit-route')),
       );
-    });;
+    });
 
     test('Al-Baqarah 2:9 distinguishes al-Tabari’s preference from canonical attribution', () {
       final item = developmentVariantPreviewItems.firstWhere(
