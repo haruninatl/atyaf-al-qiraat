@@ -178,3 +178,13 @@ This dossier is not an application dataset record. Its findings are provisional 
 7. Submit the completed evidence dossier to the project's designated scholarly reviewer.
 
 **Current disposition:** expanded candidate research with five primary classical source passages checked online (Ibn al-Jazarī, al-Ṭabarī, Ibn Mihrān, al-Qurṭubī, and Ibn Kathīr). Nāfiʿ's reader-level attribution is corroborated by Ibn Mihrān. The tafsīr comparison now preserves distinct explanations by al-Ṭabarī, al-Qurṭubī, and Ibn Kathīr, including Ibn Kathīr's explicit affirmation of both readings. Printed-edition collation, publication metadata, detailed route-level evidence, and scholarly review remain incomplete. Not approved for production ingestion.
+
+
+### Source G — Ibn al-Jazarī, *al-Nashr*, detailed transmission-chain register for Nāfiʿ
+
+- Online text witness: Islamweb Islamic Library, *al-Nashr*, vol. 1, displayed page 110, section قراءة نافع: https://islamweb.net/ar/library/content/70/26/قراءة-نافع
+- Independent online book-text locator: al-Khizānah, *al-Nashr*, section «قراءة نافع من روايتي قالون وورش»: https://khzanah.com/books/22642?pageIndex=96
+- Access check: the Islamweb page visibly identifies the section as «قراءة نافع», vol. 1, page 110. The al-Khizānah book index independently identifies the section on Nāfiʿ through Qālūn and Warsh.
+- Source finding: the visible Islamweb text records the Qālūn route through Abī Nashīṭ and Ibn Buwyān among the chains listed for Nāfiʿ. The same section also details routes for Warsh, including routes through al-Azraq and al-Aṣbahānī.
+- Scope limitation: this verifies the existence and general chain placement of the Qālūn / Abī Nashīṭ / Ibn Buwyān route in Ibn al-Jazarī's transmission register. It does **not** establish that this route, or any particular sub-route beneath it, is specifically associated with مَلِكِ at al-Fātiḥah 1:4. The source must not be used to create a locus-specific TransmissionAssociation without a separate locus-specific reading source.
+- Verification state: online section and page locator checked on 2026-12-03; printed-edition collation remains pending.
