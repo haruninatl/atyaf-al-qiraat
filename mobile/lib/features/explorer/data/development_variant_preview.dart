@@ -12,14 +12,12 @@ const developmentVariantPreviewItems = <VariantExplorerItem>[
     ayahNumber: 4,
     readingForms: ['مَالِكِ يَوْمِ الدِّينِ', 'مَلِكِ يَوْمِ الدِّينِ'],
     hasMeaningInsights: true,
-    hasTransmissionInfo: true,
+    hasTransmissionInfo: false,
     isDevelopmentPreview: true,
     sourceCitation:
-        'أحمد بن الحسين بن مِهْران، المبسوط في القراءات العشر، تحقيق سبيع حمزة حاكيمي، مجمع اللغة العربية بدمشق، ١٩٨١م، ص ٨٢.',
-    sourceUrl: 'https://www.islamarchive.cc/ketab_content/4114/p-82',
+        'أحمد بن الحسين بن مِهْران، المبسوط في القراءات العشر، تحقيق سبيع حمزة حاكيمي، مجمع اللغة العربية بدمشق، ص ٨٦ (تراث، عارض ص ٨١).',
+    sourceUrl: 'https://turath.io/book/36104?page=81',
     searchableMetadata: [
-      'نَافِع', 'نافع', 'Nafi', 'وَرْش', 'ورش', 'Warsh',
-      'الْأَزْرَق', 'الأزرق', 'al-Azraq',
       'الطَّبَرِي', 'الطبري', 'محمد بن جرير الطبري',
       'جَامِعُ الْبَيَان', 'جامع البيان',
     ],
