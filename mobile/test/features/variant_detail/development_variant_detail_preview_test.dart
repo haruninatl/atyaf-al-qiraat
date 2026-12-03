@@ -252,5 +252,37 @@ void main() {
       ]));
     });
 
+    test('preview claims point to an existing subject of the declared type', () {
+      for (final item in developmentVariantPreviewItems) {
+        final detail = buildDevelopmentVariantDetailPreview(item);
+        final readingIds = detail.readings.map((reading) => reading.id).toSet();
+        final transmissionIds = detail.readings
+            .expand((reading) => reading.transmissions)
+            .map((transmission) => transmission.associationId)
+            .toSet();
+        final insightIds = detail.insights.map((insight) => insight.id).toSet();
+        final ruleIds = detail.rules.map((rule) => rule.id).toSet();
+
+        for (final claim in detail.claims) {
+          final subjectExists = switch (claim.subjectLabel) {
+            'Variant' => claim.subjectId == detail.id,
+            'Reading form' => readingIds.contains(claim.subjectId),
+            'Transmission' => transmissionIds.contains(claim.subjectId),
+            'Meaning Insight' => insightIds.contains(claim.subjectId),
+            'Rule' => ruleIds.contains(claim.subjectId),
+            // Ayah and Qāriʾ subjects are external to this detail projection.
+            'Ayah' || 'Qāriʾ' => true,
+            _ => false,
+          };
+          expect(
+            subjectExists,
+            isTrue,
+            reason: '${item.id}: ${claim.id} points to missing or mismatched '
+                '${claim.subjectLabel} subject ${claim.subjectId}',
+          );
+        }
+      }
+    });
+
   });
 }
