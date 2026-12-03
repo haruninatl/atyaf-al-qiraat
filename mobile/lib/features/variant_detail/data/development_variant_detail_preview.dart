@@ -50,43 +50,12 @@ VariantDetail buildDevelopmentVariantDetailPreview(VariantExplorerItem item) {
     edition: 'تحقيق سبيع حمزة حاكيمي',
     publisher: 'مجمع اللغة العربية بدمشق',
     publicationYear: '١٩٨١م',
-    page: '٨٢',
-    sourceLocator: 'https://www.islamarchive.cc/ketab_content/4114/p-82',
+    page: '٨٦ (عارض تراث: ٨١)',
+    sourceLocator: 'https://turath.io/book/36104?page=81',
     quotationAr:
         'قرأ أبو جعفر ونافع وابن كثير وأبو عمرو وابن عامر وحمزة: {مَلِكِ} بغير ألف.',
     quotationEn:
         'Ibn Mihran records Abu Ja‘far, Nafi‘, Ibn Kathir, Abu ‘Amr, Ibn ‘Amir, and Hamzah with مَلِكِ without an alif.',
-  );
-
-  const nashr = ScholarlyReferenceDetail(
-    id: 'preview-reference-nashr-107',
-    titleAr: 'النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ',
-    titleEn: 'Al-Nashr fi al-Qira’at al-‘Ashr',
-    authorAr: 'مُحَمَّدُ بْنُ مُحَمَّدِ ابْنُ الْجَزَرِيِّ',
-    volume: '١',
-    page: '١٠٧',
-    sourceLocator:
-        'https://islamweb.net/ar/library/content/70/25/قراءة-نافع',
-    quotationAr:
-        'رواية ورش، طريق الأزرق عنه.',
-    quotationEn:
-        'Ibn al-Jazari identifies the route of al-Azraq from Warsh in the transmission section for Nafi‘.',
-  );
-
-  const qalunRoute = ScholarlyReferenceDetail(
-    id: 'preview-reference-nashr-qalun-abu-nashit-99',
-    titleAr: 'النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ',
-    titleEn: 'Al-Nashr fi al-Qira’at al-‘Ashr',
-    authorAr: 'مُحَمَّدُ بْنُ مُحَمَّدِ ابْنُ الْجَزَرِيِّ',
-    volume: '١',
-    page: '٩٩',
-    citationDetail: 'باب أسانيد قراءة نافع من روايتي قالون وورش',
-    sourceLocator:
-        'https://www.islamweb.net/ar/library/content/70/23/قراءة-نافع',
-    quotationAr:
-        'أما قراءة نافع من روايتي قالون وورش عنه، رواية قالون طريق أبي نشيط عن قالون من طريق ابن بويان.',
-    quotationEn:
-        'In the section on Nafi‘, Ibn al-Jazari identifies Qalun as one of Nafi‘’s two transmitters and records the route of Abu Nashit through Ibn Buwyan.',
   );
 
   const tabari = ScholarlyReferenceDetail(
@@ -127,31 +96,6 @@ VariantDetail buildDevelopmentVariantDetailPreview(VariantExplorerItem item) {
     references: [mabsoot],
   );
 
-  const transmissionClaim = ScholarlyClaimDetail(
-    id: 'preview-claim-warsh-azraq-route',
-    claimType: 'transmission_route',
-    subjectId: 'preview-association-nafi-warsh-azraq',
-    subjectLabel: 'Transmission',
-    verificationStatus: 'unreviewed',
-    textAr: 'وَرْشٌ عن نافعٍ من طريق الأزرق.',
-    textEn:
-        'The displayed transmission chain is Nafi‘ → Warsh → al-Azraq; the route is documented in Ibn al-Jazari’s transmission section.',
-    references: [nashr],
-  );
-
-  const qalunTransmissionClaim = ScholarlyClaimDetail(
-    id: 'preview-claim-qalun-abu-nashit-route',
-    claimType: 'transmission_route',
-    subjectId: 'preview-association-nafi-qalun-abu-nashit',
-    subjectLabel: 'Transmission',
-    verificationStatus: 'unreviewed',
-    textAr:
-        'قِرَاءَةُ نَافِعٍ مِنْ رِوَايَةِ قَالُونَ، مِنْ طَرِيقِ أَبِي نَشِيطٍ، مِنْ طَرِيقِ ابْنِ بُوَيَانَ.',
-    textEn:
-        'Ibn al-Jazari records Qalun under Nafi‘ and identifies the Abu Nashit route through Ibn Buwyan.',
-    references: [qalunRoute],
-  );
-
   const meaningInsight = MeaningInsightDetail(
     id: 'preview-insight-tabari-malik',
     type: 'tafsir_implication',
@@ -174,27 +118,7 @@ VariantDetail buildDevelopmentVariantDetailPreview(VariantExplorerItem item) {
         id: 'preview-reading-malik',
         textAr: 'مَلِكِ يَوْمِ الدِّينِ',
         description: 'Without an alif after the mīm.',
-        transmissions: [
-          TransmissionDetail(
-            associationId: 'preview-association-nafi-warsh-azraq',
-            qariNameAr: 'نَافِعٌ',
-            qariNameEn: 'Nafi‘',
-            riwayahNameAr: 'وَرْشٌ',
-            riwayahNameEn: 'Warsh',
-            tariqNameAr: 'طَرِيقُ الْأَزْرَقِ',
-            tariqNameEn: 'Tariq al-Azraq',
-          ),
-          TransmissionDetail(
-            associationId: 'preview-association-nafi-qalun-abu-nashit',
-            qariNameAr: 'نَافِعٌ',
-            qariNameEn: 'Nafi‘',
-            riwayahNameAr: 'قَالُونٌ',
-            riwayahNameEn: 'Qalun',
-            tariqNameAr: 'طَرِيقُ أَبِي نَشِيطٍ',
-            tariqNameEn: 'Tariq Abi Nashit (through Ibn Buwyan)',
-          ),
-        ],
-      ),
+        transmissions: [],      ),
       VariantReadingDetail(
         id: 'preview-reading-maalik',
         textAr: 'مَالِكِ يَوْمِ الدِّينِ',
@@ -206,8 +130,6 @@ VariantDetail buildDevelopmentVariantDetailPreview(VariantExplorerItem item) {
     rules: const [],
     claims: [
       readingClaim,
-      transmissionClaim,
-      qalunTransmissionClaim,
       meaningClaim,
     ],
     isDevelopmentPreview: true,
