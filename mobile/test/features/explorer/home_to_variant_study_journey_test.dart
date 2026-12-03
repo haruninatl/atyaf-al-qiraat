@@ -10,7 +10,7 @@ import 'package:atyafalqiraat/features/explorer/data/variant_explorer_repository
 
 void main() {
   testWidgets(
-    'student can search for a transmission name and follow it to its Variant study',
+    'student can search for a scholarly source and follow it to its Variant study',
     (tester) async {
       final database = AppDatabase.forTesting(NativeDatabase.memory());
       addTearDown(database.close);
@@ -33,7 +33,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Search'), findsOneWidget);
-      await tester.enterText(find.byType(TextField), 'نافع');
+      await tester.enterText(find.byType(TextField), 'الطبري');
       await tester.pumpAndSettle();
 
       expect(find.text('PREVIEW-001'), findsOneWidget);
@@ -57,14 +57,14 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Nafi‘'), findsWidgets);
-      expect(find.text('Warsh'), findsOneWidget);
-      expect(find.text('Tariq al-Azraq'), findsOneWidget);
-      expect(find.text('Qalun'), findsOneWidget);
       expect(
-        find.text('Tariq Abi Nashit (through Ibn Buwyan)'),
+        find.textContaining(
+          'No transmission associations are recorded for this Variant in the current dataset.',
+        ),
         findsOneWidget,
       );
+      expect(find.text('Warsh'), findsNothing);
+      expect(find.text('Qalun'), findsNothing);
       expect(tester.takeException(), isNull);
     },
   );
