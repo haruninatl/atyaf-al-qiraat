@@ -76,6 +76,33 @@ This dossier is not an application dataset record. Its findings are provisional 
 - Do not attach a specific Ṭarīq to this Variant solely because the general chain appears in this section.
 - The separate Qālūn / Abī Nashīṭ / Ibn Buwyān citation currently used in the development preview has not been rechecked in this pass.
 
+### Source E — al-Qurṭubī, *al-Jāmiʿ li-Aḥkām al-Qurʾān*
+
+- Author: Muḥammad ibn Aḥmad al-Anṣārī al-Qurṭubī.
+- Work: الْجَامِعُ لِأَحْكَامِ الْقُرْآنِ.
+- Location: Sūrat al-Fātiḥah, the discussion of the meanings, readings, and parsing of the Fātiḥah; subsection beginning «الثامنة عشر».
+- Online text: Islamweb Islamic Library, https://www.islamweb.net/ar/library/content/48/118/الباب-الرابع-فيما-تضمنته-الفاتحة-من-المعاني-والقراءات-والإعراب-وفضل-الحامدين
+- Printed page displayed by the site: vol. 1, p. 140.
+- Access check: the Arabic text is visible in the online edition. Printed-edition collation and edition metadata remain pending.
+- Scope note: the inspected passage is a grammatical / exegetical discussion specifically of مَالِكِ. It does not in the inspected lines give a full reader-level comparison of مَالِكِ and مَلِكِ; do not cite it as proof of qirāʾah attribution.
+- Source finding: al-Qurṭubī records three explanations for the expression «مَالِكِ يَوْمِ الدِّينِ»: (1) the active participle may be annexed with future force, i.e. He will possess / rule on the Day of Recompense; (2) “owner” may refer to power and effective disposal; (3) the Day is singled out because no one will contest His dominion then. He attributes the first grammatical explanation as the view of Abū al-Qāsim al-Zajjājī and calls it more in keeping with Arabic.
+- Short quotation: «والوجه الأول أمس بالعربية وأنفذ في طريقها; قاله أبو القاسم الزجاجي».
+- Research value: adds a distinct Arabic grammatical explanation and an eschatological explanation for the specification of the Day of Recompense. These are al-Qurṭubī's reported explanations, not a synthesized consensus and not an implication to be automatically assigned to both reading forms.
+
+### Source F — Ibn Kathīr, *Tafsīr al-Qurʾān al-ʿAẓīm*
+
+- Author: Ismāʿīl ibn ʿUmar Ibn Kathīr.
+- Work: تَفْسِيرُ الْقُرْآنِ الْعَظِيمِ.
+- Location: Sūrat al-Fātiḥah, āyah 4.
+- Online text: King Saud University Qur'an Tafsīr portal, https://quran.ksu.edu.sa/tafseer/katheer/sura1-aya4.html
+- Access check: relevant Arabic text visible on 2026-12-03.
+- Short quotation: «وكلاهما صحيح متواتر في السبع».
+- Source finding: Ibn Kathīr explicitly affirms both مَلِكِ and مَالِكِ as sound, mutawātir readings within the Seven. He notes that some preferred one and others the other on grounds of meaning, but states both are sound and good. He reports al-Zamakhsharī's preference for مَلِكِ and its rationale, without adopting that preference as an exclusive judgment.
+- Additional distinction: Ibn Kathīr mentions that Nāfiʿ lengthened the kasrah on the kāf, yielding the reported pronunciation «مَلِكِي». This is a separate phonetic / performance detail attached to مَلِكِ in his account; do not conflate it with the lexical form مَلِيك or treat it as a third equivalent spelling of the two principal forms.
+- Meaning discussion: Ibn Kathīr relates مَالِك to الْمِلْك and مَلِك to الْمُلْك, then explains why dominion is particularly manifest on the Day of Recompense: no one claims authority there and speech occurs only by His permission. He also transmits the explanation from al-Ḍaḥḥāk, from Ibn ʿAbbās, that no one possesses judgment alongside Him on that Day.
+- Important qualification: this is Ibn Kathīr's exposition and transmitted reports. His explicit statement that both readings are sound should be preserved; do not reduce his discussion to the preference attributed to al-Zamakhsharī.
+- Printed-edition collation and bibliographic volume/page details: pending.
+
 ## Transmission evidence
 
 ### Reader-level attribution
@@ -120,6 +147,9 @@ This dossier is not an application dataset record. Its findings are provisional 
 - In this passage, al-Ṭabarī discusses the sovereignty / dominion sense associated with مُلْك and the ownership / possession sense associated with مِلْك.
 - He argues that affirming exclusive kingship entails ownership, while ownership does not necessarily entail kingship; he then states his preference for مَلِكِ in the context of the preceding descriptions in the sūrah.
 - This is an attributed tafsīr argument by al-Ṭabarī. It is not a license to claim that every scholar explains the two forms identically, nor to present his preference as rejection of the other canonical reading.
+- Al-Qurṭubī's discussion adds a distinct grammatical point: the active participle مَالِك may be annexed with future force, and he reports a second explanation based on divine power and disposal. He separately explains why the Day of Recompense is singled out: no rival contests the dominion then. These are explanations of مَالِكِ in his passage, not automatically transferable as a specific semantic contrast between the two qirāʾāt.
+- Ibn Kathīr explicitly treats both principal readings as sound and mutawātir within the Seven, notes that scholars preferred each on semantic grounds, and preserves both as valid. His own exposition of مَلِك emphasizes dominion, while his discussion of مَالِك includes ownership and judgment; he also explains the unique manifestation of divine dominion on the Day of Recompense.
+- Ibn Kathīr's note about Nāfiʿ lengthening the final kasrah in «مَلِكِي» is recorded as a separate performance detail, not a third lexical variant. It requires separate qirāʾāt-source corroboration before any route-level record is considered.
 - Further work: compare additional classical tafsīr and qirāʾāt sources, preserving differences in their explanations rather than forcing a single synthesized interpretation.
 - No independent educational conclusion is approved at this stage.
 
@@ -143,7 +173,8 @@ This dossier is not an application dataset record. Its findings are provisional 
 2. Collate Ibn Mihrān's passage against the printed scan/title page; confirm the edition year and reconcile the page-82 versus printed-page-86 pagination difference.
 3. Verify the Qālūn route locator and exact wording; distinguish general chain evidence from a locus-specific reading attribution.
 4. Find a locus-specific source supporting each detailed Riwayah / Ṭarīq association intended for the production record.
-5. Compare additional classical explanations of the semantic and rhetorical implications, recording each author's position separately.
-6. Submit the completed evidence dossier to the project's designated scholarly reviewer.
+5. Collate al-Qurṭubī and Ibn Kathīr against reliable printed editions; verify the exact bibliographic details.
+6. Compare additional classical explanations of the semantic and rhetorical implications, recording each author's position separately.
+7. Submit the completed evidence dossier to the project's designated scholarly reviewer.
 
-**Current disposition:** stronger candidate research with three primary online passages checked (Ibn al-Jazarī, al-Ṭabarī, and Ibn Mihrān). Nāfiʿ's reader-level attribution is now corroborated by Ibn Mihrān. Printed-edition collation, publication metadata, detailed route-level evidence, and scholarly review remain incomplete. Not approved for production ingestion.
+**Current disposition:** expanded candidate research with five primary classical source passages checked online (Ibn al-Jazarī, al-Ṭabarī, Ibn Mihrān, al-Qurṭubī, and Ibn Kathīr). Nāfiʿ's reader-level attribution is corroborated by Ibn Mihrān. The tafsīr comparison now preserves distinct explanations by al-Ṭabarī, al-Qurṭubī, and Ibn Kathīr, including Ibn Kathīr's explicit affirmation of both readings. Printed-edition collation, publication metadata, detailed route-level evidence, and scholarly review remain incomplete. Not approved for production ingestion.
