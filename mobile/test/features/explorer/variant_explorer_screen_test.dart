@@ -699,12 +699,15 @@ void main() {
 
     await scrollToDetailSection(tester, 'References and scholarly evidence');
     expect(find.textContaining('المبسوط في القراءات العشر'), findsOneWidget);
-    expect(find.text('النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ'), findsAtLeastNWidgets(1));
+    // The general al-Nashr transmission register does not establish a
+    // locus-specific route association for Al-Fatihah 1:4, so it is not
+    // presented as evidence for this Variant.
+    expect(find.text('النَّشْرُ فِي الْقِرَاءَاتِ الْعَشْرِ'), findsNothing);
     expect(
       find.text('جَامِعُ الْبَيَانِ عَنْ تَأْوِيلِ آيِ الْقُرْآنِ'),
       findsOneWidget,
     );
-    expect(find.textContaining('Transmission Route'), findsAtLeastNWidgets(1));
+    expect(find.textContaining('Transmission Route'), findsNothing);
     expect(find.textContaining('Tafsir Discussion'), findsOneWidget);
   });
 
@@ -1119,7 +1122,7 @@ void main() {
   });
 
 
-  testWidgets('does not surface unsupported Al-Fatihah transmission associations',
+  testWidgets('does not offer a transmission filter for Al-Fatihah without verified locus routes',
       (tester) async {
     final item = developmentVariantPreviewItems.firstWhere(
       (item) => item.id == 'preview-al-fatihah-1-4-malik',
@@ -1130,11 +1133,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(item.variantCode), findsOneWidget);
 
-    await tester.tap(find.text('Recorded transmission information'));
-    await tester.pumpAndSettle();
-
-    expect(find.text(item.variantCode), findsNothing);
-    expect(find.text('No Variants match these filters.'), findsOneWidget);
+    // No filter is shown when none of the available Variants has a verified
+    // transmission association for its specific Qur'anic locus.
+    expect(find.text('Recorded transmission information'), findsNothing);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('supports enlarged text and explicit Arabic and English direction',
