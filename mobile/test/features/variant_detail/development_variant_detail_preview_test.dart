@@ -193,7 +193,7 @@ void main() {
           containsAll(['فَتَبَيَّنُوا', 'فَتَثَبَّتُوا']));
     });
 
-    test('Al-Fatihah 1:4 traces both Nafi transmissions to their cited routes', () {
+    test('Al-Fatihah 1:4 does not infer locus-level routes from general transmission registers', () {
       final item = developmentVariantPreviewItems.firstWhere(
         (candidate) => candidate.id == 'preview-al-fatihah-1-4-malik',
       );
@@ -202,33 +202,16 @@ void main() {
         (reading) => reading.id == 'preview-reading-malik',
       );
 
+      expect(malikReading.transmissions, isEmpty);
       expect(
-        malikReading.transmissions.map((route) => route.riwayahNameEn),
-        containsAll(['Warsh', 'Qalun']),
+        detail.claims.map((claim) => claim.claimType),
+        isNot(contains('transmission_route')),
       );
       expect(
-        malikReading.transmissions.map((route) => route.tariqNameEn),
-        containsAll([
-          'Tariq al-Azraq',
-          'Tariq Abi Nashit (through Ibn Buwyan)',
-        ]),
+        detail.claims.map((claim) => claim.id),
+        isNot(contains('preview-claim-qalun-abu-nashit-route')),
       );
-
-      final qalunClaim = detail.claims.firstWhere(
-        (claim) => claim.id == 'preview-claim-qalun-abu-nashit-route',
-      );
-      expect(qalunClaim.claimType, 'transmission_route');
-      expect(
-        qalunClaim.subjectId,
-        'preview-association-nafi-qalun-abu-nashit',
-      );
-      expect(qalunClaim.references.single.page, '٩٩');
-      expect(
-        qalunClaim.references.single.sourceLocator,
-        contains('/content/70/23/'),
-      );
-      expect(qalunClaim.verificationStatus, 'unreviewed');
-    });
+    });;
 
     test('Al-Baqarah 2:9 distinguishes al-Tabari’s preference from canonical attribution', () {
       final item = developmentVariantPreviewItems.firstWhere(
