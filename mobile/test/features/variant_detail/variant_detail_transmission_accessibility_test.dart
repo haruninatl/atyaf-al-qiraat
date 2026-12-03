@@ -9,7 +9,7 @@ import 'package:atyafalqiraat/features/variant_detail/presentation/variant_detai
 
 void main() {
   testWidgets(
-    'exposes recorded transmission names with their Arabic and English text directions',
+    'announces the absence of verified locus-level transmission associations',
     (tester) async {
       final semanticsHandle = tester.ensureSemantics();
 
@@ -26,9 +26,7 @@ void main() {
                 (ref) async => detail,
               ),
             ],
-            child: const MaterialApp(
-              home: _DetailHost(),
-            ),
+            child: const MaterialApp(home: _DetailHost()),
           ),
         );
         await tester.pumpAndSettle();
@@ -38,90 +36,25 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        const transmissionNames = <(String, TextDirection)>[
-          ('نَافِعٌ', TextDirection.rtl),
-          ('Nafi‘', TextDirection.ltr),
-          ('وَرْشٌ', TextDirection.rtl),
-          ('Warsh', TextDirection.ltr),
-          ('طَرِيقُ الْأَزْرَقِ', TextDirection.rtl),
-          ('Tariq al-Azraq', TextDirection.ltr),
-          ('قَالُونٌ', TextDirection.rtl),
-          ('Qalun', TextDirection.ltr),
-          ('طَرِيقُ أَبِي نَشِيطٍ', TextDirection.rtl),
-          ('Tariq Abi Nashit (through Ibn Buwyan)', TextDirection.ltr),
-        ];
+        const emptyMessage =
+            'No transmission associations are recorded for this Variant in the current dataset. No attribution is inferred from the reading forms.';
+        final message = find.text(emptyMessage);
+        expect(message, findsOneWidget);
+        expect(tester.getSemantics(message).label, contains(emptyMessage));
 
-        for (final (name, direction) in transmissionNames) {
-          final finder = find.text(name);
-          expect(finder, findsWidgets, reason: '$name should be displayed');
-
-          final text = tester.widget<Text>(finder.first);
-          expect(text.textDirection, direction, reason: name);
-
-          final semantics = tester.getSemantics(finder.first).getSemanticsData();
-          expect(semantics.label, contains(name), reason: name);
-        }
-
-        for (final label in ['Qāriʾ', 'Riwayah', 'Tariq']) {
-          expect(find.text(label), findsWidgets);
-        }
-
-        final displayedText = tester
-            .widgetList<Text>(find.byType(Text))
-            .map((widget) => widget.data)
-            .whereType<String>()
-            .toList();
-        final firstQari = displayedText.indexOf('Nafi‘');
-        final warsh = displayedText.indexOf('Warsh');
-        final azraq = displayedText.indexOf('Tariq al-Azraq');
-        final secondQari = displayedText.lastIndexOf('Nafi‘');
-        final qalun = displayedText.indexOf('Qalun');
-        final abuNashit =
-            displayedText.indexOf('Tariq Abi Nashit (through Ibn Buwyan)');
-        expect(firstQari, greaterThanOrEqualTo(0));
-        expect(warsh, greaterThan(firstQari));
-        expect(azraq, greaterThan(warsh));
-        expect(secondQari, greaterThan(azraq));
-        expect(qalun, greaterThan(secondQari));
-        expect(abuNashit, greaterThan(qalun));
-
-        const associationLabels = [
-          'Transmission association: Nafi‘, Warsh, Tariq al-Azraq',
-          'Transmission association: Nafi‘, Qalun, Tariq Abi Nashit (through Ibn Buwyan)',
-        ];
-        for (var index = 0; index < associationLabels.length; index++) {
-          final label = associationLabels[index];
-          final group = find.byWidgetPredicate(
-            (widget) => widget is Semantics && widget.properties.label == label,
-          );
-          expect(group, findsOneWidget, reason: label);
-          expect(
-            tester.widget<Semantics>(group).explicitChildNodes,
-            isTrue,
-            reason: '$label must preserve its hierarchy as child semantics',
-          );
-          expect(
-            find.descendant(
-              of: group,
-              matching: find.text(
-                index == 0 ? 'Nafi‘' : 'Qalun',
-              ),
-            ),
-            findsOneWidget,
-            reason: 'The Qāriʾ must remain inside its recorded association',
-          );
-          expect(
-            find.descendant(
-              of: group,
-              matching: find.text(
-                index == 0
-                    ? 'Tariq al-Azraq'
-                    : 'Tariq Abi Nashit (through Ibn Buwyan)',
-              ),
-            ),
-            findsOneWidget,
-            reason: 'The Ṭarīq must remain inside its recorded association',
-          );
+        for (final unsupportedName in [
+          'نَافِعٌ',
+          'Nafi‘',
+          'وَرْشٌ',
+          'Warsh',
+          'طَرِيقُ الْأَزْرَقِ',
+          'Tariq al-Azraq',
+          'قَالُونٌ',
+          'Qalun',
+          'طَرِيقُ أَبِي نَشِيطٍ',
+          'Tariq Abi Nashit (through Ibn Buwyan)',
+        ]) {
+          expect(find.text(unsupportedName), findsNothing);
         }
 
         expect(tester.takeException(), isNull);
