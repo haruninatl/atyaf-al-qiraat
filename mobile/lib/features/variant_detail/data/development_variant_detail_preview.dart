@@ -820,19 +820,6 @@ VariantDetail _buildAlBaqarahMiskinPreview(VariantExplorerItem item) {
     references: [nashr],
   );
 
-  const tanwinClaim = ScholarlyClaimDetail(
-    id: 'preview-claim-baqarah-184-tanwin',
-    claimType: 'reading_attribution',
-    subjectId: 'preview-reading-baqarah-184-tanwin',
-    subjectLabel: 'Reading form',
-    verificationStatus: 'unreviewed',
-    textAr:
-        'ذكر ابن الجزري أن باقي القراء يقرؤون «فِدْيَةٌ طَعَامُ» بالتنوين والرفع.',
-    textEn:
-        'Ibn al-Jazari records the remaining readers with tanwin on فِدْيَةٌ and the nominative طَعَامُ.',
-    references: [nashr],
-  );
-
   const numberClaim = ScholarlyClaimDetail(
     id: 'preview-claim-baqarah-184-number',
     claimType: 'reading_attribution',
@@ -904,7 +891,7 @@ VariantDetail _buildAlBaqarahMiskinPreview(VariantExplorerItem item) {
     ],
     insights: [insight],
     rules: const [],
-    claims: [idafaClaim, tanwinClaim, numberClaim, tafsirClaim],
+    claims: [idafaClaim, numberClaim, tafsirClaim],
     isDevelopmentPreview: true,
     previewSourceCitation: item.sourceCitation,
     previewSourceUrl: item.sourceUrl,
