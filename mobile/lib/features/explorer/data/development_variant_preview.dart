@@ -214,7 +214,7 @@ const developmentVariantPreviewItems = <VariantExplorerItem>[
     sourceCitation:
         'محمد بن محمد ابن الجزري، النشر في القراءات العشر، ج٢، ص٢٥٠؛ محمد بن جرير الطبري، جامع البيان، تفسير النساء، الآية ٤٣.',
     sourceUrl:
-        'https://www.jamharah.net/showthread.php?t=27555',
+        'https://khzanah.com/books/22642?pageIndex=676',
   ),
 
   VariantExplorerItem(
