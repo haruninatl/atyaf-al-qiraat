@@ -156,7 +156,7 @@ const developmentVariantPreviewItems = <VariantExplorerItem>[
     sourceCitation:
         'محمد بن محمد ابن الجزري، النشر في القراءات العشر، ج٢، فرش سورة البقرة، الآية ١٨٤؛ محمد بن جرير الطبري، جامع البيان، تفسير البقرة، الآية ١٨٤.',
     sourceUrl:
-        'https://ar.wikisource.org/wiki/النشر_في_القراءات_العشر/الجزء_الثاني',
+        'https://khzanah.com/books/22642?pageIndex=882',
   ),
 
 
