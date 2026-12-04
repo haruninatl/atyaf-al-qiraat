@@ -668,7 +668,7 @@ VariantDetail _buildAlBaqarahKutubPreview(VariantExplorerItem item) {
     page: '٢٣٧',
     citationDetail: 'فرش سورة البقرة، الآية ٢٨٥',
     sourceLocator:
-        'https://ar.wikisource.org/wiki/النشر_في_القراءات_العشر/الجزء_الثاني',
+        'https://khzanah.com/books/22642?pageIndex=882',
     quotationAr:
         'قرأ حمزة والكسائي وخلف: «وَكِتَابِهِ» على التوحيد، وقرأ الباقون على الجمع.',
     quotationEn:
@@ -783,7 +783,7 @@ VariantDetail _buildAlBaqarahMiskinPreview(VariantExplorerItem item) {
     volume: '٢',
     citationDetail: 'فرش سورة البقرة، الآية ١٨٤',
     sourceLocator:
-        'https://ar.wikisource.org/wiki/النشر_في_القراءات_العشر/الجزء_الثاني',
+        'https://khzanah.com/books/22642?pageIndex=882',
     quotationAr:
         'واختلفوا في (فدية طعام) فقرأ المدنيان وابن ذكوان (فدية) بغير تنوين (طعام) بالخفض وقرأ الباقون بالتنوين والرفع.\\n'
         'واختلفوا في (مساكين) فقرأ المدنيان وابن عامر على الجمع وقرأ الباقون (مسكين) على الإفراد.',
@@ -870,7 +870,7 @@ VariantDetail _buildAlBaqarahMiskinPreview(VariantExplorerItem item) {
         id: 'preview-reading-baqarah-184-idafa',
         textAr: 'فِدْيَةُ طَعَامِ مَسَاكِينَ',
         description:
-            'Construct form (iḍāfah) with the plural noun: the two Medinan readers and Ibn Dhakwan.',
+            'Combined display of two separately reported features. Ibn al-Jazari attributes the construct form to the two Medinan readers and Ibn Dhakwan, while the plural noun is separately attributed to the two Medinan readers and Ibn ‘Amir; the source does not state one merged attribution for this exact combination.',
         transmissions: [],
       ),
       VariantReadingDetail(
