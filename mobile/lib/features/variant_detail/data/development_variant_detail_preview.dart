@@ -147,7 +147,7 @@ VariantDetail _buildAlFatihahSiratPreview(VariantExplorerItem item) {
     volume: '١',
     citationDetail: 'ذكر اختلافهم في سورة أم القرآن',
     sourceLocator:
-        'https://ar.wikisource.org/wiki/النشر_في_القراءات_العشر/الجزء_الأول',
+        'https://www.islamweb.net/ar/library/content/70/83/ذكر-اختلافهم-في-سورة-أم-القرآن',
     quotationAr:
         'واختلفوا في: الصراط، وصراط. فرواه رويس حيث وقع وكيف أتى بالسين.',
     quotationEn:
@@ -162,7 +162,7 @@ VariantDetail _buildAlFatihahSiratPreview(VariantExplorerItem item) {
     volume: '١',
     citationDetail: 'مقدمة المؤلف: تقسيم وجوه اختلاف القراءات',
     sourceLocator:
-        'https://ar.wikisource.org/wiki/النشر_في_القراءات_العشر/الجزء_الأول',
+        'https://www.islamweb.net/ar/library/content/70/83/ذكر-اختلافهم-في-سورة-أم-القرآن',
     quotationAr:
         'فأما الأول فكالاختلاف في (الصراط، وعليهم، ويؤده، والقدس، ويحسب) ونحو ذلك مما يطلق عليه أنه لغات فقط.',
     quotationEn:
