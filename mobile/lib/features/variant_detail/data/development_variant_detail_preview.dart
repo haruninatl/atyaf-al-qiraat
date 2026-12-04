@@ -1022,7 +1022,7 @@ VariantDetail _buildAnNisaFatabayyanuPreview(VariantExplorerItem item) {
     volume: '٢',
     citationDetail: 'فرش سورة النساء، الآية ٩٤',
     sourceLocator:
-        'https://gcp.islamweb.net/ar/library/content/70/233/سورة-النساء',
+        'https://www.islamweb.org/ar/library/content/70/233/سورة-النساء',
     quotationAr:
         'قرأ حمزة والكسائي وخلف في الثلاثة «فَتَثَبَّتُوا» من التثبّت، وقرأ الباقون في الثلاثة من التبيّن.',
     quotationEn:
