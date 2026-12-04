@@ -34,6 +34,13 @@ void main() {
         );
         await tester.pumpAndSettle();
 
+        // ListView scroll positions can be restored between preview records.
+        // Bring the first section into the built viewport before asserting it.
+        await tester.scrollUntilVisible(
+          find.text('Reading forms'),
+          -400,
+        );
+        await tester.pumpAndSettle();
         expect(find.text('Reading forms'), findsOneWidget, reason: item.id);
         for (final reading in detail.readings) {
           expect(
