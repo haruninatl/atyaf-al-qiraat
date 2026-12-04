@@ -37,7 +37,7 @@ Al-Ṭabarī records the two forms without naming individual readers in this pas
 - The light form (يَطْهُرْنَ): the end of menstrual bleeding.
 - The intensified form (يَطَّهَّرْنَ): washing with water; he explains its form from يَتَطَهَّرْنَ, with the tāʾ assimilated into the ṭāʾ because their articulation points are close.
 
-Al-Ṭabarī then explicitly prefers the intensified reading in his own exegetical judgment, reasoning that the light form might be misunderstood to permit intercourse after bleeding stops but before washing. Record this as al-Ṭabarī's tafsīr preference, not as a rejection of the canonical status of the other reading, not as a consensus of the qurrāʾ, and not as a standalone legal ruling.
+Al-Ṭabarī then explicitly prefers the intensified reading in his own exegetical judgment, reasoning that the light form might be misunderstood to permit intercourse after bleeding stops but before washing. In his discussion of the following clause فَإِذَا تَطَهَّرْنَ, he records differing explanations of the required purification (including washing, wuḍūʾ, and washing the affected area) before arguing for washing with water. Preserve this as his exegetical discussion and preference; do not compress the reported alternatives into a single unanimous view. His preference for the intensified reading is not a rejection of the canonical status of the other reading, not a consensus of the qurrāʾ, and not a standalone legal ruling.
 
 Educational synthesis (not a quotation or consensus claim): the two forms foreground distinguishable stages or aspects in the discussion—cessation of bleeding and ritual washing. The verse's following phrase فَإِذَا تَطَهَّرْنَ is also part of the exegetical context. Do not claim that every scholar interprets the relation identically, or turn this summary into a fatwā.
 
@@ -46,7 +46,7 @@ Educational synthesis (not a quotation or consensus claim): the two forms foregr
 1. Ibn al-Jazarī, *al-Nashr fī al-qirāʾāt al-ʿashr*, Sūrat al-Baqarah, locus at 2:222, searchable digital text: https://khzanah.com/books/22642?pageIndex=884. This is the direct digital locator for the quoted locus; the page index is a website locator, not a verified printed page number.
 2. Ibn al-Jazarī, *al-Nashr fī al-qirāʾāt al-ʿashr*, locus under Al-Baqarah 2:222, alternate digital transcription: https://bustanalquran.com/ayah/2/222
 3. Muḥammad Sālim Muḥaysin, *al-Mughnī fī tawjīh al-qirāʾāt al-ʿashr al-mutawātirah*, vol. 1, p. 247: https://ablibrary.net/book_content/b/8330/247. This secondary source explicitly names Shuʿbah, Ḥamzah, al-Kisāʾī, and Khalaf al-ʿĀshir for the intensified form, and the remaining readers for the light form. Its footnote identifies the *al-Nashr* reference as vol. 2, p. 430.
-4. Al-Ṭabarī, *Jāmiʿ al-bayān*, commentary on Al-Baqarah 2:222, especially the discussion of وَلا تَقْرَبُوهُنَّ حَتَّى يَطْهُرْنَ: https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya222.html
+4. Al-Ṭabarī, *Jāmiʿ al-bayān*, commentary on Al-Baqarah 2:222, especially the reading discussion under وَلا تَقْرَبُوهُنَّ حَتَّى يَطْهُرْنَ and the distinct reports under فَإِذَا تَطَهَّرْنَ: https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya222.html
 5. Ibn ʿĀshūr, *al-Taḥrīr wa-l-tanwīr*, commentary on Al-Baqarah 2:222: https://quran-tafsir.net/ashour/sura2-aya222.html
 6. Al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān*, commentary on Al-Baqarah 2:222: https://quran.ksu.edu.sa/tafseer/qortobi/sura2-aya222.html
 
