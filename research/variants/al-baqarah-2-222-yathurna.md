@@ -43,16 +43,17 @@ Educational synthesis (not a quotation or consensus claim): the two forms foregr
 
 ## Sources
 
-1. Ibn al-Jazarī, *al-Nashr fī al-qirāʾāt al-ʿashr*, locus under Al-Baqarah 2:222, direct digital transcription and displayed quotation: https://bustanalquran.com/ayah/2/222
-2. Al-Ṭabarī, *Jāmiʿ al-bayān*, commentary on Al-Baqarah 2:222, especially the discussion of وَلا تَقْرَبُوهُنَّ حَتَّى يَطْهُرْنَ: https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya222.html
-3. Ibn ʿĀshūr, *al-Taḥrīr wa-l-tanwīr*, commentary on Al-Baqarah 2:222: https://quran-tafsir.net/ashour/sura2-aya222.html
-4. Al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān*, commentary on Al-Baqarah 2:222: https://quran.ksu.edu.sa/tafseer/qortobi/sura2-aya222.html
-5. Muḥammad Sālim Muḥaysin, *al-Mughnī fī tawjīh al-qirāʾāt al-ʿashr al-mutawātirah*, p. 247, for a secondary comparison of the forms and attributions: https://ablibrary.net/book_content/b/8330/247
+1. Ibn al-Jazarī, *al-Nashr fī al-qirāʾāt al-ʿashr*, locus under Al-Baqarah 2:222, digital transcription and displayed quotation: https://bustanalquran.com/ayah/2/222
+2. A secondary online post reproduces the same Ibn al-Jazarī passage and gives the locator as *al-Nashr*, vol. 2, p. 227: https://jamharah.net/showpost.php?p=175029&postcount=65. This is a useful locator lead, not a substitute for checking the printed edition.
+3. Muḥammad Sālim Muḥaysin, *al-Mughnī fī tawjīh al-qirāʾāt al-ʿashr al-mutawātirah*, p. 247: https://ablibrary.net/book_content/b/8330/247. This secondary source explicitly names Shuʿbah, Ḥamzah, al-Kisāʾī, and Khalaf al-ʿĀshir for the intensified form, and the remaining readers for the light form. Its footnote points to *al-Nashr*, vol. 2, p. 430, which does not match the vol. 2, p. 227 locator reproduced by the secondary online post above. The pagination discrepancy is unresolved and must be checked against the selected edition.
+4. Al-Ṭabarī, *Jāmiʿ al-bayān*, commentary on Al-Baqarah 2:222, especially the discussion of وَلا تَقْرَبُوهُنَّ حَتَّى يَطْهُرْنَ: https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya222.html
+5. Ibn ʿĀshūr, *al-Taḥrīr wa-l-tanwīr*, commentary on Al-Baqarah 2:222: https://quran-tafsir.net/ashour/sura2-aya222.html
+6. Al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān*, commentary on Al-Baqarah 2:222: https://quran.ksu.edu.sa/tafseer/qortobi/sura2-aya222.html
 
 ## Verification cautions
 
-- The displayed *al-Nashr* transcription is a digital quotation hosted in a modern Quranic reference site. Before approval for production, compare it against the selected primary edition and record its volume/page from that edition.
-- The source wording names Abū Bakr; the dossier identifies him as Shuʿbah. Verify this identification against the chosen edition and transmission reference before scholarly approval.
+- The displayed *al-Nashr* transcription is a digital quotation hosted in a modern Quranic reference site. The vol. 2, p. 227 locator is reported by a secondary online post; another secondary work cites vol. 2, p. 430. Resolve this pagination discrepancy against the chosen primary edition before scholarly approval.
+- The source wording names Abū Bakr; the dossier identifies him as Shuʿbah. A secondary qirāʾāt work explicitly supplies the name Shuʿbah, but the identification should still be checked against the chosen edition and transmission reference.
 - Preserve the ʿĀṣim distinction: Shuʿbah's attribution here must not be generalized to all transmissions from ʿĀṣim.
 - Al-Ṭabarī's passage explains the readings and states his preference; it does not supply the named Ten-Reader attribution.
 - Keep all claims marked unreviewed until checked by a qualified reviewer against the cited primary editions.
