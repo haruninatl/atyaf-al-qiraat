@@ -1020,7 +1020,7 @@ VariantDetail _buildAnNisaFatabayyanuPreview(VariantExplorerItem item) {
     titleEn: 'Al-Nashr fi al-Qira’at al-‘Ashr',
     authorAr: 'مُحَمَّدُ بْنُ مُحَمَّدِ ابْنُ الْجَزَرِيِّ',
     volume: '٢',
-    citationDetail: 'فرش سورة النساء، الآية ٩٤',
+    citationDetail: 'النساء ٤:٩٤ (موضعان)، والحجرات ٤٩:٦',
     sourceLocator:
         'https://www.islamweb.org/ar/library/content/70/233/سورة-النساء',
     quotationAr:
