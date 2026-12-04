@@ -196,7 +196,7 @@ const developmentVariantPreviewItems = <VariantExplorerItem>[
     sourceCitation:
         'محمد بن محمد ابن الجزري، النشر في القراءات العشر، ج٢، فرش سورة النساء، الآية ٩٤؛ محمد بن جرير الطبري، جامع البيان، تفسير النساء، الآية ٩٤.',
     sourceUrl:
-        'https://gcp.islamweb.net/ar/library/content/70/233/سورة-النساء',
+        'https://www.islamweb.org/ar/library/content/70/233/سورة-النساء',
   ),
 
   VariantExplorerItem(
