@@ -40,7 +40,7 @@ const developmentVariantPreviewItems = <VariantExplorerItem>[
     sourceCitation:
         'محمد بن محمد ابن الجزري، النشر في القراءات العشر، ج١، باب ذكر اختلافهم في سورة أم القرآن.',
     sourceUrl:
-        'https://ar.wikisource.org/wiki/النشر_في_القراءات_العشر/الجزء_الأول',
+        'https://www.islamweb.net/ar/library/content/70/83/ذكر-اختلافهم-في-سورة-أم-القرآن',
   ),
   VariantExplorerItem(
     id: 'preview-al-baqarah-2-259-nunshiru',
