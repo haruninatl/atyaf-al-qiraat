@@ -178,7 +178,7 @@ const developmentVariantPreviewItems = <VariantExplorerItem>[
     sourceCitation:
         'محمد بن محمد ابن الجزري، النشر في القراءات العشر، ج٢، فرش سورة البقرة، الآية ١٣٢؛ الحسين بن مسعود البغوي، معالم التنزيل، تفسير البقرة، الآية ١٣٢.',
     sourceUrl:
-        'https://www.islamweb.org/ar/library/content/70/229/ذكر-اختلافهم-في-سورة-البقرة',
+        'https://quranpedia.app/uloom/nashr/sura2-aya132.html',
   ),
 
   VariantExplorerItem(
