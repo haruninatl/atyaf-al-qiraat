@@ -45,6 +45,7 @@ The following candidate studies are present in `research/variants/`. This is a n
 | Āl ʿImrān 3:146 | قَاتَلَ / قُتِلَ | [al-imran-3-146-qatala.md](variants/al-imran-3-146-qatala.md) |
 | Al-Baqarah 2:222 | يَطْهُرْنَ / يَطَّهَّرْنَ | [al-baqarah-2-222-yathurna.md](variants/al-baqarah-2-222-yathurna.md) |
 | Al-Baqarah 2:259 | نُنْشِرُهَا / نُنْشِزُهَا | [al-baqarah-2-259-nunshiru.md](variants/al-baqarah-2-259-nunshiru.md) |
+| Al-Baqarah 2:285 | وَكُتُبِهِ / وَكِتَابِهِ | [al-baqarah-2-285-kutub.md](variants/al-baqarah-2-285-kutub.md) |
 
 These entries are research candidates only. Their presence in this index does not certify the transcription, attribution, interpretation, or source edition. Check each dossier's specific cautions and evidence before relying on a claim. In particular, do not treat a reader-level attribution as a detailed Riwayah or Ṭarīq assignment.
 
