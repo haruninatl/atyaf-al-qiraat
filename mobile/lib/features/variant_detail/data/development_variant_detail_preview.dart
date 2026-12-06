@@ -160,9 +160,9 @@ VariantDetail _buildAlFatihahSiratPreview(VariantExplorerItem item) {
     titleEn: 'Al-Nashr fi al-Qira’at al-‘Ashr',
     authorAr: 'مُحَمَّدُ بْنُ مُحَمَّدِ ابْنُ الْجَزَرِيِّ',
     volume: '١',
-    citationDetail: 'مقدمة المؤلف: تقسيم وجوه اختلاف القراءات',
+    citationDetail: 'المقدمة، حقيقة اختلاف السبعة الأحرف وفائدته، ج١، ص٥٨',
     sourceLocator:
-        'https://www.islamweb.net/ar/library/content/70/83/ذكر-اختلافهم-في-سورة-أم-القرآن',
+        'https://najafdesertlibrary.com/book/النشر-في-القراءات-العشر/v/1/p/58',
     quotationAr:
         'فأما الأول فكالاختلاف في (الصراط، وعليهم، ويؤده، والقدس، ويحسب) ونحو ذلك مما يطلق عليه أنه لغات فقط.',
     quotationEn:
