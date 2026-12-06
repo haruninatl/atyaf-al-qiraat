@@ -43,6 +43,7 @@ The following candidate studies are present in `research/variants/`. This is a n
 | Al-Baqarah 2:10 | يَكْذِبُونَ / يُكَذِّبُونَ | [al-baqarah-2-10-yakdhibun.md](variants/al-baqarah-2-10-yakdhibun.md) |
 | Al-Baqarah 2:125 | وَاتَّخِذُوا / وَاتَّخَذُوا | [al-baqarah-2-125-ittakhidhu.md](variants/al-baqarah-2-125-ittakhidhu.md) |
 | Al-Baqarah 2:132 | وَأَوْصَىٰ / وَوَصَّىٰ | [al-baqarah-2-132-awsa.md](variants/al-baqarah-2-132-awsa.md) |
+| Al-Baqarah 2:184 | فِدْيَةُ طَعَامِ / فِدْيَةٌ طَعَامُ; مِسْكِينٍ / مَسَاكِينَ | [al-baqarah-2-184-miskin.md](variants/al-baqarah-2-184-miskin.md) |
 | Āl ʿImrān 3:146 | قَاتَلَ / قُتِلَ | [al-imran-3-146-qatala.md](variants/al-imran-3-146-qatala.md) |
 | Al-Baqarah 2:222 | يَطْهُرْنَ / يَطَّهَّرْنَ | [al-baqarah-2-222-yathurna.md](variants/al-baqarah-2-222-yathurna.md) |
 | Al-Baqarah 2:259 | نُنْشِرُهَا / نُنْشِزُهَا | [al-baqarah-2-259-nunshiru.md](variants/al-baqarah-2-259-nunshiru.md) |
