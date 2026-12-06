@@ -41,6 +41,7 @@ The following candidate studies are present in `research/variants/`. This is a n
 | Al-Fātiḥah 1:4 | مَالِكِ / مَلِكِ | [al-fatihah-1-4-malik.md](variants/al-fatihah-1-4-malik.md) |
 | Al-Baqarah 2:9 | يُخَادِعُونَ / يَخْدَعُونَ (second occurrence only) | [al-baqarah-2-9-yukhadiun.md](variants/al-baqarah-2-9-yukhadiun.md) |
 | Al-Baqarah 2:10 | يَكْذِبُونَ / يُكَذِّبُونَ | [al-baqarah-2-10-yakdhibun.md](variants/al-baqarah-2-10-yakdhibun.md) |
+| Al-Baqarah 2:125 | وَاتَّخِذُوا / وَاتَّخَذُوا | [al-baqarah-2-125-ittakhidhu.md](variants/al-baqarah-2-125-ittakhidhu.md) |
 | Al-Baqarah 2:222 | يَطْهُرْنَ / يَطَّهَّرْنَ | [al-baqarah-2-222-yathurna.md](variants/al-baqarah-2-222-yathurna.md) |
 | Al-Baqarah 2:259 | نُنْشِرُهَا / نُنْشِزُهَا | [al-baqarah-2-259-nunshiru.md](variants/al-baqarah-2-259-nunshiru.md) |
 
