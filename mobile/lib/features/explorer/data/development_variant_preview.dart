@@ -33,9 +33,9 @@ const developmentVariantPreviewItems = <VariantExplorerItem>[
     ],
     hasMeaningInsights: true,
     descriptionAr:
-        'اختلاف صوتي في أداء الصاد والسين، وقد صنفه ابن الجزري ضمن اختلاف اللغات.',
+        'نقل ابن الجزري وجوهًا متعددة: السين عن رويس وبعض روايات قنبل، والإشمام عن حمزة مع اختلاف الرواية عن خلاد. وتفاصيل الطرق غير مستوعبة في هذه البطاقة.',
     descriptionEn:
-        'A phonetic variation in the realization of ṣād and sīn. Ibn al-Jazari classifies this as linguistic variation, not a change in meaning.',
+        'Ibn al-Jazari records several transmission-specific treatments: sīn with Ruways and some reports from Qunbul, and ishmām in Ḥamzah’s transmissions with differing reports from Khallād. This card does not attempt to enumerate the detailed routes.',
     isDevelopmentPreview: true,
     sourceCitation:
         'محمد بن محمد ابن الجزري، النشر في القراءات العشر، ج١، باب ذكر اختلافهم في سورة أم القرآن.',
