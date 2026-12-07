@@ -19,13 +19,15 @@
 ### 1. Ibn al-Jazarī, النشر في القراءات العشر
 - Author: Muḥammad ibn Muḥammad Ibn al-Jazarī.
 - Work: *Al-Nashr fī al-Qirāʾāt al-ʿAshr*, part 2, فرش سورة البقرة.
-- Stable locator: https://ar.wikisource.org/wiki/النشر_في_القراءات_العشر/الجزء_الثاني
+- Stable locator: https://ar.wikisource.org/wiki/النشر_في_القراءات_العشر/الجزء_الثاني (digital text witness; section `ذكر اختلافهم في سورة البقرة`, searchable at the entry for `(واتخذوا)`).
 - Relevant passage under اختلافهم في سورة البقرة:
   > واختلفوا في (واتخذوا) فقرأ نافع وابن عامر بفتح الخاء على الخبر وقرأ الباقون بكسرها على الأمر.
 - Faithful translation: Ibn al-Jazarī states that Nāfiʿ and Ibn ʿĀmir read the khāʾ with fatḥah as an indicative statement, while the remaining readers read it with kasrah as an imperative.
 - What this establishes: reader-level attribution in the Ten-Reader framework as stated in this passage.
 - What it does not establish: any specific Riwayah, Ṭarīq, or Wajh assignment. Do not infer those levels from this summary.
-- Verification limitation: the online transcription is a digital text witness. The printed edition, page number, and transcription should be checked before scholarly approval.
+- Digital-text verification: checked against the accessible Wikisource text on 2026-12-06; the displayed wording is `واختلفوا في: (واتخذوا) فقرأ نافع وابن عامر بفتح الخاء على الخبر وقرأ الباقون بكسرها على الأمر.` The transcription in this dossier matches that digital witness.
+- Independent secondary corroboration: Quranpedia's Al-Baqarah 2:125 qirāʾāt note explicitly identifies the fatḥah form as the reading of Nāfiʿ and Ibn ʿĀmir, citing *al-Nashr* 2/222: https://quranpedia.net/tafsir/al-baqara/125. This is corroboration, not a substitute for the primary source.
+- Verification limitation: the printed edition/page image has not been checked. The Wikisource text is a digital text witness; do not treat this as full bibliographic or scholarly verification.
 
 ### 2. Al-Ṭabarī, جامع البيان عن تأويل آي القرآن
 - Author: Muḥammad ibn Jarīr al-Ṭabarī.
@@ -56,8 +58,10 @@
 
 ## Verification record
 - Primary qirāʾāt source located: yes
+- Primary digital transcription checked against accessible text: yes (2026-12-06)
+- Secondary attribution corroboration located: yes (Quranpedia note citing *al-Nashr* 2/222)
 - Tafsīr source located: yes
-- Reader-level attribution: stated by *al-Nashr*; awaiting independent checking against a reliable printed edition
+- Reader-level attribution: explicitly stated by *al-Nashr*; printed-edition verification still outstanding
 - Arabic transcription checked against a page image: no
 - Riwayah / Ṭarīq assignments: intentionally withheld
 - Claim-to-source scope distinguished: yes, provisionally
