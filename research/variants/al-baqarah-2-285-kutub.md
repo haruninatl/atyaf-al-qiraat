@@ -35,10 +35,14 @@
 - Author: Muḥammad ibn Jarīr al-Ṭabarī.
 - Work: *Jāmiʿ al-Bayān*, tafsīr of Al-Baqarah 2:285.
 - Locator: https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya285.html
+- Relevant wording (digital text checked 2026-12-06):
+  > فقرأ ذلك عامة قرأة المدينة وبعض قرأة أهل العراق (وكتبه) على وجه جمع "الكتاب"، على معنى: والمؤمنون كل آمن بالله وملائكته وجميع كتبه التي أنـزلها على أنبيائه ورسله.
+  >
+  > وقرأ ذلك جماعة من قرأة أهل الكوفة: (وكتابه)، بمعنى: والمؤمنون كل آمن بالله وملائكته وبالقرآن الذي أنزله على نبيه محمد صلى الله عليه وسلم.
 - Al-Ṭabarī reports the plural as the reading of most readers of Madinah and some readers of Iraq, and the singular as the reading of a group of readers of Kūfah.
 - In explaining the plural, he gives the sense of belief in all the scriptures sent to the prophets and messengers.
 - In explaining the singular, he reports the sense of belief in the Qurʾān sent to the Prophet Muḥammad ﷺ. He also transmits Ibn ʿAbbās's explanation that `كِتَاب` can be used generically, as a singular collective noun.
-- Al-Ṭabarī states his own preference for the plural, citing its coordination with the surrounding plurals `مَلَائِكَتِهِ` and `رُسُلِهِ`.
+- Al-Ṭabarī states his own preference for the plural, citing its coordination with the surrounding plurals `مَلَائِكَتِهِ` and `رُسُلِهِ`. His wording is: `فإن الذي هو أعجب إلي من القراءة في ذلك أن يقرأ بلفظ الجمع، لأن الذي قبله جمع، والذي بعده كذلك`.
 - Classification: regional reading report, transmitted explanation attributed to Ibn ʿAbbās, and al-Ṭabarī's own tafsīr preference. These are distinct claims.
 - Al-Ṭabarī's preference is not a rejection of the canonical status of the singular reading.
 
@@ -58,8 +62,9 @@
 
 ## Verification record
 - Direct *al-Nashr* locus located: yes
-- Corroborating qirāʾāt commentary located: yes
-- Tafsīr locus located: yes
+- *Al-Nashr* digital transcription checked: yes (2026-12-06)
+- Corroborating qirāʾāt commentary located and checked: yes (*Sharḥ Ṭayyibat al-Nashr*, vol. 2, p. 227)
+- Al-Ṭabarī digital text checked, including his own preference: yes (2026-12-06)
 - Reader-level attribution: cross-checked in two digital qirāʾāt references
 - Arabic transcription checked against printed page image: no
 - Riwayah / Ṭarīq assignments: intentionally withheld
