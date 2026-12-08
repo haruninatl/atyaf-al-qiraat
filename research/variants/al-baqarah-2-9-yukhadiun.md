@@ -19,7 +19,7 @@ This is a morphological/lexical reading difference with an explicit exegetical d
 
 The locus-specific passage in Ibn al-Jazarī's *al-Nashr fī al-qirāʾāt al-ʿashr* reads:
 
-> (واختلفوا) في: (وما يخادعون) فقرأ نافع وابن كثير وأبو عمرو بضم الياء وألف بعد الخاء وكسر الدال. وقرأ الباقون بفتح الياء وسكون الخاء وفتح الدال من غير ألف (واتفقوا) على قراءة الحرف الأول هنا ﴿يخادعون الله﴾، وفي النساء كذلك...
+> (واخْتَلَفُوا) فِي: (وَما يُخادِعُونَ) فَقَرَأ نافِعٌ وابْنُ كَثِيرٍ وأبُو عَمْرٍو بِضَمِّ الياءِ وألِفٍ بَعْدَ الخاءِ وكَسْرِ الدالِ. وقَرَأ الباقُونَ بِفَتْحِ الياءِ وسُكُونِ الخاءِ وفَتْحِ الدالِ مِن غَيْرِ ألِفٍ (واتَّفَقُوا) عَلى: قِراءَةِ الحَرْفِ الأوَّلِ هُنا ﴿يُخادِعُونَ اللَهَ﴾، وفي النِساءِ كَذَلِكَ كَراهِيَةَ التَصْرِيحِ بِهَذا الفِعْلِ القَبِيحِ أنْ يَتَوَجَّهَ إلى اللَهِ تَعالى فَأخْرَجَ المُفاعَلَةَ لِذَلِكَ - واللَهُ أعْلَمُ -.
 
 Attribution:
 
@@ -27,6 +27,8 @@ Attribution:
 - **يَخْدَعُونَ**: the remaining seven of the Ten Readers: Ibn ʿĀmir, ʿĀṣim, Ḥamzah, al-Kisāʾī, Abū Jaʿfar, Yaʿqūb, and Khalaf al-ʿĀshir.
 
 The quoted *al-Nashr* wording itself names the first three and says الباقون for the second group. The seven names above are the expansion of that remainder within the Ten-Reader set; retain the distinction between the source's wording and the explanatory expansion.
+
+The same passage explicitly states agreement on the first occurrence, يُخَادِعُونَ اللَّهَ, and on the corresponding occurrence in Sūrat al-Nisāʾ. Its appended explanation attributes the use of the Form III wording there to avoiding an explicit attribution of this reprehensible act toward Allah: «كراهية التصريح بهذا الفعل القبيح أن يتوجه إلى الله تعالى فأخرج المفاعلة لذلك - والله أعلم». This is the explanation given in the *al-Nashr* passage; keep it distinct from al-Ṭabarī's separate grammatical analysis.
 
 ## Linguistic and tafsīr discussion
 
@@ -42,14 +44,14 @@ Educational synthesis (not a quotation or consensus claim): the two forms invite
 
 ## Sources
 
-1. Ibn al-Jazarī, *al-Nashr fī al-qirāʾāt al-ʿashr*, vol. 2, p. 207 (printed locator as reported in searchable digital reproductions), locus Al-Baqarah 2:9: https://quranpedia.app/uloom/nashr/sura2-aya9.html. This digital page reproduces the locus-specific wording and the Ten-Reader attribution.
+1. Ibn al-Jazarī, *al-Nashr fī al-qirāʾāt al-ʿashr*, vol. 2, p. 207 (printed locator as reported in the digital reproduction), locus Al-Baqarah 2:9: https://quranpedia.app/uloom/nashr/sura2-aya9.html. The Arabic transcription was checked against the accessible digital page on 2026-12-08; the printed page image and edition details have not yet been independently checked. The passage supplies the locus-specific attribution, confirms agreement on the first occurrence, and includes the author's explanatory note concerning its wording.
 2. Muḥammad Sālim Muḥaysin, *al-Hādī: Sharḥ Ṭayyibat al-Nashr fī al-qirāʾāt al-ʿashr*, vol. 2, p. 19: https://ablibrary.net/book_content/b/14154/19. This secondary explanation expands the رمز in Ṭayyibat al-Nashr and identifies the seven readers of يَخْدَعُونَ; it also explains the morphological form.
 3. Al-Ṭabarī, *Jāmiʿ al-bayān*, commentary on Al-Baqarah 2:9, especially his discussion of يُخَادِعُونَ اللَّهَ and وَمَا يَخْدَعُونَ إِلَّا أَنْفُسَهُمْ: https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya9.html. The passage records his morphological discussion and explicit preference for يَخْدَعُونَ.
 4. Al-Ṭabarī, *Jāmiʿ al-bayān*, alternate digital text for the same locus: https://quran.com/ar/al-baqarah/9/tafsirs/ar-tafsir-al-tabari.
 
 ## Verification cautions
 
-- The direct *al-Nashr* digital locus supplies the reading attribution. Compare it against the selected printed/scanned edition before scholarly approval; record edition details and confirm the printed pagination.
+- The *al-Nashr* digital transcription and locus-specific wording were checked on 2026-12-08. Compare against the selected printed/scanned edition before scholarly approval; record edition details and confirm the printed pagination.
 - The primary passage names Nāfiʿ, Ibn Kathīr, and Abū ʿAmr, then uses الباقون. The seven remaining names are an expansion of that term, not a verbatim list in the quoted sentence.
 - Keep the first occurrence يُخَادِعُونَ اللَّهَ distinct from the second disputed occurrence. The primary qirāʾāt source explicitly states agreement on the first.
 - Al-Ṭabarī's preference for يَخْدَعُونَ is an exegetical judgment. Both forms remain within the canonical Ten-Reader transmission as established by the qirāʾāt source.
