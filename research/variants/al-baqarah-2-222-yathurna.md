@@ -32,27 +32,36 @@ The remaining transmissions/readers in the Ten-Reader framework have the light f
 
 ## Linguistic and tafsīr discussion
 
-Al-Ṭabarī records the two forms without naming individual readers in this passage. He explains:
+Al-Ṭabarī records the two forms without naming individual readers in this passage. His wording distinguishes the two explanations:
 
-- The light form (يَطْهُرْنَ): the end of menstrual bleeding.
-- The intensified form (يَطَّهَّرْنَ): washing with water; he explains its form from يَتَطَهَّرْنَ, with the tāʾ assimilated into the ṭāʾ because their articulation points are close.
+> «فأما الذين قرءوه بتخفيف "الهاء" وضمها، فإنهم وجهوا معناه إلى: ... حتى ينقطع عنهن دم الحيض ويَطهُرن».
 
-Al-Ṭabarī then explicitly prefers the intensified reading in his own exegetical judgment, reasoning that the light form might be misunderstood to permit intercourse after bleeding stops but before washing. In his discussion of the following clause فَإِذَا تَطَهَّرْنَ, he records differing explanations of the required purification (including washing, wuḍūʾ, and washing the affected area) before arguing for washing with water. Preserve this as his exegetical discussion and preference; do not compress the reported alternatives into a single unanimous view. His preference for the intensified reading is not a rejection of the canonical status of the other reading, not a consensus of the qurrāʾ, and not a standalone legal ruling.
+For the intensified form, he writes:
+
+> «وأما الذين قرءوا ذلك بتشديد "الهاء" وفتحها، فإنهم عنوا به: حتى يغتسلن بالماء. وشددوا "الطاء" لأنهم قالوا: معنى الكلمة: حتى يتطهَّرْنَ، أدغمت "التاء" في "الطاء" لتقارب مخرجيهما».
+
+The digital text's phrase «بتشديد الهاء وفتحها» is reproduced as displayed; in the same sentence al-Ṭabarī explicitly explains the assimilation as إدغام التاء في الطاء. Do not silently harmonize the wording when quoting.
+
+Al-Ṭabarī then states his preference:
+
+> «وأولى القراءتين بالصواب في ذلك قراءة من قرأ: (حَتَّى يَطَّهَّرْنَ) بتشديدها وفتحها».
+
+His stated concern is that the light form might be misunderstood to permit intercourse after bleeding stops but before washing. In the discussion of the following clause فَإِذَا تَطَهَّرْنَ, he records differing explanations of the required purification (including washing, wuḍūʾ, and washing the affected area) before arguing for washing with water. Preserve this as his exegetical discussion and preference; do not compress the reported alternatives into a single unanimous view. His preference for the intensified reading is not a rejection of the canonical status of the other reading, not a consensus of the qurrāʾ, and not a standalone legal ruling. The digital commentary was checked on 2026-12-08; verify the quotations against the selected printed edition before scholarly approval.
 
 Educational synthesis (not a quotation or consensus claim): the two forms foreground distinguishable stages or aspects in the discussion—cessation of bleeding and ritual washing. The verse's following phrase فَإِذَا تَطَهَّرْنَ is also part of the exegetical context. Do not claim that every scholar interprets the relation identically, or turn this summary into a fatwā.
 
 ## Sources
 
-1. Ibn al-Jazarī, *al-Nashr fī al-qirāʾāt al-ʿashr*, Sūrat al-Baqarah, locus at 2:222, searchable digital text: https://khzanah.com/books/22642?pageIndex=884. This is the direct digital locator for the quoted locus; the page index is a website locator, not a verified printed page number.
+1. Ibn al-Jazarī, *al-Nashr fī al-qirāʾāt al-ʿashr*, Sūrat al-Baqarah, locus at 2:222, searchable digital text checked 2026-12-08: https://khzanah.com/books/22642?pageIndex=884. This is the direct digital locator for the quoted locus; the page index is a website locator, not a verified printed page number.
 2. Ibn al-Jazarī, *al-Nashr fī al-qirāʾāt al-ʿashr*, locus under Al-Baqarah 2:222, alternate digital transcription: https://bustanalquran.com/ayah/2/222
 3. Muḥammad Sālim Muḥaysin, *al-Mughnī fī tawjīh al-qirāʾāt al-ʿashr al-mutawātirah*, vol. 1, p. 247: https://ablibrary.net/book_content/b/8330/247. This secondary source explicitly names Shuʿbah, Ḥamzah, al-Kisāʾī, and Khalaf al-ʿĀshir for the intensified form, and the remaining readers for the light form. Its footnote identifies the *al-Nashr* reference as vol. 2, p. 430.
-4. Al-Ṭabarī, *Jāmiʿ al-bayān*, commentary on Al-Baqarah 2:222, especially the reading discussion under وَلا تَقْرَبُوهُنَّ حَتَّى يَطْهُرْنَ and the distinct reports under فَإِذَا تَطَهَّرْنَ: https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya222.html
+4. Al-Ṭabarī, *Jāmiʿ al-bayān*, commentary on Al-Baqarah 2:222, especially the reading discussion under وَلا تَقْرَبُوهُنَّ حَتَّى يَطْهُرْنَ and the distinct reports under فَإِذَا تَطَهَّرْنَ, digital text checked 2026-12-08: https://quran.ksu.edu.sa/tafseer/tabary/sura2-aya222.html. The digital page gives his two reading explanations, his explicit preference, and his separate discussion of purification reports; printed-edition pagination remains to be verified.
 5. Ibn ʿĀshūr, *al-Taḥrīr wa-l-tanwīr*, commentary on Al-Baqarah 2:222: https://quran-tafsir.net/ashour/sura2-aya222.html
 6. Al-Qurṭubī, *al-Jāmiʿ li-aḥkām al-Qurʾān*, commentary on Al-Baqarah 2:222: https://quran.ksu.edu.sa/tafseer/qortobi/sura2-aya222.html
 
 ## Verification cautions
 
-- The searchable *al-Nashr* text at Khzanah supplies a direct digital locus, while Muḥaysin's footnote gives the printed locator vol. 2, p. 430. The digital page index is not itself a printed pagination reference. Compare the passage against the selected physical or scanned edition and record its edition details before scholarly approval.
+- The searchable *al-Nashr* text at Khzanah supplies a direct digital locus, while Muḥaysin's footnote gives the printed locator vol. 2, p. 430. The digital page index is not itself a printed pagination reference. The locus was rechecked on 2026-12-08; compare it against the selected physical or scanned edition and record its edition details before scholarly approval.
 - The source wording names Abū Bakr; Muḥaysin explicitly identifies the intensified-form transmitter as Shuʿbah. Preserve the ʿĀṣim distinction: Shuʿbah's attribution here must not be generalized to all transmissions from ʿĀṣim.
 - Al-Ṭabarī's passage explains the readings and states his preference; it does not supply the named Ten-Reader attribution.
 - Keep all claims marked unreviewed until checked by a qualified reviewer against the cited primary editions.
