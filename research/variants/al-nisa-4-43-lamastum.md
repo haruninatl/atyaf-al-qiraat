@@ -37,6 +37,20 @@ According to the transcribed *al-Nashr* passage:
 
 The source excerpt is stated at reader level. Do not invent or expand Riwayah/Ṭarīq associations from this summary. The exact source wording, particularly the identity and scope of «خلف», should be checked against the full passage and the relevant transmission context before production associations are created.
 
+## Independent qirāʾāt-source cross-check
+
+A second specialist reference was checked against the reader-level summary:
+
+- Author: أحمد بن محمد الدمياطي، المعروف بالبَنَّاء
+- Work: إتحاف فضلاء البشر في القراءات الأربعة عشر
+- Locator: page 242 in the digital text
+- URL: https://ablibrary.net/book_content/b/12702/242?lang=ar
+- Exact wording:
+  «واختلف في لامَسْتُمُ [الآية: 43] هنا والمائدة [الآية: 6] فحمزة والكسائي وكذا خلف بغير ألف فيهما وافقهم الأعمش والباقون بالألف»
+- This independently supports the attribution to Ḥamzah, al-Kisāʾī, and Khalaf, and explicitly adds al-Aʿmash in the fourteen-reading framework. It therefore supports retaining Khalaf in this ten-reading study; it does not make al-Aʿmash part of the Ten Canonical Readings.
+- A seven-reading-oriented entry in *al-Mukarrar fī mā tawātara min al-qirāʾāt al-sabʿ wa-taḥarrar*, page 90, names Ḥamzah and al-Kisāʾī without Khalaf. This is a difference of scope, not evidence that the Ten-Reading attribution should be reduced to two readers.
+- The *Ithāf* passage is corroborating secondary evidence. It does not replace checking the quoted *al-Nashr* passage against its page image or printed edition.
+
 ## Tafsīr discussion: al-Ṭabarī
 
 - Author: محمد بن جرير الطبري
