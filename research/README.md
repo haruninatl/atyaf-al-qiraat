@@ -41,7 +41,6 @@ The following candidate studies are present in `research/variants/`. This is a n
 | Al-Fātiḥah 1:4 | مَالِكِ / مَلِكِ | [al-fatihah-1-4-malik.md](variants/al-fatihah-1-4-malik.md) |
 | Al-Fātiḥah 1:6 | الصِّرَاطَ / السِّرَاطَ; Ḥamzah's ishmām reports | [al-fatihah-1-6-sirat.md](variants/al-fatihah-1-6-sirat.md) |
 | Al-Nisāʾ 4:43 | لَامَسْتُمُ / لَمَسْتُمُ | [al-nisa-4-43-lamastum.md](variants/al-nisa-4-43-lamastum.md) |
-| Al-Nisāʾ 4:43 | لَامَسْتُمُ / لَمَسْتُمُ | [al-nisa-4-43-lamastum.md](variants/al-nisa-4-43-lamastum.md) |
 | Al-Baqarah 2:9 | يُخَادِعُونَ / يَخْدَعُونَ (second occurrence only) | [al-baqarah-2-9-yukhadiun.md](variants/al-baqarah-2-9-yukhadiun.md) |
 | Al-Baqarah 2:10 | يَكْذِبُونَ / يُكَذِّبُونَ | [al-baqarah-2-10-yakdhibun.md](variants/al-baqarah-2-10-yakdhibun.md) |
 | Al-Baqarah 2:125 | وَاتَّخِذُوا / وَاتَّخَذُوا | [al-baqarah-2-125-ittakhidhu.md](variants/al-baqarah-2-125-ittakhidhu.md) |
@@ -51,6 +50,8 @@ The following candidate studies are present in `research/variants/`. This is a n
 | Al-Baqarah 2:222 | يَطْهُرْنَ / يَطَّهَّرْنَ | [al-baqarah-2-222-yathurna.md](variants/al-baqarah-2-222-yathurna.md) |
 | Al-Baqarah 2:259 | نُنْشِرُهَا / نُنْشِزُهَا | [al-baqarah-2-259-nunshiru.md](variants/al-baqarah-2-259-nunshiru.md) |
 | Al-Baqarah 2:285 | وَكُتُبِهِ / وَكِتَابِهِ | [al-baqarah-2-285-kutub.md](variants/al-baqarah-2-285-kutub.md) |
+
+The development Explorer also contains an Al-Nisāʾ 4:94 preview fixture, but no corresponding dossier is currently present in `research/variants/`. That fixture remains provisional and must not be treated as a completed research record or approved scholarly content.
 
 These entries are research candidates only. Their presence in this index does not certify the transcription, attribution, interpretation, or source edition. Check each dossier's specific cautions and evidence before relying on a claim. In particular, do not treat a reader-level attribution as a detailed Riwayah or Ṭarīq assignment.
 
