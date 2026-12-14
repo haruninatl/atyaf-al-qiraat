@@ -1,7 +1,7 @@
 import '../../explorer/data/variant_explorer_repository.dart';
 import 'variant_detail_repository.dart';
 
-/// Source-traceable development material for the Al-Fatihah 1:4 example.
+/// Source-traceable development detail builders for the Explorer preview set.
 ///
 /// These records exist only in memory for UI review. They are not part of an
 /// approved production dataset and are never written to the scholarly database.
