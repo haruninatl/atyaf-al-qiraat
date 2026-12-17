@@ -64,6 +64,24 @@
 - Page image or scan checked: no.
 - Notes on limitations: al-Ṭabarī's regional report is not a complete named Ten-Reader attribution. Do not use it to replace Ibn al-Jazarī's explicit reader-level report. The quoted explanation is al-Ṭabarī's tafsīr discussion, not a claim that every exegete uses identical wording.
 
+### Source 3 — Abū Ḥafṣ al-Nashshār, البدور الزاهرة في القراءات العشر المتواترة
+
+- Author: أبو حفص النشار (d. 938 AH), as identified by the digital catalogue.
+- Work: البدور الزاهرة في القراءات العشر المتواترة.
+- Edition / editor / publisher / publication year: digital text hosted by al-Khizānah; the catalogue page identifies the author, but the printed edition's editor and bibliographic details have not been independently checked here.
+- Volume / page / chapter / entry: vol. 1, digital page 295, discussion of Al-Nisāʾ 4:94.
+- Stable URL: https://khzanah.com/books/923?pageIndex=254
+- Date accessed: 2026-12-16
+- Source type and what it can establish: a later specialist qirāʾāt reference summarizing the reader attribution and its three-locus scope. It is a secondary corroborating reference, not an independent early transmission chain; its footnotes point to earlier works.
+- Exact Arabic quotation from the main text:
+  > قوله تعالى: ﴿فَتَبَيَّنُوا﴾ [النساء: ٩٤] في الموضعين: قرأ حمزة، والكسائي، وخلف بالثاء المثلثة موضع الباء الموحّدة، وبالباء الموحّدة موضع الياء التحتية، وبالتاء المثناة موضع النون؛ من التثبّت. وقرأ الباقون بالباء الموحّدة بعد التاء المثنّاة، وبعدها ياء تحتية، وبعد التحتية نون؛ من البيان.
+- Relevant footnote (3), preserving the source's stated scope:
+  > اختلف في ﴿فتبينوا﴾ في الموضعين هنا وفي الحجرات فحمزة والكسائي وخلف قرأوها بثاء مثلثة بعدها باء موحدة بعدها تاء مثناة فوقية من الثبت أو التثبت، أي فتأنوا وتوقفوا حتى تتيقنوا صحة الخبر.
+- Translation / summary: al-Nashshār reports Ḥamzah, al-Kisāʾī, and Khalaf with the form from التثبّت, and the remaining readers with the form from البيان. His footnote explicitly identifies the two Al-Nisāʾ occurrences and the related Al-Ḥujurāt occurrence, and glosses the first form as proceeding deliberately until the report's accuracy is established.
+- Transcription checked against source: yes, accessible digital text and displayed footnote.
+- Page image or scan checked: no.
+- Notes on limitations: this is a later summary and its footnote cites earlier qirāʾāt works, including *al-Itḥāf* and *Ḥujjat al-Qirāʾāt*. It supports the reader-level summary and three-locus scope but does not replace direct verification of those cited works or establish detailed Riwayah/Ṭarīq/Wajh allocations.
+
 ## Transmission evidence
 
 ### Reader-level attribution reported by Ibn al-Jazarī
