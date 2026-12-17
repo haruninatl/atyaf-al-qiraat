@@ -2,11 +2,19 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/theme/app_colors.dart';
+import '../../../data/quran/surah_names.dart';
 import '../../../core/widgets/atyaf_empty_state.dart';
 import '../data/variant_explorer_repository.dart';
+import 'variant_card.dart';
+import '../../variant_detail/presentation/variant_detail_screen.dart';
 
 class VariantExplorerScreen extends ConsumerStatefulWidget {
-  const VariantExplorerScreen({super.key});
+  const VariantExplorerScreen({
+    super.key,
+    this.searchMode = false,
+  });
+
+  final bool searchMode;
 
   @override
   ConsumerState<VariantExplorerScreen> createState() =>
@@ -19,6 +27,8 @@ class _VariantExplorerScreenState
   String _query = '';
   int? _selectedSurah;
   bool _meaningOnly = false;
+  bool _transmissionOnly = false;
+  _VariantSortOrder _sortOrder = _VariantSortOrder.quranicLocation;
 
   @override
   void dispose() {
@@ -35,9 +45,11 @@ class _VariantExplorerScreenState
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('Variants'),
+            Text(widget.searchMode ? 'Search' : 'Variants'),
             Text(
-              'استكشاف الاختلافات القرائية',
+              widget.searchMode
+                  ? 'البحث في الاختلافات القرائية'
+                  : 'استكشاف الاختلافات القرائية',
               textDirection: TextDirection.rtl,
               style: Theme.of(context).textTheme.labelSmall?.copyWith(
                     color: AtyafColors.textMuted,
@@ -52,7 +64,13 @@ class _VariantExplorerScreenState
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 820),
             child: items.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
+              loading: () => Center(
+                child: Semantics(
+                  liveRegion: true,
+                  label: 'Loading Variants',
+                  child: CircularProgressIndicator(),
+                ),
+              ),
               error: (error, stackTrace) => _ExplorerError(
                 onRetry: () => ref.invalidate(variantExplorerItemsProvider),
               ),
@@ -71,12 +89,15 @@ class _VariantExplorerScreenState
     if (allItems.isEmpty) {
       return ListView(
         padding: const EdgeInsets.all(22),
-        children: const [
-          SizedBox(height: 40),
+        children: [
+          const SizedBox(height: 40),
           AtyafEmptyState(
-            title: 'No Variants are available to explore yet.',
-            message:
-                'The current local dataset does not contain any Variant records.',
+            title: widget.searchMode
+                ? 'No study dataset is available yet.'
+                : 'No Variants are available to explore yet.',
+            message: widget.searchMode
+                ? 'The application is ready, but no approved Variant dataset has been installed on this device.'
+                : 'The current local dataset does not contain any Variant records.',
           ),
         ],
       );
@@ -88,90 +109,174 @@ class _VariantExplorerScreenState
         .toList()
       ..sort();
     final hasAnyInsights = allItems.any((item) => item.hasMeaningInsights);
-    final normalizedQuery = _query.trim().toLowerCase();
+    final hasAnyTransmission =
+        allItems.any((item) => item.hasTransmissionInfo);
+    final normalizedQuery = normalizeArabicForSearch(_query.trim());
 
     final filteredItems = allItems.where((item) {
       if (_selectedSurah != null && item.surahNumber != _selectedSurah) {
         return false;
       }
       if (_meaningOnly && !item.hasMeaningInsights) return false;
+      if (_transmissionOnly && !item.hasTransmissionInfo) return false;
       if (normalizedQuery.isEmpty) return true;
 
       final searchable = [
         item.variantCode,
         item.descriptionAr ?? '',
         item.descriptionEn ?? '',
+        item.sourceCitation ?? '',
+        item.surahNumber.toString(),
+        item.ayahNumber.toString(),
         '${item.surahNumber}:${item.ayahNumber}',
+        'سورة ${arabicSurahNameForNumber(item.surahNumber) ?? ''}',
+        arabicSurahNameForNumber(item.surahNumber) ?? '',
+        '${arabicSurahNameForNumber(item.surahNumber) ?? ''} ${item.ayahNumber}',
+        'سورة ${arabicSurahNameForNumber(item.surahNumber) ?? ''} ${item.ayahNumber}',
         ...item.readingForms,
-      ].join(' ').toLowerCase();
-      return searchable.contains(normalizedQuery);
-    }).toList();
+        ...item.searchableMetadata,
+      ].join(' ');
+      return normalizeArabicForSearch(searchable).contains(normalizedQuery);
+    }).toList()
+      ..sort((a, b) {
+        if (normalizedQuery.isNotEmpty) {
+          final aMatchRank = _exactSearchMatchRank(a, normalizedQuery);
+          final bMatchRank = _exactSearchMatchRank(b, normalizedQuery);
+          final matchComparison = aMatchRank.compareTo(bMatchRank);
+          if (matchComparison != 0) return matchComparison;
+        }
 
-    return ListView(
+        final locationComparison = a.surahNumber.compareTo(b.surahNumber) != 0
+            ? a.surahNumber.compareTo(b.surahNumber)
+            : a.ayahNumber.compareTo(b.ayahNumber);
+        if (_sortOrder == _VariantSortOrder.variantCode) {
+          final codeComparison = a.variantCode.compareTo(b.variantCode);
+          if (codeComparison != 0) return codeComparison;
+        }
+        if (locationComparison != 0) return locationComparison;
+        return a.variantCode.compareTo(b.variantCode);
+      });
+
+    return ListView.builder(
       padding: const EdgeInsets.fromLTRB(18, 16, 18, 30),
-      children: [
-        TextField(
-          controller: _searchController,
-          onChanged: (value) => setState(() => _query = value),
-          decoration: InputDecoration(
-            hintText: 'Search locations, reading forms, or descriptions',
-            prefixIcon: const Icon(Icons.search_rounded),
-            suffixIcon: _query.isEmpty
-                ? null
-                : IconButton(
-                    tooltip: 'Clear search',
-                    onPressed: () {
-                      _searchController.clear();
-                      setState(() => _query = '');
-                    },
-                    icon: const Icon(Icons.close_rounded),
-                  ),
-          ),
-        ),
-        const SizedBox(height: 14),
-        Wrap(
-          spacing: 10,
-          runSpacing: 8,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          children: [
-            if (surahNumbers.length > 1)
-              _SurahFilter(
-                surahNumbers: surahNumbers,
-                selectedSurah: _selectedSurah,
-                onChanged: (value) => setState(() => _selectedSurah = value),
-              ),
-            if (hasAnyInsights)
-              FilterChip(
-                label: const Text('Documented Meaning Insights'),
-                selected: _meaningOnly,
-                onSelected: (value) => setState(() => _meaningOnly = value),
-              ),
-          ],
-        ),
-        const SizedBox(height: 12),
-        if (filteredItems.isNotEmpty)
-          Text(
-            '${filteredItems.length} ${filteredItems.length == 1 ? 'Variant' : 'Variants'}',
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  color: AtyafColors.textMuted,
-                  fontWeight: FontWeight.w600,
+      itemCount: filteredItems.isEmpty ? 2 : filteredItems.length + 1,
+      itemBuilder: (context, index) {
+        if (index == 0) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Semantics(
+                container: true,
+                hint: 'Search locations, reading forms, transmission names, or sources',
+                child: TextField(
+                controller: _searchController,
+                autofocus: widget.searchMode,
+                textDirection: RegExp(r'[\u0600-\u06FF]').hasMatch(_query)
+                    ? TextDirection.rtl
+                    : TextDirection.ltr,
+                textInputAction: TextInputAction.search,
+                onChanged: (value) => setState(() => _query = value),
+                decoration: InputDecoration(
+                  labelText: 'Search Variants',
+                  hintText: 'Search locations, reading forms, transmission names, or sources',
+                  prefixIcon: const Icon(Icons.search_rounded),
+                  suffixIcon: _query.isEmpty
+                      ? null
+                      : Semantics(
+                          container: true,
+                          label: 'Clear search',
+                          button: true,
+                          onTap: _clearSearch,
+                          child: ExcludeSemantics(
+                            child: IconButton(
+                              tooltip: 'Clear search',
+                              onPressed: _clearSearch,
+                              icon: const Icon(Icons.close_rounded),
+                            ),
+                          ),
+                        ),
                 ),
-          ),
-        if (filteredItems.isEmpty)
-          _NoMatchingVariants(
+                ),
+              ),
+              const SizedBox(height: 14),
+              Wrap(
+                spacing: 10,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  _SortFilter(
+                    selectedSortOrder: _sortOrder,
+                    onChanged: (value) {
+                      if (value != null) setState(() => _sortOrder = value);
+                    },
+                  ),
+                  if (surahNumbers.length > 1)
+                    _SurahFilter(
+                      surahNumbers: surahNumbers,
+                      selectedSurah: _selectedSurah,
+                      onChanged: (value) =>
+                          setState(() => _selectedSurah = value),
+                    ),
+                  if (hasAnyInsights)
+                    FilterChip(
+                      label: const Text('Documented Meaning Insights'),
+                      selected: _meaningOnly,
+                      onSelected: (value) =>
+                          setState(() => _meaningOnly = value),
+                    ),
+                  if (hasAnyTransmission)
+                    FilterChip(
+                      label: const Text('Recorded transmission information'),
+                      selected: _transmissionOnly,
+                      onSelected: (value) =>
+                          setState(() => _transmissionOnly = value),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  '${filteredItems.length} ${filteredItems.length == 1 ? 'Variant' : 'Variants'}',
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                        color: AtyafColors.textMuted,
+                        fontWeight: FontWeight.w600,
+                      ),
+                ),
+              ),
+              const SizedBox(height: 8),
+            ],
+          );
+        }
+
+        if (filteredItems.isEmpty) {
+          return _NoMatchingVariants(
             onClear: _clearFilters,
-            hasActiveFilters: _selectedSurah != null || _meaningOnly,
-          )
-        else ...[
-          const SizedBox(height: 8),
-          for (final item in filteredItems)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: _VariantListItem(item: item),
+            hasActiveFilters: _selectedSurah != null ||
+                _meaningOnly ||
+                _transmissionOnly,
+          );
+        }
+
+        final item = filteredItems[index - 1];
+        return Padding(
+          padding: const EdgeInsets.only(bottom: 14),
+          child: VariantCard(
+            item: item,
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => VariantDetailScreen(variantId: item.id),
+              ),
             ),
-        ],
-      ],
+          ),
+        );
+      },
     );
+  }
+
+  void _clearSearch() {
+    _searchController.clear();
+    setState(() => _query = '');
   }
 
   void _clearFilters() {
@@ -180,8 +285,83 @@ class _VariantExplorerScreenState
       _query = '';
       _selectedSurah = null;
       _meaningOnly = false;
+      _transmissionOnly = false;
     });
   }
+}
+
+int _exactSearchMatchRank(
+  VariantExplorerItem item,
+  String normalizedQuery,
+) {
+  final surahName = arabicSurahNameForNumber(item.surahNumber) ?? '';
+  final exactVariantCode =
+      normalizeArabicForSearch(item.variantCode) == normalizedQuery;
+  final normalizedSurahName = normalizeArabicForSearch(surahName);
+  final exactLocation = normalizedQuery == '${item.surahNumber}:${item.ayahNumber}' ||
+      normalizedQuery == normalizedSurahName ||
+      normalizedQuery == normalizeArabicForSearch('سورة $surahName') ||
+      normalizedQuery == '$normalizedSurahName ${item.ayahNumber}' ||
+      normalizedQuery == 'سورة $normalizedSurahName ${item.ayahNumber}';
+  final exactReadingForm = item.readingForms.any(
+    (form) => normalizeArabicForSearch(form) == normalizedQuery,
+  );
+  final exactMetadata = item.searchableMetadata.any(
+    (value) => normalizeArabicForSearch(value) == normalizedQuery,
+  );
+  if (exactVariantCode) return 0;
+  if (exactLocation || exactReadingForm) return 1;
+  if (exactMetadata) return 2;
+  return 3;
+}
+
+enum _VariantSortOrder { quranicLocation, variantCode }
+
+class _SortFilter extends StatelessWidget {
+  const _SortFilter({
+    required this.selectedSortOrder,
+    required this.onChanged,
+  });
+
+  final _VariantSortOrder selectedSortOrder;
+  final ValueChanged<_VariantSortOrder?> onChanged;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        width: 210,
+        child: InputDecorator(
+          decoration: const InputDecoration(
+            labelText: 'Sort',
+            contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 2),
+          ),
+          child: Semantics(
+            container: true,
+            explicitChildNodes: true,
+            label: 'Sort Variants',
+            value: selectedSortOrder == _VariantSortOrder.quranicLocation
+                ? 'Qur’anic order'
+                : 'Variant code',
+            child: DropdownButtonHideUnderline(
+              child: DropdownButton<_VariantSortOrder>(
+                value: selectedSortOrder,
+              isDense: true,
+              isExpanded: true,
+            items: const [
+              DropdownMenuItem(
+                value: _VariantSortOrder.quranicLocation,
+                child: Text('Qur’anic order'),
+              ),
+              DropdownMenuItem(
+                value: _VariantSortOrder.variantCode,
+                child: Text('Variant code'),
+              ),
+            ],
+                onChanged: onChanged,
+              ),
+            ),
+          ),
+        ),
+      );
 }
 
 class _SurahFilter extends StatelessWidget {
@@ -201,9 +381,14 @@ class _SurahFilter extends StatelessWidget {
           labelText: 'Surah',
           contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 2),
         ),
-        child: DropdownButtonHideUnderline(
-          child: DropdownButton<int?>(
-            value: selectedSurah,
+        child: Semantics(
+          container: true,
+          explicitChildNodes: true,
+          label: 'Filter by Surah',
+          value: selectedSurah == null ? 'All Surahs' : 'Surah $selectedSurah',
+          child: DropdownButtonHideUnderline(
+            child: DropdownButton<int?>(
+              value: selectedSurah,
             isDense: true,
             items: [
               const DropdownMenuItem<int?>(
@@ -216,121 +401,11 @@ class _SurahFilter extends StatelessWidget {
                   child: Text('Surah $number'),
                 ),
             ],
-            onChanged: onChanged,
+              onChanged: onChanged,
+            ),
           ),
         ),
       );
-}
-
-class _VariantListItem extends StatelessWidget {
-  const _VariantListItem({required this.item});
-
-  final VariantExplorerItem item;
-
-  @override
-  Widget build(BuildContext context) {
-    final description = item.descriptionEn?.trim().isNotEmpty == true
-        ? item.descriptionEn
-        : item.descriptionAr;
-
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(18, 18, 18, 17),
-      decoration: BoxDecoration(
-        color: AtyafColors.backgroundElevated,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: AtyafColors.dividerSubtle),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            'Reading forms',
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  color: AtyafColors.textMuted,
-                  fontWeight: FontWeight.w600,
-                ),
-          ),
-          if (item.readingForms.isNotEmpty) ...[
-            const SizedBox(height: 9),
-            Wrap(
-              spacing: 22,
-              runSpacing: 10,
-              children: [
-                for (final form in item.readingForms)
-                  Directionality(
-                    textDirection: TextDirection.rtl,
-                    child: Text(
-                      form,
-                      style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                            fontSize: 27,
-                            height: 1.9,
-                            color: AtyafColors.textPrimary,
-                          ),
-                    ),
-                  ),
-              ],
-            ),
-          ] else ...[
-            const SizedBox(height: 7),
-            Text(
-              'Reading forms are not available in this dataset.',
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                    color: AtyafColors.textMuted,
-                  ),
-            ),
-          ],
-          const SizedBox(height: 14),
-          Row(
-            children: [
-              Icon(
-                Icons.menu_book_outlined,
-                size: 16,
-                color: AtyafColors.textMuted,
-              ),
-              const SizedBox(width: 7),
-              Expanded(
-                child: Text(
-                  'Surah ${item.surahNumber} · Ayah ${item.ayahNumber}',
-                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        color: AtyafColors.textSecondary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                ),
-              ),
-            ],
-          ),
-          if (description?.trim().isNotEmpty == true) ...[
-            const SizedBox(height: 9),
-            Text(
-              description!,
-              style: Theme.of(context).textTheme.bodyMedium,
-            ),
-          ],
-          if (item.hasMeaningInsights) ...[
-            const SizedBox(height: 12),
-            Row(
-              children: [
-                const Icon(
-                  Icons.lightbulb_outline_rounded,
-                  size: 16,
-                  color: AtyafColors.meaningPrimary,
-                ),
-                const SizedBox(width: 6),
-                Text(
-                  'Documented Meaning Insights',
-                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                        color: AtyafColors.meaningPrimary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                ),
-              ],
-            ),
-          ],
-        ],
-      ),
-    );
-  }
 }
 
 class _NoMatchingVariants extends StatelessWidget {
@@ -383,10 +458,13 @@ class _ExplorerError extends StatelessWidget {
                 size: 32,
               ),
               const SizedBox(height: 12),
-              Text(
-                'The local Variant data could not be loaded.',
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.titleMedium,
+              Semantics(
+                liveRegion: true,
+                child: Text(
+                  'The local Variant data could not be loaded.',
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
               ),
               const SizedBox(height: 12),
               FilledButton.tonal(
@@ -398,3 +476,19 @@ class _ExplorerError extends StatelessWidget {
         ),
       );
 }
+
+/// Removes common Arabic vowel and recitation marks for matching only.
+/// Stored and displayed source text is never modified.
+String normalizeArabicForSearch(String value) => value
+    .toLowerCase()
+    .replaceAll(RegExp(r'[\u064B-\u0652\u0670]'), '')
+    .replaceAllMapped(
+      RegExp(r'[\u0660-\u0669\u06F0-\u06F9]'),
+      (match) {
+        final digit = match.group(0)!.codeUnitAt(0);
+        final asciiDigit = digit >= 0x06F0
+            ? digit - 0x06F0 + 0x30
+            : digit - 0x0660 + 0x30;
+        return String.fromCharCode(asciiDigit);
+      },
+    );

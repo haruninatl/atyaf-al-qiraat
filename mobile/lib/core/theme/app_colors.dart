@@ -7,7 +7,7 @@ abstract final class AtyafColors {
   static const backgroundElevated = Color(0xFFFFFFFF);
   static const textPrimary = Color(0xFF1F2933);
   static const textSecondary = Color(0xFF52606D);
-  static const textMuted = Color(0xFF7B8794);
+  static const textMuted = Color(0xFF5D6975);
   static const accentPrimary = Color(0xFF1F5F5B);
   static const accentSoft = Color(0xFFDCECEA);
   static const accentHover = Color(0xFF184B47);
@@ -23,7 +23,7 @@ abstract final class AtyafColors {
   static const provisionalSurface = Color(0xFFF9F3E4);
   static const aiGenerated = Color(0xFF6A4C93);
   static const aiGeneratedSurface = Color(0xFFF4EFFA);
-  static const warning = Color(0xFFB26A00);
+  static const warning = Color(0xFF8D5500);
   static const warningSurface = Color(0xFFFFF5E5);
   static const error = Color(0xFFA33A3A);
   static const errorSurface = Color(0xFFFDEEEE);

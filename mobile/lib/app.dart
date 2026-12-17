@@ -15,6 +15,7 @@ class AtyafApp extends StatelessWidget {
         home: const HomeScreen(),
         routes: {
           '/variants': (_) => const VariantExplorerScreen(),
+          '/search': (_) => const VariantExplorerScreen(searchMode: true),
         },
       );
 }
